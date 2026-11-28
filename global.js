@@ -223,6 +223,10 @@ document.body.insertAdjacentHTML('beforeend', `
             <div class="footer-carousel__photo"><img src="${BASE_PATH}images/tanvi4.png" alt="Tanvi singing at an open mic"></div>
             <figcaption>Me at an open mic!</figcaption>
           </figure>
+          <figure class="footer-carousel__slide">
+            <div class="footer-carousel__photo"><img src="${BASE_PATH}images/tanvi5.jpg" alt="Tanvi outside the Kaiser Permanente building at 4460 Hacienda"></div>
+            <figcaption>at kaiser permanente</figcaption>
+          </figure>
           <button class="footer-carousel__arrow footer-carousel__arrow--prev" aria-label="Previous photo">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
@@ -236,6 +240,7 @@ document.body.insertAdjacentHTML('beforeend', `
           <button class="footer-carousel__dot" aria-label="Show photo 3"></button>
           <button class="footer-carousel__dot" aria-label="Show photo 4"></button>
           <button class="footer-carousel__dot" aria-label="Show photo 5"></button>
+          <button class="footer-carousel__dot" aria-label="Show photo 6"></button>
         </div>
       </div>
     </div>
