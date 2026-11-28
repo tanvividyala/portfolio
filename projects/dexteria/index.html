@@ -9,6 +9,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
   <style>
+    /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: polish
+     * paper: #fcfcfc · accent: portfolio accent · display: Cooper BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept
+     * axes: brand/brand/brand · posture: kept · contrast: pass · fold: pass · v2.0.0 */
+    /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, long case-study copy kept as written */
     @font-face {
       font-family: "Cooper BT";
       src: url("../../fonts/CooperMdBT-Medium.ttf") format("truetype");
@@ -50,7 +54,8 @@
       --apricot-600: #d98a2c;
       --sage-200:    #d4ddc9;
       --sage-600:    #718c68;
-      --bg:          var(--cream-100);
+      --bg:          #fcfcfc;
+      --img-shadow:  rgba(58, 36, 32, 0.12);
       --bg-elevated: var(--cream-50);
       --bg-sunken:   var(--cream-200);
       --fg:          var(--moss-900);
@@ -137,7 +142,7 @@
 
     /* ── Eyebrow + byline ───────────────────────────────────────────────────── */
     .main-content h1:first-of-type::before {
-      content: "— App Optimization Case Study · Binary Labs";
+      content: "App optimization case study, Binary Labs";
       display: block;
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -248,7 +253,7 @@
     .main-content img {
       border-radius: 12px;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 16px -4px rgba(58, 36, 32, 0.12);
+      box-shadow: 0 4px 16px -4px var(--img-shadow);
       display: block;
       margin: 1rem auto;
       max-width: 100%;
@@ -263,7 +268,7 @@
     }
 
     /* ── Mono small elements ────────────────────────────────────────────────── */
-    small, caption, figcaption { font-family: var(--font-mono); }
+    small, caption, figcaption { font-family: var(--font-sans); }
 
     /* ── Selection ──────────────────────────────────────────────────────────── */
     ::selection { background: var(--apricot-200); color: var(--moss-900); }
@@ -281,11 +286,9 @@
     }
     .team-cell {}
     .team-role {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.68rem;
       font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
       color: var(--fg-subtle);
       margin: 0 0 0.2rem;
     }
@@ -337,10 +340,9 @@
       margin: 0 0 0.2rem;
     }
     .stat-card .stat-sub {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.68rem;
       color: var(--fg-subtle);
-      letter-spacing: 0.04em;
       margin: 0;
     }
 
@@ -349,10 +351,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
       color: var(--accent);
       border: 1px solid var(--poppy-200);
       border-radius: 6px;
@@ -372,12 +372,12 @@
     /* ── Mockup grid ────────────────────────────────────────────────────────── */
     .mockup-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
       margin: 1.25rem 0 1.5rem;
     }
     @media screen and (max-width: 42em) {
-      .mockup-grid { grid-template-columns: 1fr; }
+      .mockup-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .mockup-figure {
       margin: 0;
@@ -387,9 +387,8 @@
       width: 100%;
     }
     .mockup-figure figcaption {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.72rem;
-      letter-spacing: 0.05em;
       color: var(--fg-subtle);
       text-align: center;
     }
@@ -400,9 +399,8 @@
       margin-top: 2rem;
       border-top: solid 1px var(--border);
       color: var(--fg-subtle);
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.75rem;
-      letter-spacing: 0.04em;
     }
     @media screen and (min-width: 64em) {
       .site-footer { max-width: 64rem; padding: 2rem 6rem; margin: 2rem auto 0; }
@@ -412,6 +410,18 @@
     }
     @media screen and (max-width: 42em) {
       .site-footer { padding: 2rem 1.25rem; }
+    }
+    /* Hallmark floor */
+    html, body { overflow-x: clip; }
+    h1, h2 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      transition: none;
+    }
+    .stat-value, .stat-card__number { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
     <link rel="icon" type="image/svg+xml" href="../../images/sun-logo.svg">
@@ -428,7 +438,7 @@
     <h2>Executive Summary</h2>
 
     <h3>Binary Labs</h3>
-    <p>Founded in 1993 by Frank Jensen, Binary Labs has been at the forefront of developing innovative iOS applications for occupational therapy, particularly for students with special needs. As an early adopter in the digital health sector, the company launched its first app, Dexteria, in 2011, just two years after the App Store's debut, and has recently expanded its offerings with a new application, Dexteria 2. Serving both the K–12 educational sector and private occupational therapists, Binary Labs' tools are utilized to enhance fine motor skills in children and assist in rehabilitation for individuals with conditions such as Parkinson's disease.</p>
+    <p>Founded in 1993 by Frank Jensen, Binary Labs has been at the forefront of developing innovative iOS applications for occupational therapy, particularly for students with special needs. As an early adopter in the digital health sector, the company launched its first app, Dexteria, in 2011, just two years after the App Store's debut, and has recently expanded its offerings with a new application, Dexteria 2. Serving both the K-12 educational sector and private occupational therapists, Binary Labs' tools are utilized to enhance fine motor skills in children and assist in rehabilitation for individuals with conditions such as Parkinson's disease.</p>
 
     <h3>Dexteria 2</h3>
     <p>Dexteria 2 builds on the success of the original Dexteria app, combining fun, interactive exercises with real therapeutic value. Designed to support fine motor skills, hand-eye coordination, cognitive development, and spatial reasoning, the app offers two thoughtfully designed activities: <strong>Burger Builder</strong> and <strong>Vantage Point</strong>. Each exercise provides an engaging experience while helping users make meaningful progress in their rehabilitation or developmental journey.</p>
@@ -471,7 +481,7 @@
     <h3>Opportunities</h3>
     <ul>
       <li><strong>Improved Onboarding:</strong> Adding a tutorial or short quiz could help users understand what type of therapy or skills the app targets.</li>
-      <li><strong>Gamified Progression:</strong> Unlocking new locations, themes, or activities can drive sustained engagement.</li>
+      <li><strong>Gamified progression:</strong> Opening up new locations, themes or activities as players progress can keep them coming back.</li>
       <li><strong>User Segmentation:</strong> Dividing games into cognitive vs. motor therapy categories helps align user goals with the app's functionality.</li>
       <li><strong>Content Bundling:</strong> Packaging Dexteria 2 with other Binary Labs apps or exercises could encourage ecosystem adoption.</li>
     </ul>
@@ -535,7 +545,7 @@
       <div class="stat-card">
         <p class="stat-value">7.2<span style="font-size:1.1rem;color:var(--fg-subtle)">/10</span></p>
         <p class="stat-label">Avg. Improvement Rating</p>
-        <p class="stat-sub">self-reported on 1–10 scale</p>
+        <p class="stat-sub">self-reported on a 1 to 10 scale</p>
       </div>
       <div class="stat-card">
         <p class="stat-value">90%</p>
@@ -658,7 +668,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>Dexteria 2 Optimization Report · Binary Labs · 2025</span>
+    <span>Dexteria 2 Optimization Report, Binary Labs, 2025</span>
     &nbsp;·&nbsp;
     <a href="../../">← Back to Portfolio</a>
   </footer>

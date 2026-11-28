@@ -205,7 +205,7 @@ document.body.insertAdjacentHTML('beforeend', `
         <div class="footer-carousel__track">
           <figure class="footer-carousel__slide is-active">
             <div class="footer-carousel__photo"><img src="${BASE_PATH}images/tanvihero.png" alt="Illustration of Tanvi"></div>
-            <figcaption>hi, i'm tanvi!</figcaption>
+            <figcaption>tanvi vidyala</figcaption>
           </figure>
           <figure class="footer-carousel__slide">
             <div class="footer-carousel__photo"><img src="${BASE_PATH}images/tanvi1.jpeg" alt="Tanvi and her dog Eevee"></div>

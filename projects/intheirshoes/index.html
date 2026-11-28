@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>In Their Shoes — Tanvi Vidyala</title>
+  <title>In Their Shoes | Tanvi Vidyala</title>
   <meta name="description" content="A choose-your-own neurodiverse adventure. Designing an accessible storybook in partnership with the Stanford Neurodiversity Project.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +11,10 @@
   <link rel="icon" type="image/svg+xml" href="../../images/sun-logo.svg">
   <link rel="icon" type="image/png" href="../../images/sun-icon.png">
   <style>
+    /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: polish
+     * paper: #fcfcfc · accent: portfolio accent · display: Cooper BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept
+     * axes: brand/brand/brand · posture: kept · contrast: pass · fold: pass · v2.0.0 */
+    /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, long case-study copy kept as written */
     @font-face {
       font-family: "Cooper BT";
       src: url("../../fonts/CooperMdBT-Medium.ttf") format("truetype");
@@ -50,7 +54,8 @@
       --apricot-600: #d98a2c;
       --sage-200:    #d4ddc9;
       --sage-600:    #718c68;
-      --bg:          var(--cream-100);
+      --bg:          #fcfcfc;
+      --img-shadow:  rgba(58, 36, 32, 0.12);
       --bg-elevated: var(--cream-50);
       --bg-sunken:   var(--cream-200);
       --fg:          var(--moss-900);
@@ -128,7 +133,7 @@
 
     /* ── Eyebrow + byline ───────────────────────────────────────────────────── */
     .main-content h1:first-of-type::before {
-      content: "— Design · Storytelling · Stanford Neurodiversity Project";
+      content: "Design and storytelling for the Stanford Neurodiversity Project";
       display: block;
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -180,10 +185,8 @@
       padding: 1.1rem 1.25rem;
     }
     .overview-card__label {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
       color: var(--fg-subtle);
       margin-bottom: 0.4rem;
     }
@@ -244,10 +247,8 @@
     }
     .proto-table th {
       background: var(--bg-sunken);
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       color: var(--fg-subtle);
       text-align: left;
       padding: 0.75rem 1.25rem;
@@ -305,11 +306,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
       color: var(--accent);
       background: transparent;
       border: 1.5px solid var(--accent);
@@ -323,6 +322,18 @@
       background: var(--accent);
       color: var(--cream-50);
       text-decoration: none;
+    }
+    /* Hallmark floor */
+    html, body { overflow-x: clip; }
+    h1, h2 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      transition: none;
+    }
+    .stat-value, .stat-card__number { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -414,9 +425,9 @@
     </div>
 
     <ul class="district-list">
-      <li><strong>Napa City School District</strong> (California) — requested copies for middle schools.</li>
-      <li><strong>Montgomery County Public Schools</strong> (Maryland) — requested copies for middle schools.</li>
-      <li><strong>Houston ISD</strong> (Texas, the nation's tenth largest district) — invited us to supply 37 high school campuses.</li>
+      <li><strong>Napa City School District</strong> (California) requested copies for middle schools.</li>
+      <li><strong>Montgomery County Public Schools</strong> (Maryland) requested copies for middle schools.</li>
+      <li><strong>Houston ISD</strong> (Texas, the nation's tenth largest district) invited us to supply 37 high school campuses.</li>
     </ul>
 
     <p>We also presented at the <strong>2022 Stanford Neurodiversity Conference</strong>, a national event for educators and advocates, expanding visibility and demonstrating potential to influence neurodiversity education nationwide.</p>
@@ -425,7 +436,7 @@
     <p>Authentic representation requires co-creation with the communities being represented. Our team found that interactive storytelling can transform abstract awareness into genuine empathy and advocacy. This experience demonstrated how applying design thinking under a tight timeline can produce an impactful, user-centered educational tool.</p>
 
     <hr>
-    <p><a href="https://www.amazon.com/Their-Shoes-Choose-Your-Own-Neurodiverse-Adventure/dp/B0BCYWG71T" target="_blank" rel="noopener noreferrer">Read on Amazon →</a></p>
+    <p><a href="https://www.amazon.com/Their-Shoes-Choose-Your-Own-Neurodiverse-Adventure/dp/B0BCYWG71T" target="_blank" rel="noopener noreferrer">Read on Amazon</a></p>
   </div>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hype vs. Hyperpigmentation — Tanvi Vidyala</title>
+  <title>Hype vs. Hyperpigmentation | Tanvi Vidyala</title>
   <meta name="description" content="Comparing cultural trends in skincare marketing through EDA, hypothesis testing, and machine learning.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +11,10 @@
   <link rel="icon" type="image/svg+xml" href="../../images/sun-logo.svg">
   <link rel="icon" type="image/png" href="../../images/sun-icon.png">
   <style>
+    /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: polish
+     * paper: #fcfcfc · accent: portfolio accent · display: Cooper BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept
+     * axes: brand/brand/brand · posture: kept · contrast: pass · fold: pass · v2.0.0 */
+    /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, long case-study copy kept as written */
     @font-face {
       font-family: "Cooper BT";
       src: url("../../fonts/CooperMdBT-Medium.ttf") format("truetype");
@@ -48,7 +52,8 @@
       --apricot-600: #d98a2c;
       --sage-200:    #d4ddc9;
       --sage-600:    #718c68;
-      --bg:          var(--cream-100);
+      --bg:          #fcfcfc;
+      --img-shadow:  rgba(58, 36, 32, 0.12);
       --bg-elevated: var(--cream-50);
       --bg-sunken:   var(--cream-200);
       --fg:          var(--moss-900);
@@ -164,7 +169,7 @@
     .main-content img {
       border-radius: 12px;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 16px -4px rgba(58, 36, 32, 0.12);
+      box-shadow: 0 4px 16px -4px var(--img-shadow);
       display: block;
       margin: 1rem auto;
       max-width: 100%;
@@ -180,7 +185,7 @@
       border: 1px solid var(--border);
     }
 
-    small, caption, figcaption { font-family: var(--font-mono); }
+    small, caption, figcaption { font-family: var(--font-sans); }
     ::selection { background: var(--apricot-200); color: var(--moss-900); }
 
     .callout {
@@ -221,10 +226,9 @@
       margin: 0 0 0.2rem;
     }
     .stat-card .stat-sub {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.68rem;
       color: var(--fg-subtle);
-      letter-spacing: 0.04em;
       margin: 0;
     }
 
@@ -232,10 +236,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
       color: var(--accent);
       border: 1px solid var(--poppy-200);
       border-radius: 6px;
@@ -253,19 +255,18 @@
 
     .wc-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 1.25rem;
       margin: 1.25rem 0 1.5rem;
     }
     @media screen and (max-width: 42em) {
-      .wc-grid { grid-template-columns: 1fr; }
+      .wc-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .wc-figure { margin: 0; }
     .wc-figure img { width: 100%; margin: 0 0 0.5rem; }
     .wc-figure figcaption {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.72rem;
-      letter-spacing: 0.05em;
       color: var(--fg-subtle);
       text-align: center;
     }
@@ -275,9 +276,8 @@
       margin-top: 2rem;
       border-top: solid 1px var(--border);
       color: var(--fg-subtle);
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.75rem;
-      letter-spacing: 0.04em;
     }
     @media screen and (min-width: 64em) {
       .site-footer { max-width: 64rem; padding: 2rem 6rem; margin: 2rem auto 0; }
@@ -287,6 +287,18 @@
     }
     @media screen and (max-width: 42em) {
       .site-footer { padding: 2rem 1.25rem; }
+    }
+    /* Hallmark floor */
+    html, body { overflow-x: clip; }
+    h1, h2 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      transition: none;
+    }
+    .stat-value, .stat-card__number { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
