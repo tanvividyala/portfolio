@@ -304,7 +304,25 @@ body {
   display: block;
 }
 
-/* Text column on the left, TV on the right, roughly 65/35. */
+/* Home page: the carousel sits beside the intro and the TV moves to the
+   footer (index.js swaps them). */
+.intro .footer-carousel {
+  width: 100%;
+  max-width: 17rem;
+  justify-self: end;
+  align-self: center;
+  margin-top: 0;
+}
+
+.footer-contact .site-icon,
+.footer-contact .site-icon:hover {
+  flex: 0 0 auto;
+  width: clamp(12rem, 20vw, 17rem);
+  max-width: none;
+  margin-top: 0;
+}
+
+/* Text column on the left, picture on the right, roughly 65/35. */
 .intro {
   display: grid;
   grid-template-columns: 65fr 35fr;
@@ -1930,11 +1948,18 @@ textarea.field__input {
     gap: var(--space-5);
   }
 
-  .intro .site-icon {
+  .intro .site-icon,
+  .intro .footer-carousel {
     order: -1;
     justify-self: start;
-    max-width: 9rem;
+    max-width: 12rem;
     margin-top: 0;
+  }
+
+  .footer-contact .site-icon,
+  .footer-contact .site-icon:hover {
+    align-self: center;
+    width: 12rem;
   }
 
   .list-row {

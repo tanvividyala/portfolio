@@ -1,6 +1,19 @@
 import { fetchJSON, renderProjectList, fetchGitHubData } from './global.js';
 import './tv.js';
 
+// On the home page the TV sits in the footer and the photo carousel takes
+// its place next to the intro. global.js has already built the footer (and
+// wired up the carousel) by the time this runs, so moving the nodes keeps
+// every listener attached.
+const tvButton = document.querySelector('.intro .site-icon');
+const carousel = document.querySelector('.site-footer .footer-carousel');
+if (tvButton && carousel) {
+  const tvSpot = document.createComment('tv');
+  tvButton.replaceWith(tvSpot);
+  carousel.replaceWith(tvButton);
+  tvSpot.replaceWith(carousel);
+}
+
 const projects = await fetchJSON('./lib/projects.json');
 
 renderProjectList(projects.filter(p => p.category === 'project'), document.querySelector('.projects-list'));
