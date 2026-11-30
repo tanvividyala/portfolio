@@ -48,7 +48,7 @@
     "year": "2025",
     "image": "images/icons/context-llm.svg",
     "description": "Do LLMs assign significantly lower surprisal to low-context speech acts compared to high-context equivalents?",
-    "url": "https://tanvividyala.github.io/context-sensitivity-llms/",
+    "url": "projects/context-sensitivity-llms/",
     "tags": ["python", "llms", "linguistics"],
     "linkLabel": "writeup",
     "category": "project"
@@ -70,9 +70,9 @@
     "year": "2026",
     "image": "images/icons/cuisine-classifier.svg",
     "description": "Using a classification model to understand regional differences in nutrition.",
-    "url": "https://github.com/tanvividyala/cuisine-classifier",
+    "url": "projects/cuisine-classifier/",
     "tags": ["python", "scikit-learn", "ml"],
-    "linkLabel": "view",
+    "linkLabel": "writeup",
     "category": "project"
     }
 ]

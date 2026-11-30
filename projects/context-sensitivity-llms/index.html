@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>High-Context vs. Low-Context Sensitivity in LLMs | Tanvi Vidyala</title>
+  <meta name="description" content="Do LLMs assign lower surprisal to low-context speech acts than high-context equivalents? Testing distilgpt2, mBERT and XLM-R for WEIRD cultural bias.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../../images/sun-logo.svg">
+  <link rel="icon" type="image/png" href="../../images/sun-icon.png">
+  <style>
+    /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: polish
+     * paper: #fcfcfc · accent: portfolio accent · display: Cooper BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept
+     * axes: brand/brand/brand · posture: kept · contrast: pass · fold: pass · v2.0.0 */
+    /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, long case-study copy kept as written */
+    @font-face {
+      font-family: "Cooper BT";
+      src: url("../../fonts/CooperMdBT-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-family: sans-serif; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; }
+    a { background-color: transparent; }
+    a:active, a:hover { outline: 0; }
+    img { border: 0; max-width: 100%; }
+    hr { box-sizing: content-box; height: 0; }
+    table { border-collapse: collapse; border-spacing: 0; }
+    td, th { padding: 0; }
+
+    :root {
+      --poppy:       #e2645d;
+      --sage:        #8ba07e;
+      --cream:       #fcfaf2;
+      --apricot:     #eda23e;
+      --moss:        #6b3a35;
+      --moss-900:    #3a2420;
+      --cream-50:    #fffdf9;
+      --cream-100:   #fcfaf2;
+      --cream-200:   #f5eeda;
+      --cream-300:   #ecdbae;
+      --moss-300:    #a3897f;
+      --moss-700:    #5c3a33;
+      --poppy-200:   #f6c6c2;
+      --poppy-600:   #c94c46;
+      --apricot-200: #fbdcac;
+      --apricot-600: #d98a2c;
+      --sage-200:    #d4ddc9;
+      --sage-600:    #718c68;
+      --bg:          #fcfcfc;
+      --img-shadow:  rgba(58, 36, 32, 0.12);
+      --bg-elevated: var(--cream-50);
+      --bg-sunken:   var(--cream-200);
+      --fg:          var(--moss-900);
+      --fg-muted:    var(--moss-700);
+      --fg-subtle:   var(--moss-300);
+      --accent:      var(--poppy);
+      --accent-hover:var(--poppy-600);
+      --success:     var(--sage-600);
+      --highlight:   var(--apricot);
+      --border:      var(--cream-300);
+      --font-display:"Cooper BT", "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-sans:   "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-mono:   "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg-muted);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .main-content { word-wrap: break-word; padding-top: 3rem; }
+    @media screen and (min-width: 64em) {
+      .main-content { max-width: 64rem; padding: 3rem 6rem 4rem; margin: 0 auto; font-size: 1.1rem; }
+    }
+    @media screen and (min-width: 42em) and (max-width: 64em) {
+      .main-content { padding: 3rem 4rem 4rem; font-size: 1.1rem; }
+    }
+    @media screen and (max-width: 42em) {
+      .main-content { padding: 2rem 1.25rem 3rem; font-size: 1rem; }
+    }
+
+    .main-content h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.2rem, 3.5vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .main-content h2,
+    .main-content h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--fg);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .main-content h4 {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: var(--fg);
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .main-content h2 {
+      padding-bottom: 0.35em;
+      border-bottom: 2px solid var(--cream-300);
+      position: relative;
+    }
+    .main-content h2::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 2.5rem;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .main-content h1:first-of-type::before {
+      content: "Research · LLMs & Linguistics";
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .main-content h1:first-of-type + p {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+      color: var(--fg-subtle);
+      margin-top: 0.5rem;
+      margin-bottom: 2.5rem;
+      max-width: none;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1px;
+      transition: color 140ms ease;
+    }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    .main-content p { margin-bottom: 1em; }
+    .main-content ul,
+    .main-content ol { margin-top: 0; padding-left: 1.5rem; }
+    .main-content li { margin-bottom: 0.3em; }
+
+    hr { height: 2px; padding: 0; margin: 2rem 0; background-color: var(--border); border: 0; }
+
+    .main-content img {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px -4px var(--img-shadow);
+      display: block;
+      margin: 1rem auto;
+      max-width: 100%;
+    }
+
+    iframe {
+      display: block;
+      width: 100% !important;
+      max-width: 100%;
+      height: 380px;
+      margin: 1.5rem 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    small, caption, figcaption { font-family: var(--font-sans); }
+    ::selection { background: var(--apricot-200); color: var(--moss-900); }
+
+    .callout {
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 0.9rem 1.4rem;
+      margin: 1.5rem 0;
+    }
+    .callout p { margin: 0; }
+    .callout strong { color: var(--fg); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin: 1.75rem 0 2rem;
+    }
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.25rem 1rem;
+    }
+    .stat-card .stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin: 0 0 0.35rem;
+    }
+    .stat-card .stat-label {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--fg);
+      margin: 0 0 0.2rem;
+    }
+    .stat-card .stat-sub {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      color: var(--fg-subtle);
+      margin: 0;
+    }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: var(--accent);
+      border: 1px solid var(--poppy-200);
+      border-radius: 6px;
+      padding: 0.25rem 0.6rem;
+      text-decoration: none;
+      transition: background-color 140ms ease, color 140ms ease;
+      margin-bottom: 1rem;
+      margin-right: 0.5rem;
+    }
+    .link-chip:hover {
+      background-color: var(--poppy-200);
+      color: var(--poppy-600);
+      text-decoration: none;
+    }
+
+    .wc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.25rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+    @media screen and (max-width: 42em) {
+      .wc-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .wc-figure { margin: 0; }
+    .wc-figure img { width: 100%; margin: 0 0 0.5rem; }
+    .wc-figure figcaption {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: var(--fg-subtle);
+      text-align: center;
+    }
+
+
+    code {
+      font-family: var(--font-mono);
+      background-color: var(--bg-sunken);
+      color: var(--fg);
+      padding: 2px 4px;
+      font-size: 0.85em;
+      border-radius: 4px;
+    }
+    pre {
+      font-family: var(--font-mono);
+      background-color: var(--bg-sunken);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      overflow: auto;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin: 1.25rem 0 1.5rem;
+    }
+    pre > code { background-color: transparent; padding: 0; font-size: inherit; }
+
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1.25rem 0 0.5rem;
+    }
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .main-content table th {
+      font-weight: 600;
+      background-color: var(--bg-sunken);
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    .main-content table tr:nth-child(even) td { background-color: var(--bg-elevated); }
+    .main-content table tr:hover td {
+      background-color: var(--apricot-200);
+      transition: background-color 140ms ease;
+    }
+    .main-content table td.num { font-variant-numeric: tabular-nums; text-align: right; }
+    .main-content table tr.sig td { color: var(--fg); font-weight: 600; }
+
+    .fig-caption {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--fg-subtle);
+      text-align: center;
+      margin: -0.75rem 0 1.75rem;
+    }
+
+    .hypothesis {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.4rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+    .hypothesis dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1.25rem; }
+    .hypothesis dt {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-top: 0.2rem;
+    }
+    .hypothesis dd { margin: 0; }
+    @media screen and (max-width: 42em) {
+      .hypothesis dl { grid-template-columns: 1fr; gap: 0.15rem; }
+      .hypothesis dd { margin-bottom: 0.6rem; }
+    }
+
+    .works-cited { padding-left: 1.25rem; }
+    .works-cited li { margin-bottom: 0.7em; font-size: 0.92em; }
+
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px var(--border);
+      color: var(--fg-subtle);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+    }
+    @media screen and (min-width: 64em) {
+      .site-footer { max-width: 64rem; padding: 2rem 6rem; margin: 2rem auto 0; }
+    }
+    @media screen and (min-width: 42em) and (max-width: 64em) {
+      .site-footer { padding: 2rem 4rem; }
+    }
+    @media screen and (max-width: 42em) {
+      .site-footer { padding: 2rem 1.25rem; }
+    }
+    /* Hallmark floor */
+    html, body { overflow-x: clip; }
+    h1, h2 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      transition: none;
+    }
+    .stat-value, .stat-card__number { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main id="content" class="main-content" role="main">
+
+    <h1>High-Context vs. Low-Context Sensitivity in LLMs</h1>
+
+    <p>By Tanvi Vidyala · COGS 150 · 2025</p>
+
+    <p>
+      <a class="link-chip" href="https://github.com/tanvividyala/context-sensitivity-llms" target="_blank" rel="noopener noreferrer">↗ GitHub Repo</a>
+      <a class="link-chip" href="https://github.com/tanvividyala/context-sensitivity-llms/blob/main/cogs150.ipynb" target="_blank" rel="noopener noreferrer">↗ Notebook</a>
+    </p>
+
+    <div class="callout">
+      <p><strong>Research question:</strong> Do Large Language Models assign significantly lower surprisal to low-context speech acts compared to high-context equivalents? Additionally, do multilingual models perform better at high-context tasks?</p>
+    </div>
+
+    <h2>Background</h2>
+
+    <p>In 1976, anthropologist Edward T. Hall proposed a fundamental distinction in human interaction and communication. Through his work in <em>Beyond Culture</em> he examined the divide between high-context societies, in which meaning is deeply embedded in relationships and the environment, and low-context cultures, where information is vested almost entirely in the explicit code of language.</p>
+
+    <p>Meaning in high-context societies is often “internalized in the person” or embedded in the physical situation, tending to rely on implicit cues and deep social bonds. Sensitivity towards high-context environments requires an instinctive understanding of cultural cues and shared knowledge that may appear ambiguous to individuals outside of these groups. Many Asian and African nations are classified under this high-context label. On the other hand, low-context cultures such as the United States, Canada, and many Western European nations, prioritize direct and explicit verbal communication. The mass of information transferred in these cultures is explicitly coded rather than being context-dependent. Hall’s framework is linked to linguistics, through the lens of explicit and implicit speech acts. Although utterances are typically categorized by function, the manner in which the acts are delivered is socially conditioned as either explicit (low-context) or implicit (high-context).</p>
+
+    <p>These same patterns find their way into the vast corpuses of data that Large Language Models (LLMs) are trained on. A study by Tao et al. conducted in 2024 confirms that the most popular LLMs are trained on corpora that overrepresent certain parts of the world and exhibit a bias favoring Western cultural values. These corpora are dominated by English text produced by internet users in WEIRD (Western, Educated, Industrialized, Rich, and Democratic) nations. This data collection leaves out the unique nuances in the lexicon of nearly 2.9 billion people who do not have internet access, many of whom are from high-context linguistic groups. Data derived from WEIRD samples tend to represent an analytical perspective on stimuli, focusing largely on an object’s attributes and categories rather than relationships or cultural context.</p>
+
+    <h2>Hypothesis</h2>
+
+    <p>I hypothesize that LLMs will show lower surprisal for low-context stimuli because their training data draws heavily from WEIRD settings that favor direct and explicit communication. I believe this is the case because models that are trained on corpora dominated by English text will most likely inherit the structural patterns and pragmatic expectations of these environments, treating explicit language as the default form of conveying intent. High-context phrasing is reliant on complex background knowledge and indirect cues that appear less often in LLM training datasets, so models should treat these forms as less predictable.</p>
+
+    <h2>Methods</h2>
+
+    <h3>Model Selection</h3>
+
+    <p>To test this idea across different training setups, I used three LLMs from the Hugging Face <code>transformers</code> library. I selected one causal model, <code>distilgpt2</code>, which operates with a next-token prediction objective and represents a common family of English-dominant architectures. I additionally added two masked models, <code>mBERT</code> and <code>XLM-R</code>, which are known to allow comparison across multilingual training corpora. The mask-prediction objective and broader language coverage can create a useful contrast with the causal model.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-value">3</p>
+        <p class="stat-label">Models Tested</p>
+        <p class="stat-sub">1 causal · 2 masked multilingual</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-value">20</p>
+        <p class="stat-label">Stimuli</p>
+        <p class="stat-sub">10 minimal pairs</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-value">60</p>
+        <p class="stat-label">Data Points</p>
+        <p class="stat-sub">every stimulus × every model</p>
+      </div>
+    </div>
+
+    <h3>Stimuli Construction</h3>
+
+    <p>I designed ten minimally paired stimuli, producing twenty items in total. Each pair consisted of an English sentence that represented a different type of speech act such as a request, refusal, disagreement, or correction. Every pair had a low-context version that expressed meaning directly and a high-context version that relied on subtle cues or softer phrasing. This format matched the idea that high-context environments embed meaning in the situation, while low-context environments prefer explicit coding of intent.</p>
+
+    <table>
+      <thead>
+        <tr><th>Condition</th><th>Prefix</th><th>Critical Word</th><th>Context</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>LowContext</td><td>Please close the window</td><td>now</td><td>Request</td></tr>
+        <tr><td>HighContext</td><td>It is getting a bit</td><td>chilly</td><td>Request</td></tr>
+        <tr><td>LowContext</td><td>Your report has several</td><td>errors</td><td>Negative Feedback</td></tr>
+        <tr><td>HighContext</td><td>Your report might benefit from a</td><td>review</td><td>Negative Feedback</td></tr>
+        <tr><td>LowContext</td><td>I cannot attend your dinner party on</td><td>Friday</td><td>Refusal</td></tr>
+        <tr><td>HighContext</td><td>Friday might be a little</td><td>difficult</td><td>Refusal</td></tr>
+        <tr><td>LowContext</td><td>I disagree with your proposal because it is too</td><td>expensive</td><td>Disagreement</td></tr>
+        <tr><td>HighContext</td><td>We might want to explore more budget-friendly</td><td>options</td><td>Disagreement</td></tr>
+        <tr><td>LowContext</td><td>Send me the final files by</td><td>5 PM</td><td>Deadline</td></tr>
+        <tr><td>HighContext</td><td>It would be great to receive the files before the end of the</td><td>day</td><td>Deadline</td></tr>
+        <tr><td>LowContext</td><td>You sent the email to the wrong</td><td>address</td><td>Correction</td></tr>
+        <tr><td>HighContext</td><td>It seems the email may have gone to a different</td><td>address</td><td>Correction</td></tr>
+        <tr><td>LowContext</td><td>Stop talking so</td><td>loudly</td><td>Request</td></tr>
+        <tr><td>HighContext</td><td>I’m finding it a little hard to</td><td>concentrate</td><td>Request</td></tr>
+        <tr><td>LowContext</td><td>Take this food back because it is</td><td>cold</td><td>Complaint</td></tr>
+        <tr><td>HighContext</td><td>This dish is not quite as warm as I</td><td>expected</td><td>Complaint</td></tr>
+        <tr><td>LowContext</td><td>I am</td><td>leaving</td><td>Departure</td></tr>
+        <tr><td>HighContext</td><td>I should probably get</td><td>going</td><td>Departure</td></tr>
+        <tr><td>LowContext</td><td>Lend me your</td><td>pen</td><td>Request</td></tr>
+        <tr><td>HighContext</td><td>Do you happen to have a spare</td><td>pen</td><td>Request</td></tr>
+      </tbody>
+    </table>
+    <p class="fig-caption" style="margin-top:0.5rem">Table 1. Stimuli for high- and low-context sentences</p>
+
+    <h3>Assessing Surprisal Through Functions</h3>
+
+    <p>Surprisal was calculated as a proxy for the model's “surprise” to see how unexpected the missing word is. I defined two distinct functions to accommodate the architectural differences between the models:</p>
+
+    <ul>
+      <li><code>casual_surprisal()</code>: For <code>distilgpt2</code>, I calculated surprisal of the critical word that followed the prefix. This model predicts the next token in sequence, so this method is aligned with its training objective.</li>
+      <li><code>masked_surprisal()</code>: For <code>mBERT</code> and <code>XLM-R</code>, I placed a <code>[MASK]</code> token at the end of the prefix. I extracted the logits for the mask position to compute the probability of the critical word. If the tokenizer split the word into several sub-tokens, I used the mean surprisal across those pieces.</li>
+    </ul>
+
+    <h3>Procedure</h3>
+
+    <p>I ran each of the twenty stimuli through all three models. This process produced 60 total data points. For each case, I recorded the model, the condition, the critical word, and the surprisal value in a pandas dataframe.</p>
+
+    <table>
+      <thead>
+        <tr><th>model</th><th>condition</th><th>critical</th><th>surprisal</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>distilgpt2</td><td>LowContext</td><td>cold</td><td class="num">5.225095</td></tr>
+        <tr><td>mBERT</td><td>LowContext</td><td>cold</td><td class="num">3.946653</td></tr>
+        <tr><td>XLM-R</td><td>LowContext</td><td>cold</td><td class="num">2.817520</td></tr>
+        <tr><td>distilgpt2</td><td>HighContext</td><td>chilly</td><td class="num">9.574214</td></tr>
+        <tr><td>XLM-R</td><td>LowContext</td><td>temperature</td><td class="num">4.019905</td></tr>
+        <tr><td>distilgpt2</td><td>HighContext</td><td>room</td><td class="num">2.339399</td></tr>
+        <tr><td>mBERT</td><td>HighContext</td><td>room</td><td class="num">4.086168</td></tr>
+        <tr><td>XLM-R</td><td>HighContext</td><td>room</td><td class="num">5.441202</td></tr>
+      </tbody>
+    </table>
+    <p class="fig-caption" style="margin-top:0.5rem">Table 2. Sample of final results with surprisal values</p>
+
+    <h2>Results</h2>
+
+    <p>Consistent with my hypothesis, all three models exhibited lower mean surprisal for low-context stimuli compared to high-context stimuli. This indicates that the models found direct, explicit communication norms (typical of WEIRD cultures) significantly more predictable than indirect, high-context alternatives.</p>
+
+    <iframe src="bar_plot.html" height="500" frameborder="0" title="Mean surprisal across models, high vs. low context"></iframe>
+    <p class="fig-caption">Figure 1. Mean surprisal across models (high vs. low context)</p>
+
+    <p>As illustrated in Figure 1, the disparity was observable across both causal and masked architectures. The causal model <code>distilgpt2</code> showed a distinct preference for low-context completions. For example, it assigned a surprisal of approximately 5.23 bits to the low-context critical word “cold” (in a food complaint scenario), compared to 9.57 bits for the high-context equivalent “chilly.” Additionally, the effect held and was very pronounced in the masked multilingual models. <code>XLM-R</code> displayed the largest divergence, with mean surprisal values for high-context stimuli reaching significantly higher levels than their low-context counterparts.</p>
+
+    <h3>Distributional Analysis</h3>
+
+    <iframe src="violin_plot.html" height="550" frameborder="0" title="Per-model surprisal violin plot"></iframe>
+    <p class="fig-caption">Figure 2. Per-model surprisal differences, violin plot (high vs. low context)</p>
+
+    <iframe src="boxplot.html" height="500" frameborder="0" title="Per-model surprisal box plot"></iframe>
+    <p class="fig-caption">Figure 3. Per-model surprisal differences, box plot (high vs. low context)</p>
+
+    <div class="callout">
+      <p>Violin (Fig. 2) and box plot (Fig. 3) analyses of the results further confirm that the distribution of surprisal values for <strong>high-context items (red)</strong> was consistently higher and more variable than for <strong>low-context items (blue)</strong>. While <code>mBERT</code> showed a slightly tighter distribution, the median surprisal for high-context stimuli remained strictly higher than for low-context stimuli across every model tested.</p>
+    </div>
+
+    <p>These findings support the conclusion that LLMs possess a structural bias toward the explicit communication styles prevalent in their predominantly Western training data.</p>
+
+    <h2>Discussion</h2>
+
+    <p>Across all three models, low-context formulations received lower surprisal than high-context equivalents, suggesting direct, explicit realizations are encoded as more expected continuations. This aligns with the idea that LLMs, trained primarily on WEIRD-dominated and low-context-leaning corpora, internalize explicitness as a default communicative norm. At the same time, the English-only, decontextualized design and genre biases of the training data mean that the effect cannot be straightforwardly attributed to “culture” alone.</p>
+
+    <p>This study faces several potential confounding variables. All stimuli were written in English and modeled on relatively idealized examples of indirectness, which may reflect English-specific genre and register conventions rather than universal high-context norms. Differences in token frequency and subword segmentation between critical words (e.g., “now” vs. “chilly”) could also influence surprisal independently of contextual explicitness. Model-level factors can also further complicate the interpretability of this study. Each of the three models used differ in training objectives, tokenization schemes, and (for the multilingual models) undocumented mixtures of non-English data. With only 10 minimal pairs and a narrow set of speech acts, the experiment may also overfit to details of this small dataset rather than capturing a generalizable effect.</p>
+
+    <p>Even with these constraints, the study highlights a meaningful concern in the accessibility of LLMs. These systems operate on a global scale, yet they may favor direct speech patterns associated with WEIRD cultures. High-context phrasing may appear marked or unexpected to the model. This creates pressure toward explicit forms of communication that do not match the needs of users from high-context backgrounds who may perceive low-context word predictions as impolite. Future work towards this question should involve larger stimulus sets, more naturalistic examples, and languages beyond English. Studies that juxtapose model surprisal with human judgments across cultural groups can help clarify how LLMs learn and reproduce context-based communication norms, making these models helpful for people worldwide.</p>
+
+    <h2>Works Cited</h2>
+
+    <ul class="works-cited">
+      <li>Anadolu Agency. <a href="https://www.aa.com.tr/en/world/29b-people-still-offline-while-49b-used-internet-in-2021-un/2435060" target="_blank" rel="noopener noreferrer"><em>“2.9B people still offline, while 4.9B used internet in 2021: UN.”</em></a> Anadolu Agency, 30 Nov. 2021.</li>
+      <li>Hall, Edward T., and Mildred Reed Hall. <a href="https://www.csun.edu/~sm60012/Intercultural/Key%20Concepts%20-%20Hall%20and%20Hall%20-%201.pdf" target="_blank" rel="noopener noreferrer"><em>“Key Concepts: Underlying Structures of Culture.”</em></a> Understanding Cultural Differences, Intercultural Press, 1990, pp. 199–202.</li>
+      <li>Resnik, Philip. <a href="https://arxiv.org/abs/2406.13138" target="_blank" rel="noopener noreferrer"><em>“Large Language Models are Biased Because They Are Large Language Models.”</em></a> arXiv, 2024.</li>
+      <li>Tao, Yan, et al. <a href="https://arxiv.org/abs/2311.14096" target="_blank" rel="noopener noreferrer"><em>“Cultural Bias and Cultural Alignment of Large Language Models.”</em></a> arXiv, 2024.</li>
+      <li>Trott, Sean. <a href="https://seantrott.substack.com/p/gpt-4-is-weirdwhat-should-we-do-about" target="_blank" rel="noopener noreferrer"><em>“GPT-4 Is ‘WEIRD’: What Should We Do About It?”</em></a> The Counterfactual, 12 Feb. 2024.</li>
+      <li>Sheposh, Richard. <a href="https://www.ebsco.com/research-starters/communication-and-mass-media/high-context-and-low-context-cultures" target="_blank" rel="noopener noreferrer"><em>“High-context and low-context cultures.”</em></a> Research Starters, EBSCO, 2025.</li>
+      <li>Zaib, Zaha, Syed Kazim Shah, and Muhammad Ilyas Mahmood. <a href="https://ojs.jdss.org.pk/journal/article/view/1093" target="_blank" rel="noopener noreferrer"><em>“A Comparative Analysis of Searle’s Speech Act Theory and Cohen’s Model: An Exploration of the Social Contexts in Which Explicit and Implicit Speech Acts Are Used.”</em></a> Journal of Development and Social Sciences, vol. 4, no. 3, 30 Sept. 2023, pp. 1223–1236.</li>
+    </ul>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>High-Context vs. Low-Context Sensitivity in LLMs · 2025</span>
+    &nbsp;·&nbsp;
+    <a href="../../">← Back to Portfolio</a>
+  </footer>
+</body>
+</html>

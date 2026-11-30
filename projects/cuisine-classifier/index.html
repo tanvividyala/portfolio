@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuisine Classifier | Tanvi Vidyala</title>
+  <meta name="description" content="Using a classification model to understand regional differences in nutrition between American and European recipes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../../images/sun-logo.svg">
+  <link rel="icon" type="image/png" href="../../images/sun-icon.png">
+  <style>
+    /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: polish
+     * paper: #fcfcfc · accent: portfolio accent · display: Cooper BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept
+     * axes: brand/brand/brand · posture: kept · contrast: pass · fold: pass · v2.0.0 */
+    /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, long case-study copy kept as written */
+    @font-face {
+      font-family: "Cooper BT";
+      src: url("../../fonts/CooperMdBT-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-family: sans-serif; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; }
+    a { background-color: transparent; }
+    a:active, a:hover { outline: 0; }
+    img { border: 0; max-width: 100%; }
+    hr { box-sizing: content-box; height: 0; }
+    table { border-collapse: collapse; border-spacing: 0; }
+    td, th { padding: 0; }
+
+    :root {
+      --poppy:       #e2645d;
+      --sage:        #8ba07e;
+      --cream:       #fcfaf2;
+      --apricot:     #eda23e;
+      --moss:        #6b3a35;
+      --moss-900:    #3a2420;
+      --cream-50:    #fffdf9;
+      --cream-100:   #fcfaf2;
+      --cream-200:   #f5eeda;
+      --cream-300:   #ecdbae;
+      --moss-300:    #a3897f;
+      --moss-700:    #5c3a33;
+      --poppy-200:   #f6c6c2;
+      --poppy-600:   #c94c46;
+      --apricot-200: #fbdcac;
+      --apricot-600: #d98a2c;
+      --sage-200:    #d4ddc9;
+      --sage-600:    #718c68;
+      --bg:          #fcfcfc;
+      --img-shadow:  rgba(58, 36, 32, 0.12);
+      --bg-elevated: var(--cream-50);
+      --bg-sunken:   var(--cream-200);
+      --fg:          var(--moss-900);
+      --fg-muted:    var(--moss-700);
+      --fg-subtle:   var(--moss-300);
+      --accent:      var(--poppy);
+      --accent-hover:var(--poppy-600);
+      --success:     var(--sage-600);
+      --highlight:   var(--apricot);
+      --border:      var(--cream-300);
+      --font-display:"Cooper BT", "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-sans:   "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-mono:   "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg-muted);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .main-content { word-wrap: break-word; padding-top: 3rem; }
+    @media screen and (min-width: 64em) {
+      .main-content { max-width: 64rem; padding: 3rem 6rem 4rem; margin: 0 auto; font-size: 1.1rem; }
+    }
+    @media screen and (min-width: 42em) and (max-width: 64em) {
+      .main-content { padding: 3rem 4rem 4rem; font-size: 1.1rem; }
+    }
+    @media screen and (max-width: 42em) {
+      .main-content { padding: 2rem 1.25rem 3rem; font-size: 1rem; }
+    }
+
+    .main-content h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.2rem, 3.5vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .main-content h2,
+    .main-content h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--fg);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .main-content h4 {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: var(--fg);
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .main-content h2 {
+      padding-bottom: 0.35em;
+      border-bottom: 2px solid var(--cream-300);
+      position: relative;
+    }
+    .main-content h2::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 2.5rem;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .main-content h1:first-of-type::before {
+      content: "Data Science · Nutrition Classification";
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .main-content h1:first-of-type + p {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+      color: var(--fg-subtle);
+      margin-top: 0.5rem;
+      margin-bottom: 2.5rem;
+      max-width: none;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1px;
+      transition: color 140ms ease;
+    }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    .main-content p { margin-bottom: 1em; }
+    .main-content ul,
+    .main-content ol { margin-top: 0; padding-left: 1.5rem; }
+    .main-content li { margin-bottom: 0.3em; }
+
+    hr { height: 2px; padding: 0; margin: 2rem 0; background-color: var(--border); border: 0; }
+
+    .main-content img {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px -4px var(--img-shadow);
+      display: block;
+      margin: 1rem auto;
+      max-width: 100%;
+    }
+
+    iframe {
+      display: block;
+      width: 100% !important;
+      max-width: 100%;
+      height: 380px;
+      margin: 1.5rem 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    small, caption, figcaption { font-family: var(--font-sans); }
+    ::selection { background: var(--apricot-200); color: var(--moss-900); }
+
+    .callout {
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 0.9rem 1.4rem;
+      margin: 1.5rem 0;
+    }
+    .callout p { margin: 0; }
+    .callout strong { color: var(--fg); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin: 1.75rem 0 2rem;
+    }
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.25rem 1rem;
+    }
+    .stat-card .stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin: 0 0 0.35rem;
+    }
+    .stat-card .stat-label {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--fg);
+      margin: 0 0 0.2rem;
+    }
+    .stat-card .stat-sub {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      color: var(--fg-subtle);
+      margin: 0;
+    }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: var(--accent);
+      border: 1px solid var(--poppy-200);
+      border-radius: 6px;
+      padding: 0.25rem 0.6rem;
+      text-decoration: none;
+      transition: background-color 140ms ease, color 140ms ease;
+      margin-bottom: 1rem;
+      margin-right: 0.5rem;
+    }
+    .link-chip:hover {
+      background-color: var(--poppy-200);
+      color: var(--poppy-600);
+      text-decoration: none;
+    }
+
+    .wc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.25rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+    @media screen and (max-width: 42em) {
+      .wc-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .wc-figure { margin: 0; }
+    .wc-figure img { width: 100%; margin: 0 0 0.5rem; }
+    .wc-figure figcaption {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: var(--fg-subtle);
+      text-align: center;
+    }
+
+
+    code {
+      font-family: var(--font-mono);
+      background-color: var(--bg-sunken);
+      color: var(--fg);
+      padding: 2px 4px;
+      font-size: 0.85em;
+      border-radius: 4px;
+    }
+    pre {
+      font-family: var(--font-mono);
+      background-color: var(--bg-sunken);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      overflow: auto;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin: 1.25rem 0 1.5rem;
+    }
+    pre > code { background-color: transparent; padding: 0; font-size: inherit; }
+
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1.25rem 0 0.5rem;
+    }
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .main-content table th {
+      font-weight: 600;
+      background-color: var(--bg-sunken);
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    .main-content table tr:nth-child(even) td { background-color: var(--bg-elevated); }
+    .main-content table tr:hover td {
+      background-color: var(--apricot-200);
+      transition: background-color 140ms ease;
+    }
+    .main-content table td.num { font-variant-numeric: tabular-nums; text-align: right; }
+    .main-content table tr.sig td { color: var(--fg); font-weight: 600; }
+
+    .fig-caption {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--fg-subtle);
+      text-align: center;
+      margin: -0.75rem 0 1.75rem;
+    }
+
+    .hypothesis {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.4rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+    .hypothesis dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1.25rem; }
+    .hypothesis dt {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-top: 0.2rem;
+    }
+    .hypothesis dd { margin: 0; }
+    @media screen and (max-width: 42em) {
+      .hypothesis dl { grid-template-columns: 1fr; gap: 0.15rem; }
+      .hypothesis dd { margin-bottom: 0.6rem; }
+    }
+
+    .works-cited { padding-left: 1.25rem; }
+    .works-cited li { margin-bottom: 0.7em; font-size: 0.92em; }
+
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px var(--border);
+      color: var(--fg-subtle);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+    }
+    @media screen and (min-width: 64em) {
+      .site-footer { max-width: 64rem; padding: 2rem 6rem; margin: 2rem auto 0; }
+    }
+    @media screen and (min-width: 42em) and (max-width: 64em) {
+      .site-footer { padding: 2rem 4rem; }
+    }
+    @media screen and (max-width: 42em) {
+      .site-footer { padding: 2rem 1.25rem; }
+    }
+    /* Hallmark floor */
+    html, body { overflow-x: clip; }
+    h1, h2 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      transition: none;
+    }
+    .stat-value, .stat-card__number { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main id="content" class="main-content" role="main">
+
+    <h1>Cuisine Classifier</h1>
+
+    <p>By Tanvi Vidyala and Nithya Nair</p>
+
+    <p>
+      <a class="link-chip" href="https://github.com/tanvividyala/cuisine-classifier" target="_blank" rel="noopener noreferrer">↗ GitHub Repo</a>
+    </p>
+
+    <h2>Introduction</h2>
+
+    <p>Europeans widely claim to lead healthier lifestyles than Americans, starting with their dietary habits. For our project, we wanted to investigate whether European food is truly more nutritious than American food by comparing the nutritional information in American recipes to that of European recipes and see if we could use a classification model to distinguish these two regional cuisines. For the purposes of our study, we define a healthier recipe to be one that has a substantially lower amount of sugar, carbohydrates, sodium, and fat.</p>
+
+    <p>The datasets we use contain information from <a href="https://www.food.com" target="_blank" rel="noopener noreferrer">food.com</a> and were originally scraped for the paper <a href="https://cseweb.ucsd.edu/~jmcauley/pdfs/emnlp19c.pdf" target="_blank" rel="noopener noreferrer">Generating Personalized Recipes from Historical User Preferences</a> by Majumder et al.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-value">83,782</p>
+        <p class="stat-label">Recipes</p>
+        <p class="stat-sub">12 columns, one row per recipe</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-value">731,927</p>
+        <p class="stat-label">Reviews</p>
+        <p class="stat-sub">5 columns, one row per review</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-value">17,682</p>
+        <p class="stat-label">Cleaned Recipes</p>
+        <p class="stat-sub">tagged American or European</p>
+      </div>
+    </div>
+
+    <p>The recipes dataset columns contain the following information:</p>
+
+    <table>
+      <thead><tr><th>Column</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>NAME</code></td><td>Recipe name</td></tr>
+        <tr><td><code>ID</code></td><td>Recipe ID</td></tr>
+        <tr><td><code>MINUTES</code></td><td>Minutes to prepare recipe</td></tr>
+        <tr><td><code>CONTRIBUTER_ID</code></td><td>User ID who submitted this recipe</td></tr>
+        <tr><td><code>SUBMITTED</code></td><td>Date recipe was submitted</td></tr>
+        <tr><td><code>TAGS</code></td><td>Food.com tags for recipe</td></tr>
+        <tr><td><code>NUTRITION</code></td><td>Nutrition information in the form <code>[calories (#), total fat (PDV), sugar (PDV), sodium (PDV), protein (PDV), saturated fat (PDV), carbohydrates (PDV)]</code>; PDV = percentage of daily value</td></tr>
+        <tr><td><code>N_STEPS</code></td><td>Number of steps in recipe</td></tr>
+        <tr><td><code>STEPS</code></td><td>Text for recipe steps, in order</td></tr>
+        <tr><td><code>DESCRIPTION</code></td><td>User-provided description</td></tr>
+      </tbody>
+    </table>
+
+    <p>The interactions dataset columns include the following information:</p>
+
+    <table>
+      <thead><tr><th>Column</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>USER_ID</code></td><td>User ID</td></tr>
+        <tr><td><code>RECIPE_ID</code></td><td>Recipe ID</td></tr>
+        <tr><td><code>DATE</code></td><td>Date of interaction</td></tr>
+        <tr><td><code>RATING</code></td><td>Rating given</td></tr>
+        <tr><td><code>REVIEW</code></td><td>Review text</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Data Cleaning and Exploratory Data Analysis</h2>
+
+    <p>Before we could begin the data cleaning process, we had to:</p>
+
+    <ul>
+      <li>Merge the recipes and interactions dataset</li>
+      <li>Fill all ratings of 0 with <code>np.nan</code> (ratings of 0 mean that the user likely didn’t rate the recipe; replacing these ratings with <code>np.nan</code> means that the average rating won’t be affected by ratings of 0)</li>
+      <li>Find the average rating per recipe</li>
+      <li>Add the average rating as a Series back to our merged dataset</li>
+    </ul>
+
+    <p>Once we followed these steps, we could proceed with our cleaning. First, we dropped the duplicate rows in our dataframe, so that there was only one row per recipe. Since we don’t need any of the ratings information for our research question, we could ignore these values and just keep the first instance of each recipe in our dataframe.</p>
+
+    <p>Next, we split the values in the nutrition column into separate columns: <code>CALORIES</code>, <code>TOTAL_FAT</code>, <code>SUGAR</code>, <code>SODIUM</code>, <code>PROTEIN</code>, <code>SATURATED_FAT</code>, and <code>CARBS</code>. This made it easier to access certain nutritional information for hypothesis testing.</p>
+
+    <p>Then, we split the tags column into lists so we could only keep the recipes tagged as American or European. We located these recipes, added a <code>LABEL</code> column marking them as either American or European, and then concatenated these dataframes together.</p>
+
+    <p>Finally, we dropped columns so that we only kept ones relevant to our question, which were <code>NAME</code>, <code>INGREDIENTS</code>, <code>CALORIES</code>, <code>TOTAL_FAT</code>, <code>SUGAR</code>, <code>SODIUM</code>, <code>PROTEIN</code>, <code>SATURATED_FAT</code>, <code>CARBS</code>, and <code>LABEL</code>.</p>
+
+    <p>In total, our cleaned dataframe had 17,682 rows and 10 columns. Here are the first 5 rows of our cleaned dataframe:</p>
+
+    <table>
+      <thead>
+        <tr><th>idx</th><th>name</th><th>ingredients</th><th>calories</th><th>total_fat</th><th>sugar</th><th>sodium</th><th>protein</th><th>saturated_fat</th><th>carbs</th><th>label</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>millionaire pound cake</td><td>['butter', 'sugar', 'eggs', 'all-purpose flour'…]</td><td class="num">878.3</td><td class="num">63.0</td><td class="num">326.0</td><td class="num">13.0</td><td class="num">20.0</td><td class="num">123.0</td><td class="num">39.0</td><td>american</td></tr>
+        <tr><td>1</td><td>rter med flsk pea soup with pork</td><td>['dried yellow peas', 'water', 'salt', 'pork'…]</td><td class="num">160.4</td><td class="num">11.0</td><td class="num">0.0</td><td class="num">34.0</td><td class="num">44.0</td><td class="num">12.0</td><td class="num">0.0</td><td>american</td></tr>
+        <tr><td>2</td><td>go to bbq sauce for ribs</td><td>['tomato ketchup', 'dark brown sugar', 'apples'…]</td><td class="num">233.5</td><td class="num">0.0</td><td class="num">209.0</td><td class="num">52.0</td><td class="num">2.0</td><td class="num">0.0</td><td class="num">19.0</td><td>american</td></tr>
+        <tr><td>3</td><td>big easy gumbo</td><td>['vegetable oil', 'all-purpose flour', 'onion'…]</td><td class="num">484.1</td><td class="num">42.0</td><td class="num">7.0</td><td class="num">32.0</td><td class="num">75.0</td><td class="num">31.0</td><td class="num">6.0</td><td>american</td></tr>
+        <tr><td>4</td><td>cheeezzy potatoes</td><td>['frozen southern style hash brown potatoes', …]</td><td class="num">212.9</td><td class="num">22.0</td><td class="num">5.0</td><td class="num">16.0</td><td class="num">15.0</td><td class="num">40.0</td><td class="num">4.0</td><td>american</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Univariate Analysis</h3>
+
+    <p>We performed a univariate analysis on the number of calories.</p>
+
+    <iframe src="calorie_fig.html" height="500" frameborder="0" title="Distribution of calories"></iframe>
+
+    <p>The histogram shows a right skewed pattern, with a peak at the 175–222.9 calorie mark. As the calorie amount increases, the percentage of recipes tends to decrease, suggesting that there aren’t as many American and European recipes with more than 1,000, or even 500, calories.</p>
+
+    <h3>Bivariate Analysis</h3>
+
+    <p>For our bivariate analysis, we looked at the amount of sugar in American recipes vs. European recipes.</p>
+
+    <iframe src="sugar_box.html" height="500" frameborder="0" title="Sugar in American vs. European recipes"></iframe>
+
+    <p>The IQR of the amount of sugar for American recipes is 53 while the IQR of the amount of sugar for European recipes is 32. This suggests that there is greater variation in the amount of sugar of American recipes compared to European recipes.</p>
+
+    <h3>Word Clouds for Ingredients</h3>
+
+    <p>We created word clouds to easily visualize the differences in ingredients used in American and European cooking, highlighting similarities in staples and regional differences.</p>
+
+    <div class="wc-grid">
+      <figure class="wc-figure">
+        <img src="wordcloud_american.png" alt="Word cloud of ingredients in American recipes">
+        <figcaption>American: sugar, sauce and bolder seasonings</figcaption>
+      </figure>
+      <figure class="wc-figure">
+        <img src="wordcloud_european.png" alt="Word cloud of ingredients in European recipes">
+        <figcaption>European: fresh, whole ingredients and herbs</figcaption>
+      </figure>
+    </div>
+
+    <p>American recipes share many staples with European ones, but feature stronger representation of sugar, powder, sauce, and bolder seasonings like jalapeño, chili, bacon, and cheddar. This suggests a tendency toward richer, more heavily seasoned dishes and greater use of processed flavor additions.</p>
+
+    <p>European recipes emphasize fresh, whole ingredients such as olive oil, garlic, onion, lemon, and tomatoes. Herbs and aromatics like basil, rosemary, sage, and clove appear frequently, along with cheeses like parmesan and feta, reflecting a fresher, ingredient-forward cooking style.</p>
+
+    <h3>Interesting Aggregates</h3>
+
+    <p>For our pivot table, we chose to group by cuisine and analyze the differences in means for our nutritional data.</p>
+
+    <table>
+      <thead>
+        <tr><th>label</th><th>calories</th><th>carbs</th><th>protein</th><th>saturated_fat</th><th>sodium</th><th>sugar</th><th>total_fat</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>american</td><td class="num">453.33812</td><td class="num">13.672177</td><td class="num">36.218693</td><td class="num">44.671853</td><td class="num">34.552026</td><td class="num">69.154943</td><td class="num">35.912912</td></tr>
+        <tr><td>european</td><td class="num">452.58029</td><td class="num">13.396464</td><td class="num">36.011511</td><td class="num">43.499229</td><td class="num">28.442388</td><td class="num">45.113089</td><td class="num">35.611606</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p>There doesn’t seem to be much of a significant difference in any of the data besides two columns: <strong><code>SODIUM</code> and <code>SUGAR</code></strong>. This table helped us visualize what factors to pay special attention to later on.</p>
+    </div>
+
+    <h2>Assessment of Missingness</h2>
+
+    <p>Our cleaned dataset doesn’t contain any missing values, so for this portion, we used the merged dataset that we created before cleaning.</p>
+
+    <h3>NMAR Analysis</h3>
+
+    <p>There are three columns in the merged dataset that have a lot of missing values: <code>DESCRIPTION</code>, <code>REVIEW</code>, and <code>RATING</code>. We believe that the <code>REVIEW</code> column is NMAR because people may not give reviews if they don’t have one to give or if they don’t feel particularly strong about a recipe. In this case, not putting a review would be dependent on the review itself, either on the content of the review or whether or not they have one.</p>
+
+    <h3>Missingness Dependency</h3>
+
+    <p>To analyze missingness dependency, we decided to look at the ratings column, and analyze whether it depended on the <code>MINUTES</code> or <code>N_INGREDIENTS</code> column. The significance level we chose for both permutation tests was 0.05 and our test statistic was the absolute difference of means.</p>
+
+    <h4>Permutation Test for Ratings and Minutes</h4>
+
+    <div class="hypothesis">
+      <dl>
+        <dt>Null</dt>
+        <dd>The distribution of <code>MINUTES</code> when <code>RATINGS</code> is missing is the same as the distribution of <code>MINUTES</code> when <code>RATINGS</code> is not missing.</dd>
+        <dt>Alternative</dt>
+        <dd>The distribution of <code>MINUTES</code> when <code>RATINGS</code> is missing is not the same as the distribution of <code>MINUTES</code> when <code>RATINGS</code> is not missing.</dd>
+      </dl>
+    </div>
+
+    <p>The red line below represents the observed statistic:</p>
+
+    <iframe src="minutes_missing.html" height="450" frameborder="0" title="Permutation test for ratings and minutes"></iframe>
+
+    <p>The resulting p-value was 0.116, which is greater than 0.05. This means that we fail to reject the null hypothesis and the missingness of <code>RATINGS</code> does not depend on the <code>MINUTES</code> column.</p>
+
+    <h4>Permutation Test for Ratings and N_Ingredients</h4>
+
+    <div class="hypothesis">
+      <dl>
+        <dt>Null</dt>
+        <dd>The distribution of <code>N_INGREDIENTS</code> when <code>RATINGS</code> is missing is the same as the distribution of <code>N_INGREDIENTS</code> when <code>RATINGS</code> is not missing.</dd>
+        <dt>Alternative</dt>
+        <dd>The distribution of <code>N_INGREDIENTS</code> when <code>RATINGS</code> is missing is not the same as the distribution of <code>N_INGREDIENTS</code> when <code>RATINGS</code> is not missing.</dd>
+      </dl>
+    </div>
+
+    <p>The red line below represents the observed statistic:</p>
+
+    <iframe src="n_ingredients_missing.html" height="450" frameborder="0" title="Permutation test for ratings and number of ingredients"></iframe>
+
+    <p>The resulting p-value was 0.0, which is less than 0.05. This means that we reject the null hypothesis and the missingness of ratings does depend on the <code>N_INGREDIENTS</code> column.</p>
+
+    <h2>Hypothesis Testing</h2>
+
+    <p>For our hypothesis test, we chose to investigate whether American recipes were healthier than European recipes. As mentioned earlier, we define a healthier recipe to be one that has a lower amount of sugar, carbs, sodium, saturated fat, calories, or total fat. So, we performed permutation tests on each nutritional category.</p>
+
+    <div class="hypothesis">
+      <dl>
+        <dt>Null</dt>
+        <dd>There is a similar amount of sugar/carbs/sodium/etc. for American recipes and European recipes.</dd>
+        <dt>Alternative</dt>
+        <dd>The amount of sugar/carbs/sodium/etc. for American recipes is significantly higher than the amount for European recipes.</dd>
+        <dt>Statistic</dt>
+        <dd>Difference of means; because our hypothesis test is directional, we aren’t using the absolute difference of means here.</dd>
+        <dt>Significance</dt>
+        <dd>α = 0.05</dd>
+      </dl>
+    </div>
+
+    <p>After running the permutation tests, these were the results:</p>
+
+    <table>
+      <thead><tr><th>Nutritional Category</th><th>p-value</th></tr></thead>
+      <tbody>
+        <tr><td>calories</td><td class="num">0.4614</td></tr>
+        <tr><td>total_fat</td><td class="num">0.3761</td></tr>
+        <tr class="sig"><td>sugar</td><td class="num">0.0</td></tr>
+        <tr class="sig"><td>sodium</td><td class="num">0.0</td></tr>
+        <tr><td>protein</td><td class="num">0.3994</td></tr>
+        <tr><td>saturated_fat</td><td class="num">0.1575</td></tr>
+        <tr><td>carbs</td><td class="num">0.2214</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p>The only two nutritional categories with a p-value of less than 0.05 are <strong><code>SUGAR</code> and <code>SODIUM</code></strong>, so those are the only two cases in which we reject our null hypothesis. In other words, there is a significantly higher amount of sugar and sodium in American recipes than there is in European recipes. This suggests that, according to our operationalized definition of healthiness, European recipes are indeed healthier than American ones.</p>
+    </div>
+
+    <h2>Framing a Prediction Problem</h2>
+
+    <p><strong>Prediction problem:</strong> How can we use the nutritional facts and ingredient lists to classify whether a recipe would be tagged as European or American?</p>
+
+    <p>At the time of prediction, the nutrition information (calories, total fat, sodium, protein, saturated fat, and carbohydrates) as well as the list of ingredients in each recipe will be known.</p>
+
+    <p>This problem will be <strong>binary classification</strong> since there are two possible classes we are predicting (American or European). Our prediction will be the <code>LABEL</code> column. We'll be evaluating our model's success using both <strong>accuracy</strong> and <strong>F1-score</strong>. Accuracy is appropriate because our classes are nearly balanced, while F1-score adds to it by accounting for precision and recall, giving a more nuanced view of model performance across both cuisine categories.</p>
+
+    <h2>Baseline Model</h2>
+
+    <p>We used a <strong>Random Forest Classifier</strong> for this problem because it can handle different data types well and is robust to noise while capturing nonlinear patterns in the dataset.</p>
+
+    <p>Our baseline model used all 7 <strong>quantitative</strong> nutritional variables as predictors (<code>CALORIES</code>, <code>TOTAL_FAT</code>, <code>SUGAR</code>, <code>SODIUM</code>, <code>PROTEIN</code>, <code>SATURATED_FAT</code>, <code>CARBS</code>), as well as one <strong>nominal</strong> text feature containing lists of ingredients for each recipe: <code>INGREDIENTS</code>.</p>
+
+    <p>The <code>INGREDIENTS</code> column was turned into a quantitative variable using the built-in <code>TfidfVectorizer</code>. We also encoded the <code>LABELS</code> target column using <code>LabelEncoder</code> to turn categorical labels (American and European) into integers.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-value">0.79</p>
+        <p class="stat-label">American F1</p>
+        <p class="stat-sub">baseline model</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-value">0.77</p>
+        <p class="stat-label">European F1</p>
+        <p class="stat-sub">baseline model</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-value">77.97%</p>
+        <p class="stat-label">Accuracy</p>
+        <p class="stat-sub">baseline model</p>
+      </div>
+    </div>
+
+    <p>This indicated somewhat strong, balanced performance across both our categories. Since the two classes are nearly evenly distributed, and the model performs consistently across them, we believe the model is “good” for a baseline.</p>
+
+    <h2>Final Model</h2>
+
+    <p>First, we used a 5-fold Grid Search to find the optimal hyperparameters for our Random Forest Classification model. We assessed various values for <code>max_depth</code> and <code>min_samples_split</code>.</p>
+
+<pre><code>hyperparameters = {
+    'max_depth': [4, 8, 12, 16, 20, None],
+    'min_samples_split': [2, 5, 10, 20, 50, 100],
+}</code></pre>
+
+    <p>The best hyperparameters returned by Grid Search were <strong><code>None</code></strong> for <code>max_depth</code>, and <strong>2</strong> for <code>min_samples_split</code>. These values allow the tree to grow very deep and perform splits when a small number of samples are present to capture complex patterns in the dataset. One interesting thing to note is that these were also the default hyperparameters our baseline model was trained on!</p>
+
+    <h3>Feature Engineering</h3>
+
+    <p>Then, to help us in feature engineering, we first created a correlation matrix of each of the nutritional features. The analysis revealed several pairs of variables with strong positive correlations, indicating redundancy.</p>
+
+    <iframe src="correlation-matrix.html" height="620" frameborder="0" title="Correlation matrix of nutritional features"></iframe>
+
+    <p>In particular, <code>TOTAL_FAT</code> and <code>SATURATED_FAT</code> were highly correlated, as were <code>CARBS</code> and <code>SUGAR</code>, and multiple macronutrients showed strong associations with <code>CALORIES</code>. These relationships suggested that raw nutrients may encode overlapping information and engineering new features combining them could bring about more meaningful differences in nutritional composition. The 3 new features we engineered were <code>PROTEIN_DENSITY</code>, <code>SUGAR_CARB_RATIO</code>, and <code>SAT_FAT_RATIO</code>.</p>
+
+<pre><code>df['protein_density'] = df['protein'] / (df['calories'] + 1)
+df["sugar_carb_ratio"] = df["sugar"] / (df["carbs"] + 1e-6)
+df["sat_fat_ratio"] = df["saturated_fat"] / (df["total_fat"] + 1e-6)</code></pre>
+
+    <ul>
+      <li><code>PROTEIN_DENSITY</code>: Highlights how much protein a recipe provides relative to its calories, capturing differences in macronutrient balance between cuisines that protein alone cannot.</li>
+      <li><code>SUGAR_CARB_RATIO</code>: Measures the proportion of refined sugars within total carbs, capturing differences in carb quality between cuisines that carb content alone cannot.</li>
+      <li><code>SAT_FAT_RATIO</code>: Indicates the proportion of saturated fat within total fat, capturing differences in fat quality and their associated health risks that fat quantities alone cannot.</li>
+    </ul>
+
+    <p>We used these three new features along with <code>SODIUM</code> (which was largely uncorrelated with the other features) as the numerical features in the final model. We also used <code>INGREDIENTS</code>, unmodified from the baseline model.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-value">0.80</p>
+        <p class="stat-label">American F1</p>
+        <p class="stat-sub">up from 0.79</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-value">0.78</p>
+        <p class="stat-label">European F1</p>
+        <p class="stat-sub">up from 0.77</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-value">79.16%</p>
+        <p class="stat-label">Accuracy</p>
+        <p class="stat-sub">up from 77.97%</p>
+      </div>
+    </div>
+
+    <iframe src="confusion-matrix.html" height="500" frameborder="0" title="Confusion matrix of final model"></iframe>
+
+    <h2>Fairness Analysis</h2>
+
+    <p>To assess the fairness of our final model, we decided to evaluate whether the recall score is significantly different across both cuisine groups, American and European.</p>
+
+    <div class="hypothesis">
+      <dl>
+        <dt>Group X</dt>
+        <dd>Recipes classified as American</dd>
+        <dt>Group Y</dt>
+        <dd>Recipes classified as European</dd>
+        <dt>Metric</dt>
+        <dd>Recall</dd>
+        <dt>Null</dt>
+        <dd>Our model is fair. There is no significant difference in recall for the American and European cuisine classes, and any differences are due to random chance.</dd>
+        <dt>Alternative</dt>
+        <dd>Our model is unfair. There is a significant difference in recall for the American and European cuisine classes.</dd>
+        <dt>Statistic</dt>
+        <dd>Calculated difference in recall (~0.0256)</dd>
+        <dt>Significance</dt>
+        <dd>α = 0.05</dd>
+        <dt>P-value</dt>
+        <dd>1.0</dd>
+      </dl>
+    </div>
+
+    <iframe src="fairness-analysis.html" height="500" frameborder="0" title="Empirical distribution of difference in recall"></iframe>
+
+    <div class="callout">
+      <p>Since our p-value of 1.0 is greater than the significance level of 0.05, we <strong>fail to reject the null hypothesis</strong>, and we did not find evidence to support that our model treats American and European recipes differently.</p>
+    </div>
+
+    <h2>Contributors</h2>
+
+    <ul>
+      <li>Tanvi Vidyala: <a href="mailto:tvidyala@ucsd.edu">tvidyala@ucsd.edu</a></li>
+      <li>Nithya Nair: <a href="mailto:n5nair@ucsd.edu">n5nair@ucsd.edu</a></li>
+    </ul>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>Cuisine Classifier · 2026</span>
+    &nbsp;·&nbsp;
+    <a href="../../">← Back to Portfolio</a>
+  </footer>
+</body>
+</html>
