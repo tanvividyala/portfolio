@@ -189,8 +189,8 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  body {
-    animation: page-fade-in var(--dur-slow) var(--ease-out) both;
+  body > :not(nav) {
+    animation: page-fade-in var(--dur-slow) var(--ease-out) backwards;
   }
 }
 
@@ -333,7 +333,13 @@ body {
 
 /* Nudged up from where centering would put it. */
 @media (min-width: 769px) {
-  .tv-nook { margin-top: -3rem; }
+  /* The TV sits out past the column where the window has room, with the
+     bloom a little further out again. */
+  .tv-nook {
+    margin-top: -3rem;
+    margin-right: calc(-1 * clamp(0px, 50vw - 456px, 6rem));
+    gap: clamp(var(--space-3), 3vw, 3rem);
+  }
 }
 
 .tv-nook .flower[data-side] {

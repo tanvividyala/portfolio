@@ -130,8 +130,10 @@ export function renderProjects(project, containerElement, headingLevel = 'h2') {
       const a = document.createElement('a');
       const isExternal = p.url.startsWith('http');
       a.href = isExternal ? p.url : BASE_PATH + p.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
+      if (isExternal) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
       a.appendChild(article);
       containerElement.appendChild(a);
     } else {
@@ -151,7 +153,7 @@ export function renderProjectList(items, containerElement) {
     li.className = 'reveal';
     li.style.transitionDelay = `${Math.min(i, 8) * 60}ms`;
     li.innerHTML = `
-      <a href="${href}" target="_blank" rel="noopener noreferrer">${p.eyebrow ?? p.description}</a>
+      <a href="${href}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>${p.eyebrow ?? p.description}</a>
       ${p.year ? `<span class="list-date">${p.year}</span>` : ''}
     `;
     containerElement.appendChild(li);
