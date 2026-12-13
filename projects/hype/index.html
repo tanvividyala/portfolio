@@ -10,300 +10,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../../images/sun-logo.svg?v=2">
   <link rel="icon" type="image/png" href="../../images/sun-icon.png?v=2">
-  <style>
-    /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: polish
-     * paper: #fcfcfc · accent: portfolio accent · display: Cooper BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept
-     * axes: brand/brand/brand · posture: kept · contrast: pass · fold: pass · v2.0.0 */
-    /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, long case-study copy kept as written */
-    @font-face {
-      font-family: "Cooper BT";
-      src: url("../../fonts/CooperMdBT-Medium.ttf") format("truetype");
-      font-weight: 500;
-      font-style: normal;
-      font-display: swap;
-    }
-    
-    *, *::before, *::after { box-sizing: border-box; }
-    html { font-family: sans-serif; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
-    body { margin: 0; }
-    a { background-color: transparent; }
-    a:active, a:hover { outline: 0; }
-    img { border: 0; max-width: 100%; }
-    hr { box-sizing: content-box; height: 0; }
-    table { border-collapse: collapse; border-spacing: 0; }
-    td, th { padding: 0; }
-
-    :root {
-      --poppy:       #e2645d;
-      --sage:        #8ba07e;
-      --cream:       #fcfaf2;
-      --apricot:     #eda23e;
-      --moss:        #6b3a35;
-      --moss-900:    #3a2420;
-      --cream-50:    #fffdf9;
-      --cream-100:   #fcfaf2;
-      --cream-200:   #f5eeda;
-      --cream-300:   #ecdbae;
-      --moss-300:    #a3897f;
-      --moss-700:    #5c3a33;
-      --poppy-200:   #f6c6c2;
-      --poppy-600:   #c94c46;
-      --apricot-200: #fbdcac;
-      --apricot-600: #d98a2c;
-      --sage-200:    #d4ddc9;
-      --sage-600:    #718c68;
-      --bg:          #fcfcfc;
-      --img-shadow:  rgba(58, 36, 32, 0.12);
-      --bg-elevated: var(--cream-50);
-      --bg-sunken:   var(--cream-200);
-      --fg:          var(--moss-900);
-      --fg-muted:    var(--moss-700);
-      --fg-subtle:   var(--moss-300);
-      --accent:      var(--poppy);
-      --accent-hover:var(--poppy-600);
-      --success:     var(--sage-600);
-      --highlight:   var(--apricot);
-      --border:      var(--cream-300);
-      --font-display:"Cooper BT", "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      --font-sans:   "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      --font-mono:   "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--fg-muted);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.5;
-    }
-
-    .main-content { word-wrap: break-word; padding-top: 3rem; }
-    @media screen and (min-width: 64em) {
-      .main-content { max-width: 64rem; padding: 3rem 6rem 4rem; margin: 0 auto; font-size: calc(1.1rem + 1pt); }
-    }
-    @media screen and (min-width: 42em) and (max-width: 64em) {
-      .main-content { padding: 3rem 4rem 4rem; font-size: calc(1.1rem + 1pt); }
-    }
-    @media screen and (max-width: 42em) {
-      .main-content { padding: 2rem 1.25rem 3rem; font-size: calc(1rem + 1pt); }
-    }
-
-    .main-content h1 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(2.2rem, 3.5vw, 3rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      color: var(--fg);
-      margin-top: 2rem;
-      margin-bottom: 1rem;
-    }
-    .main-content h2,
-    .main-content h3 {
-      font-family: var(--font-display);
-      font-weight: 600;
-      color: var(--fg);
-      margin-top: 2rem;
-      margin-bottom: 1rem;
-    }
-    .main-content h4 {
-      font-family: var(--font-sans);
-      font-weight: 600;
-      color: var(--fg);
-      margin-top: 1.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .main-content h2 {
-      padding-bottom: 0.35em;
-      border-bottom: 2px solid var(--cream-300);
-      position: relative;
-    }
-    .main-content h2::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 2.5rem;
-      height: 2px;
-      background: var(--accent);
-    }
-
-    .main-content h1:first-of-type::before {
-      content: "Data Science · Skincare Marketing Analysis";
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.6rem;
-    }
-    .main-content h1:first-of-type + p {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.03em;
-      color: var(--fg-subtle);
-      margin-top: 0.5rem;
-      margin-bottom: 2.5rem;
-      max-width: none;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      text-underline-offset: 0.2em;
-      text-decoration-thickness: 1px;
-      transition: color 140ms ease;
-    }
-    a:hover { color: var(--accent-hover); text-decoration: underline; }
-
-    .main-content p { margin-bottom: 1em; }
-    .main-content ul,
-    .main-content ol { margin-top: 0; padding-left: 1.5rem; }
-    .main-content li { margin-bottom: 0.3em; }
-
-    hr { height: 2px; padding: 0; margin: 2rem 0; background-color: var(--border); border: 0; }
-
-    .main-content img {
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 16px -4px var(--img-shadow);
-      display: block;
-      margin: 1rem auto;
-      max-width: 100%;
-    }
-
-    iframe {
-      display: block;
-      width: 100% !important;
-      max-width: 100%;
-      height: 380px;
-      margin: 1.5rem 0;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    small, caption, figcaption { font-family: var(--font-sans); }
-    ::selection { background: var(--apricot-200); color: var(--moss-900); }
-
-    .callout {
-      background: var(--bg-elevated);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 10px 10px 0;
-      padding: 0.9rem 1.4rem;
-      margin: 1.5rem 0;
-    }
-    .callout p { margin: 0; }
-    .callout strong { color: var(--fg); }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1rem;
-      margin: 1.75rem 0 2rem;
-    }
-    .stat-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem 1.25rem 1rem;
-    }
-    .stat-card .stat-value {
-      font-family: var(--font-display);
-      font-size: clamp(1.9rem, 3vw, 2.4rem);
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-      margin: 0 0 0.35rem;
-    }
-    .stat-card .stat-label {
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--fg);
-      margin: 0 0 0.2rem;
-    }
-    .stat-card .stat-sub {
-      font-family: var(--font-sans);
-      font-size: 0.68rem;
-      color: var(--fg-subtle);
-      margin: 0;
-    }
-
-    .link-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      color: var(--accent);
-      border: 1px solid var(--poppy-200);
-      border-radius: 6px;
-      padding: 0.25rem 0.6rem;
-      text-decoration: none;
-      transition: background-color 140ms ease, color 140ms ease;
-      margin-bottom: 1rem;
-      margin-right: 0.5rem;
-    }
-    .link-chip:hover {
-      background-color: var(--poppy-200);
-      color: var(--poppy-600);
-      text-decoration: none;
-    }
-
-    .wc-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 1.25rem;
-      margin: 1.25rem 0 1.5rem;
-    }
-    @media screen and (max-width: 42em) {
-      .wc-grid { grid-template-columns: minmax(0, 1fr); }
-    }
-    .wc-figure { margin: 0; }
-    .wc-figure img { width: 100%; margin: 0 0 0.5rem; }
-    .wc-figure figcaption {
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      color: var(--fg-subtle);
-      text-align: center;
-    }
-
-    .site-footer {
-      padding-top: 2rem;
-      margin-top: 2rem;
-      border-top: solid 1px var(--border);
-      color: var(--fg-subtle);
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-    }
-    @media screen and (min-width: 64em) {
-      .site-footer { max-width: 64rem; padding: 2rem 6rem; margin: 2rem auto 0; }
-    }
-    @media screen and (min-width: 42em) and (max-width: 64em) {
-      .site-footer { padding: 2rem 4rem; }
-    }
-    @media screen and (max-width: 42em) {
-      .site-footer { padding: 2rem 1.25rem; }
-    }
-    /* Hallmark floor */
-    html, body { overflow-x: clip; }
-    h1, h2 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
-    a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-      transition: none;
-    }
-    .stat-value, .stat-card__number { font-variant-numeric: tabular-nums; }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../blog.js" defer></script>
 </head>
 <body>
-  <main id="content" class="main-content" role="main">
+  <nav class="site-nav" aria-label="Primary">
+    <a class="nav-logo" href="../../" aria-label="Home">
+      <img class="nav-logo__mark" src="../../images/sun-logo.svg" alt="">
+      <img class="nav-logo__mark nav-logo__mark--surprised" src="../../images/sun-logo-surprised.svg" alt="">
+    </a>
+    <div class="nav-links"><a href="../../">Home</a></div>
+    <button class="nav-hamburger" type="button" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="blog-card">
+    <a class="blog-close" href="../../" aria-label="Close and go back home">&times;</a>
+
+    <aside class="blog-side" aria-label="About this post">
+      <div class="blog-side__inner">
+        <nav class="blog-toc" aria-label="Contents" hidden>
+          <p class="blog-toc__label">Contents</p>
+          <ul></ul>
+        </nav>
+      </div>
+    </aside>
+
+    <main id="content" class="main-content">
 
     <h1>Hype vs. Hyperpigmentation</h1>
 
@@ -425,13 +157,8 @@
 
     <p>Limitations include our datasets being primarily English-language and coming from a single storefront each, which may introduce bias from the platform's formatting rather than pure regional differences. Future work could expand to more localized brands, incorporate multilingual sentiment analysis, and include a wider variety of Asian and Western countries beyond the US and South Korea.</p>
 
-
-  </main>
-
-  <footer class="site-footer">
-    <span>Hype vs. Hyperpigmentation · 2025</span>
-    &nbsp;·&nbsp;
-    <a href="../../">← Back to Portfolio</a>
-  </footer>
+    <img class="blog-end" src="../../images/sun-logo.svg" alt="">
+    </main>
+  </div>
 </body>
 </html>

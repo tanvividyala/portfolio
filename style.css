@@ -189,8 +189,8 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  body {
-    animation: page-fade-in var(--dur-slow) var(--ease-out) both;
+  body > :not(nav) {
+    animation: page-fade-in var(--dur-slow) var(--ease-out) backwards;
   }
 }
 
@@ -331,9 +331,15 @@ body {
   gap: var(--space-3);
 }
 
-/* Nudged up and to the right of where centering would put it. */
+/* Nudged up from where centering would put it. */
 @media (min-width: 769px) {
-  .tv-nook { margin: -3rem 0 0 2.5rem; }
+  /* The TV sits out past the column where the window has room, with the
+     bloom a little further out again. */
+  .tv-nook {
+    margin-top: -3rem;
+    margin-right: calc(-1 * clamp(0px, 50vw - 456px, 6rem));
+    gap: clamp(var(--space-3), 3vw, 3rem);
+  }
 }
 
 .tv-nook .flower[data-side] {
@@ -377,11 +383,17 @@ body {
   align-items: flex-start;
   flex: 1 1 auto;
   min-width: 0;
-  gap: var(--space-5);
+  gap: var(--space-2);
 }
 
 .intro-hero h1 {
   margin: 0;
+}
+
+.intro-email {
+  margin: 0;
+  font-family: var(--font-mono);
+  color: var(--accent);
 }
 
 .intro-text {
@@ -1453,6 +1465,16 @@ textarea.field__input {
   gap: clamp(2rem, 6vw, 6rem);
 }
 
+/* Same column as the page content, so the footer's edges line up with it. */
+@media (min-width: 769px) {
+  .footer-contact {
+    max-width: 880px;
+    margin: 0 auto;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+}
+
 .footer-text {
   flex: 0 1 28rem;
   min-width: 0;
@@ -2111,4 +2133,36 @@ textarea.field__input {
   .footer-carousel__slide.is-active:hover figcaption {
     transform: translate(-50%, 0);
   }
+}
+
+/* The home carousel sits at the right edge of the column, so until the gutter
+   is wide enough for a caption beside it, the caption goes over the photo. */
+@media (max-width: 1199px) {
+  .intro .footer-carousel__slide figcaption {
+    left: 50%;
+    top: 0.75rem;
+    margin-left: 0;
+    max-width: calc(100% - 2rem);
+    text-align: center;
+    transform: translate(-50%, -6px);
+  }
+
+  .intro .footer-carousel__slide figcaption::after {
+    top: auto;
+    left: 50%;
+    bottom: -0.4rem;
+    transform: translateX(-50%);
+    border-width: 0.4rem 0.4rem 0;
+    border-color: var(--bg-elevated) transparent transparent transparent;
+  }
+
+  .intro .footer-carousel__slide.is-active:hover figcaption {
+    transform: translate(-50%, 0);
+  }
+}
+
+/* The decorative blooms hang past the window edge; don't let them make the
+   page scroll sideways. */
+html {
+  overflow-x: clip;
 }
