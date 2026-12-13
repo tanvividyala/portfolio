@@ -45,7 +45,8 @@ const logo = document.createElement('a');
 logo.className = 'nav-logo';
 logo.href = BASE_PATH;
 logo.setAttribute('aria-label', 'Home');
-logo.innerHTML = `<img class="nav-logo__mark" src="${BASE_PATH}images/sun-logo.svg" alt="" aria-hidden="true">`;
+logo.innerHTML = `<img class="nav-logo__mark" src="${BASE_PATH}images/sun-logo.svg" alt="" aria-hidden="true">
+  <img class="nav-logo__mark nav-logo__mark--surprised" src="${BASE_PATH}images/sun-logo-surprised.svg" alt="" aria-hidden="true">`;
 nav.appendChild(logo);
 
 const navLinks = document.createElement('div');
@@ -195,12 +196,15 @@ document.body.insertAdjacentHTML('beforeend', `
             <a href="https://github.com/tanvividyala" class="footer-value" target="_blank" rel="noopener noreferrer">/tanvividyala</a>
           </div>
         </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© Tanvi Vidyala</span>
+    </div>
       </div>
       <div class="footer-carousel">
         <div class="footer-carousel__track">
           <figure class="footer-carousel__slide is-active">
             <div class="footer-carousel__photo"><img src="${BASE_PATH}images/tanvihero.png" alt="Illustration of Tanvi"></div>
-            <figcaption>tanvi vidyala</figcaption>
+            <figcaption>It's me!</figcaption>
           </figure>
           <figure class="footer-carousel__slide">
             <div class="footer-carousel__photo"><img src="${BASE_PATH}images/tanvi1.jpeg" alt="Tanvi and her dog Eevee"></div>
@@ -238,9 +242,6 @@ document.body.insertAdjacentHTML('beforeend', `
           <button class="footer-carousel__dot" aria-label="Show photo 6"></button>
         </div>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">© Tanvi Vidyala</span>
     </div>
   </footer>
 `);

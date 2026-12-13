@@ -229,6 +229,7 @@ html {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip; /* spinning gutter blooms must not scroll the page sideways */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -244,7 +245,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-size: 100%;
+  font-size: calc(100% + 1pt);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -322,6 +323,25 @@ body {
   margin-top: 0;
 }
 
+/* The TV and the bloom beside it, standing on the same line. */
+.tv-nook {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+/* Nudged up and to the right of where centering would put it. */
+@media (min-width: 769px) {
+  .tv-nook { margin: -3rem 0 0 2.5rem; }
+}
+
+.tv-nook .flower[data-side] {
+  position: relative;
+  right: auto;
+  flex: 0 0 auto;
+}
+
 /* Text column on the left, picture on the right, roughly 65/35. */
 .intro {
   display: grid;
@@ -383,7 +403,7 @@ body {
 }
 
 .intro-body {
-  font-size: 1rem;
+  font-size: calc(1rem + 1pt);
   line-height: 1.45;
   color: var(--fg-muted);
   max-width: 70rem;
@@ -433,12 +453,13 @@ nav {
   width: 3.8rem;
   height: 3.8rem;
   flex-shrink: 0;
-  transition: transform var(--dur-base) var(--ease-spring);
 }
 
-.nav-logo:hover .nav-logo__mark {
-  transform: rotate(-8deg) scale(1.08);
-}
+/* Hovering or focusing the sun swaps its smile for a surprised "o". */
+.nav-logo__mark--surprised,
+.nav-logo:is(:hover, :focus-visible) .nav-logo__mark { display: none; }
+
+.nav-logo:is(:hover, :focus-visible) .nav-logo__mark--surprised { display: block; }
 
 .nav-logo__name {
   font-family: var(--font-display);
@@ -612,7 +633,7 @@ h1 {
 }
 
 .link-list li {
-  font-size: 0.95rem;
+  font-size: calc(0.95rem + 1pt);
   line-height: 1.5;
   color: var(--fg);
 }
@@ -805,7 +826,7 @@ h1 {
 }
 
 .card-desc {
-  font-size: 0.875rem;
+  font-size: calc(0.875rem + 1pt);
   color: var(--fg-muted);
   line-height: 1.65;
   margin: 0;
@@ -1428,12 +1449,12 @@ textarea.field__input {
 .footer-contact {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-7);
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 6rem);
 }
 
 .footer-text {
-  flex: 1;
+  flex: 0 1 28rem;
   min-width: 0;
 }
 
@@ -1627,7 +1648,7 @@ textarea.field__input {
 }
 
 .footer-value {
-  font-size: 0.95rem;
+  font-size: calc(0.95rem + 1pt);
   color: var(--fg);
   text-decoration: none;
 }
@@ -1706,7 +1727,7 @@ textarea.field__input {
   align-items: flex-start;
   gap: 0.55rem;
   margin: 0;
-  font-size: 1rem;
+  font-size: calc(1rem + 1pt);
   line-height: 1.4;
   cursor: pointer;
   list-style: none;
@@ -1793,6 +1814,9 @@ textarea.field__input {
      drift over it, but still under the sticky nav (z-index 100). */
   z-index: 2;
   pointer-events: none;
+  /* Nothing may hang off the end of the page and leave a blank strip under
+     the footer. Sideways stays visible for the gutter blooms. */
+  overflow-y: clip;
 }
 
 /* Palettes shared by every bloom on the page: the gutter flowers, the
@@ -1832,6 +1856,12 @@ textarea.field__input {
 
 .flower[data-side="left"]  { left: calc(-0.8rem + var(--nudge, 0rem)); }
 .flower[data-side="right"] { right: calc(-0.8rem + var(--nudge, 0rem)); }
+
+/* Narrower desktops have slim gutters, so the blooms shrink together to
+   keep the big ones off the text. */
+@media (max-width: 1199px) {
+  .flower { --fl-scale: 0.75; }
+}
 
 /* Past this width the viewport gutters outside the text column are wide
    enough for the blooms to grow and sit further out. */
@@ -2043,6 +2073,7 @@ textarea.field__input {
   }
 
   .footer-text {
+    flex: none;
     width: 100%;
   }
 

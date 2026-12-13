@@ -12,6 +12,17 @@ if (tvButton && carousel) {
   tvButton.replaceWith(tvSpot);
   carousel.replaceWith(tvButton);
   tvSpot.replaceWith(carousel);
+
+  // Stand one of the gutter blooms beside the TV, to its right.
+  const bloom = document.querySelector('.flower[data-by-tv]');
+  if (bloom) {
+    const nook = document.createElement('div');
+    nook.className = 'tv-nook';
+    tvButton.replaceWith(nook);
+    bloom.style.top = '';
+    bloom.setAttribute('aria-hidden', 'true');
+    nook.append(tvButton, bloom);
+  }
 }
 
 const projects = await fetchJSON('./lib/projects.json');
