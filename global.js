@@ -22,7 +22,7 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
 } else if (location.origin === "null") {
   // file:// protocol — build absolute path to portfolio root
   let dir = location.href.replace(/\/[^/]+$/, '/');
-  if (location.pathname.match(/\/(projects|contact|resume)\//)) {
+  if (location.pathname.match(/\/(projects|contact)\//)) {
     dir = dir.replace(/[^/]+\/$/, '');
   }
   BASE_PATH = dir;
@@ -36,7 +36,6 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
 
 let pages = [
   { url: '', title: 'Home' },
-  { url: 'https://drive.google.com/file/d/12KjI0e1KUp9v_S_9nJFfqiBH6tkNtmn9/view?usp=sharing', title: 'Resume' },
 ];
 
 let nav = document.createElement('nav');
@@ -194,10 +193,6 @@ document.body.insertAdjacentHTML('beforeend', `
           <div class="footer-row">
             <span class="footer-label"><svg class="footer-row__icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.089-.744.084-.729.084-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.42-1.305.763-1.605-2.665-.303-5.466-1.334-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</span>
             <a href="https://github.com/tanvividyala" class="footer-value" target="_blank" rel="noopener noreferrer">/tanvividyala</a>
-          </div>
-          <div class="footer-row">
-            <span class="footer-label"><svg class="footer-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6M9 9h1"/></svg>Resume</span>
-            <a href="https://drive.google.com/file/d/12KjI0e1KUp9v_S_9nJFfqiBH6tkNtmn9/view?usp=sharing" class="footer-value" target="_blank" rel="noopener noreferrer">view resume</a>
           </div>
         </div>
       </div>
