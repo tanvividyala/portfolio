@@ -38,7 +38,7 @@
     <main id="content" class="main-content">
     <h1>High-Context vs. Low-Context Sensitivity in LLMs</h1>
 
-    <p>By Tanvi Vidyala · Started in COGS 150, 2025 · Experiment redone 2026</p>
+    <p>By Tanvi Vidyala</p>
 
     <p>
       <a class="link-chip" href="https://github.com/tanvividyala/context-sensitivity-llms" target="_blank" rel="noopener noreferrer">↗ GitHub Repo</a>
@@ -56,15 +56,7 @@
 
     <p>I wanted to know whether a language model follows the second kind of sentence as easily as the first. Surprisal is one way to check. It measures how unexpected a piece of text is to a model, in bits, and lower means more expected.</p>
 
-    <h2>What was wrong with the first version</h2>
-
-    <p>The first version of this project compared the last word of two different sentences, such as "now" in "Please close the window now" and "chilly" in "It is getting a bit chilly". Some words are rarer than others whatever the context, so the comparison could not separate directness from word choice.</p>
-
-    <p>It also had other problems. There were only ten pairs and no statistical test. Every gpt2-medium score was blank. The two masked models had their blank at the very end of the sentence, where they mostly expect punctuation. The numbers quoted in the post did not match the saved results.</p>
-
-    <p>The conclusion was wrong too. The post said every model found low-context sentences more predictable. In the saved results, XLM-R averaged 5.1 bits on the high-context words and 6.9 on the low-context ones, the reverse of the claim. distilgpt2 leaned the same way, and mBERT was about even.</p>
-
-    <h2>The new design</h2>
+    <h2>Design</h2>
 
     <p>Each item is a short scene where one person says something and the other responds. The scene and the response stay fixed. Only the spoken line changes.</p>
 
