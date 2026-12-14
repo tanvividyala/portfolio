@@ -234,3 +234,24 @@ blockquote > :last-child, .callout > :last-child, .callout p { margin-bottom: 0;
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Inside the home page's sheet the home nav is already on screen. */
+.embedded body { padding-top: 1.5rem; }
+.embedded .site-nav { display: none; }
+.embedded body > :not(nav) { animation: none; }
+.embedded .blog-side__inner { top: 1.5rem; max-height: calc(100vh - 3rem); }
+.embedded .main-content :is(h2, h3, h4) { scroll-margin-top: 1.5rem; }
+
+/* ── Skills, at the foot of each writeup ─────────────────── */
+.main-content .skills h2 { font-size: 1.3rem; margin-bottom: 0.9rem; }
+.main-content .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.main-content .skill-tags li {
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}

@@ -2166,3 +2166,35 @@ textarea.field__input {
 html {
   overflow-x: clip;
 }
+
+/* ── Writeup sheet (sheet.js) ────────────────────────────────
+   A project opens as a page that slides up over the home page. */
+html.has-sheet { overflow: hidden; scrollbar-gutter: stable; }
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear var(--sheet-time, 480ms);
+}
+
+.sheet__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #f5eeda;
+  transform: translateY(100%);
+  box-shadow: 0 -12px 40px rgb(58 36 32 / 0.14);
+  transition: transform var(--sheet-time, 480ms) var(--ease-out);
+}
+
+.sheet--open { visibility: visible; pointer-events: auto; transition: none; }
+.sheet--open .sheet__frame { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet { --sheet-time: 1ms; }
+}

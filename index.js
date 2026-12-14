@@ -1,5 +1,6 @@
 import { fetchJSON, renderProjectList, fetchGitHubData } from './global.js';
 import './tv.js';
+import './sheet.js';
 
 // On the home page the TV sits in the footer and the photo carousel takes
 // its place next to the intro. global.js has already built the footer (and

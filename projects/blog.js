@@ -1,3 +1,7 @@
+// Opened from the home page, the writeup sits in a sheet under the home nav.
+const embedded = window.frameElement?.classList.contains('sheet__frame') ?? false;
+document.documentElement.classList.toggle('embedded', embedded);
+
 // Fills in the writeup sidebar: the contents list built from the section
 // headings, and a marker on the section being read.
 const content = document.querySelector('.main-content');
@@ -54,3 +58,27 @@ hamburger.addEventListener('click', () => {
   hamburger.classList.toggle('open');
   document.querySelector('.nav-links').classList.toggle('open');
 });
+
+if (embedded) {
+  const tell = (message) => window.parent.postMessage(message, location.origin);
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented) return;
+    const url = new URL(link.href);
+    if (url.origin === location.origin && url.pathname === new URL('../../', location.href).pathname) {
+      event.preventDefault();
+      tell('sheet:close');
+    } else if (url.hash && url.pathname === location.pathname) {
+      // Scroll without adding history, so Back still returns home.
+      event.preventDefault();
+      document.getElementById(decodeURIComponent(url.hash.slice(1)))?.scrollIntoView();
+    }
+  });
+
+  addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') tell('sheet:close');
+  });
+
+  tell('sheet:ready');
+}
