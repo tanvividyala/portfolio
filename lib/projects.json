@@ -1,12 +1,12 @@
 [
     {
-    "title": "How LLMs Work",
+    "title": "Demos I Built As a TA for COGS 9 (Introduction to Data Science)",
     "year": "2026",
     "image": "images/icons/context-llm.svg",
-    "description": "A web demo covering the fundamentals of LLM architecture for COGS 9.",
-    "url": "https://github.com/tanvividyala/llm-demo",
-    "tags": ["ai", "llms", "education"],
-    "linkLabel": "view",
+    "description": "Demos I Built As a TA for COGS 9 (Introduction to Data Science)",
+    "url": "projects/cogs9-demos/",
+    "tags": ["ai", "a/b testing", "education"],
+    "linkLabel": "writeup",
     "category": "project"
     },
 

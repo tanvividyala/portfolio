@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demos I Built As a TA for COGS 9 (Introduction to Data Science) | Tanvi Vidyala</title>
+  <meta name="description" content="Two interactive demos on how LLMs work and on A/B testing, built for COGS 9 at UC San Diego.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../../images/sun-logo.svg?v=2">
+  <link rel="icon" type="image/png" href="../../images/sun-icon.png?v=2">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <a class="nav-logo" href="../../" aria-label="Home">
+      <img class="nav-logo__mark" src="../../images/sun-logo.svg" alt="">
+      <img class="nav-logo__mark nav-logo__mark--surprised" src="../../images/sun-logo-surprised.svg" alt="">
+    </a>
+    <div class="nav-links"><a href="../../">Home</a></div>
+    <button class="nav-hamburger" type="button" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="blog-card">
+    <a class="blog-close" href="../../" aria-label="Close and go back home">&times;</a>
+
+    <aside class="blog-side" aria-label="About this post">
+      <div class="blog-side__inner">
+        <nav class="blog-toc" aria-label="Contents" hidden>
+          <p class="blog-toc__label">Contents</p>
+          <ul></ul>
+        </nav>
+      </div>
+    </aside>
+
+    <main id="content" class="main-content">
+    <h1>Demos I Built As a TA for COGS 9 (Introduction to Data Science)</h1>
+
+    <p>By Tanvi Vidyala</p>
+
+    <p>I built two interactive demos for COGS 9 at UC San Diego. Both run in the browser. One walks through how large language models work, and the other lets you run an A/B test yourself.</p>
+
+    <h2>How LLMs work</h2>
+
+    <p>
+      <a class="link-chip" href="https://tanvividyala.github.io/llm-demo/" target="_blank" rel="noopener noreferrer">↗ Try the demo</a>
+      <a class="link-chip" href="https://github.com/tanvividyala/llm-demo" target="_blank" rel="noopener noreferrer">↗ GitHub Repo</a>
+    </p>
+
+    <p>This is a set of five short interactive slides that go from next-word prediction to RLHF (reinforcement learning from human feedback).</p>
+
+    <ul>
+      <li>Pre-training. Each click picks the most likely next word and adds it to the sentence.</li>
+      <li>Embeddings. A word similarity map, where hovering a word shows part of its embedding.</li>
+      <li>Neural networks. A small feedforward network whose layers you can click to see what each one does.</li>
+      <li>Transformers. Clicking a word shows which other words it attends to, using "bank" in a financial sentence and a river sentence.</li>
+      <li>RLHF. The steps from a pre-trained model to one that has learned from people ranking its answers.</li>
+    </ul>
+
+    <p>It ends with a short video and an article for anyone who wants to keep reading.</p>
+
+    <h2>A/B testing</h2>
+
+    <p>
+      <a class="link-chip" href="https://tanvividyala.github.io/ab-testing-demo/" target="_blank" rel="noopener noreferrer">↗ Try the demo</a>
+      <a class="link-chip" href="https://github.com/tanvividyala/ab-testing-demo" target="_blank" rel="noopener noreferrer">↗ GitHub Repo</a>
+    </p>
+
+    <p>In this one, called Shades of Significance, you're a data scientist at Google testing whether a different shade of blue for links would get more clicks. It's based on Google's 2009 test of 41 shades of blue, simplified to one color against another.</p>
+
+    <p>You pick a variant and run a 30-day experiment with about 6,000 simulated visitors. The demo tracks the click-through rate of each color and runs a two-tailed test of whether the difference is statistically significant.</p>
+
+    <p>Every run draws new random visitors, so students get different results from one another. You can also run an A/A test, where both colors are identical. At a 95% threshold, about 1 in 20 of those will look significant by chance, which shows what a false positive is. The data is all made up.</p>
+
+    <section class="skills">
+      <h2>Skills</h2>
+      <ul class="skill-tags">
+        <li>Teaching</li>
+        <li>Interactive visualization</li>
+        <li>JavaScript</li>
+        <li>HTML and CSS</li>
+        <li>LLM fundamentals</li>
+        <li>A/B testing</li>
+        <li>Hypothesis testing</li>
+      </ul>
+    </section>
+
+    <img class="blog-end" src="../../images/sun-logo.svg" alt="">
+    </main>
+  </div>
+</body>
+</html>
