@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convolyzer | Tanvi Vidyala</title>
+  <meta name="description" content="A web app that analyzes chat history from iMessage, Instagram and Discord.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../../images/sun-logo.svg?v=2">
+  <link rel="icon" type="image/png" href="../../images/sun-icon.png?v=2">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <a class="nav-logo" href="../../" aria-label="Home">
+      <img class="nav-logo__mark" src="../../images/sun-logo.svg" alt="">
+      <img class="nav-logo__mark nav-logo__mark--surprised" src="../../images/sun-logo-surprised.svg" alt="">
+    </a>
+    <div class="nav-links"><a href="../../">Home</a></div>
+    <button class="nav-hamburger" type="button" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="blog-card">
+    <a class="blog-close" href="../../" aria-label="Close and go back home">&times;</a>
+
+    <aside class="blog-side" aria-label="About this post">
+      <div class="blog-side__inner">
+        <nav class="blog-toc" aria-label="Contents" hidden>
+          <p class="blog-toc__label">Contents</p>
+          <ul></ul>
+        </nav>
+      </div>
+    </aside>
+
+    <main id="content" class="main-content">
+    <h1>Convolyzer</h1>
+
+    <p>By Tanvi Vidyala</p>
+
+    <p>
+      <a class="link-chip" href="https://tanvividyala.github.io/convolyzer/" target="_blank" rel="noopener noreferrer">↗ Try it</a>
+      <a class="link-chip" href="https://github.com/tanvividyala/convolyzer" target="_blank" rel="noopener noreferrer">↗ GitHub Repo</a>
+      <a class="link-chip" href="https://www.youtube.com/watch?v=jQuLD7CuNTA" target="_blank" rel="noopener noreferrer">↗ Original demo video</a>
+    </p>
+
+    <p>This started as a way to analyze the 500,000+ messages my best friend and I have sent each other, and to get the hang of basic data science tools. It has since grown into a web app for exploring your own conversations.</p>
+
+    <h2>What it does</h2>
+
+    <p>You bring an export from iMessage, Instagram, Discord or a few other formats, and Convolyzer turns it into one timeline.</p>
+
+    <ul>
+      <li>Quick stats, message trends over time and who talks more</li>
+      <li>Word and emoji frequency</li>
+      <li>Search by meaning across the whole history</li>
+      <li>How much two people's language converges over time</li>
+      <li>AI-written daily summaries, using your own Anthropic API key</li>
+    </ul>
+
+    <p>Your file is read and analyzed in the browser. The one exception is the optional AI features, which send text straight from your browser to the API.</p>
+
+    <section class="skills">
+      <h2>Skills</h2>
+      <ul class="skill-tags">
+        <li>React</li>
+        <li>TypeScript</li>
+        <li>Vite</li>
+        <li>Transformers.js</li>
+        <li>Anthropic API</li>
+        <li>Python</li>
+        <li>pandas</li>
+        <li>Data visualization</li>
+      </ul>
+    </section>
+
+    <img class="blog-end" src="../../images/sun-logo.svg" alt="">
+    </main>
+  </div>
+</body>
+</html>

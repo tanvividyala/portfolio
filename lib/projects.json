@@ -15,9 +15,9 @@
     "year": "2026",
     "image": "images/icons/convolyzer.svg",
     "description": "A dashboard that analyzes chat history and summarizes activity, mood, topics",
-    "url": "https://github.com/tanvividyala/convolyzer/",
+    "url": "projects/convolyzer/",
     "tags": ["python", "vite", "anthropic sdk"],
-    "linkLabel": "view",
+    "linkLabel": "writeup",
     "category": "project"
     },
 
@@ -51,17 +51,6 @@
     "url": "projects/context-sensitivity-llms/",
     "tags": ["python", "llms", "linguistics"],
     "linkLabel": "writeup",
-    "category": "project"
-    },
-
-    {
-    "title": "OCCTIVE",
-    "year": "2025",
-    "image": "images/icons/occtive.svg",
-    "description": "An educational platform used by 12+ universities to host CS learning material for non-technical students.",
-    "url": "https://occtive.github.io/www/",
-    "tags": ["react", "javascript", "edtech"],
-    "linkLabel": "view",
     "category": "project"
     },
 
