@@ -22,7 +22,7 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
 } else if (location.origin === "null") {
   // file:// protocol — build absolute path to portfolio root
   let dir = location.href.replace(/\/[^/]+$/, '/');
-  if (location.pathname.match(/\/(projects|contact)\//)) {
+  if (location.pathname.match(/\/(projects|contact|garden)\//)) {
     dir = dir.replace(/[^/]+\/$/, '');
   }
   BASE_PATH = dir;
@@ -36,6 +36,8 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
 
 let pages = [
   { url: '', title: 'Home' },
+  { url: 'garden/', title: 'Garden' },
+  { url: 'https://drive.google.com/file/d/1s9nHJK1y1zwBOtqMWS-5nQeHQVV_ATQT/view?usp=sharing', title: 'Resume' },
 ];
 
 let nav = document.createElement('nav');
@@ -48,6 +50,15 @@ logo.setAttribute('aria-label', 'Home');
 logo.innerHTML = `<img class="nav-logo__mark" src="${BASE_PATH}images/sun-logo.svg" alt="" aria-hidden="true">
   <img class="nav-logo__mark nav-logo__mark--surprised" src="${BASE_PATH}images/sun-logo-surprised.svg" alt="" aria-hidden="true">`;
 nav.appendChild(logo);
+
+// The sun doesn't navigate: clicking it just makes it look surprised for a moment.
+document.querySelector('.nav-logo')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  const logo = event.currentTarget;
+  logo.classList.add('is-surprised');
+  clearTimeout(logo._surprisedTimer);
+  logo._surprisedTimer = setTimeout(() => logo.classList.remove('is-surprised'), 700);
+});
 
 const navLinks = document.createElement('div');
 navLinks.className = 'nav-links';
@@ -104,8 +115,8 @@ export function renderProjects(project, containerElement, headingLevel = 'h2') {
   containerElement.innerHTML = '';
   project.forEach((p, i) => {
     const imgSrc = p.image?.startsWith('http') ? p.image : BASE_PATH + (p.image ?? '');
-    const tagsHTML = p.tags?.length
-      ? `<div class="card-tags">${p.tags.map(t => `<span class="card-tag">${t}</span>`).join('')}</div>`
+    const tagsHTML = p.skills?.length
+      ? `<ul class="skill-tags">${p.skills.map(s => `<li>${s}</li>`).join('')}</ul>`
       : '';
     const footerHTML = p.url
       ? `<div class="card-footer">

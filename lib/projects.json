@@ -1,67 +1,109 @@
 [
-    {
+  {
     "title": "Demos I Built As a TA for COGS 9 (Introduction to Data Science)",
     "year": "2026",
     "image": "images/icons/context-llm.svg",
     "description": "Demos I Built As a TA for COGS 9 (Introduction to Data Science)",
     "url": "projects/cogs9-demos/",
-    "tags": ["ai", "a/b testing", "education"],
     "linkLabel": "writeup",
-    "category": "project"
-    },
-
-    {
+    "category": "project",
+    "skills": [
+      "Teaching",
+      "Interactive visualization",
+      "JavaScript",
+      "HTML and CSS",
+      "LLM fundamentals",
+      "A/B testing",
+      "Hypothesis testing"
+    ]
+  },
+  {
     "title": "Convolyzer",
     "year": "2026",
     "image": "images/icons/convolyzer.svg",
     "description": "A dashboard that analyzes chat history and summarizes activity, mood, topics",
     "url": "projects/convolyzer/",
-    "tags": ["python", "vite", "anthropic sdk"],
     "linkLabel": "writeup",
-    "category": "project"
-    },
-
-    {
+    "category": "project",
+    "skills": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Transformers.js",
+      "Anthropic API",
+      "Python",
+      "pandas",
+      "Data visualization"
+    ]
+  },
+  {
     "title": "Dexteria Optimization Report",
     "year": "2025",
     "image": "images/icons/dexteria.svg",
     "description": "Analyzing usage data to revamp a gamified occupational therapy app.",
     "url": "projects/dexteria/",
-    "tags": ["tableau", "figma", "product analytics"],
     "linkLabel": "writeup",
-    "category": "project"
-    },
-
-    {
+    "category": "project",
+    "skills": [
+      "Product analytics",
+      "Data visualization",
+      "Tableau",
+      "Figma",
+      "User research",
+      "Competitive analysis",
+      "SWOT analysis"
+    ]
+  },
+  {
     "title": "Creators of Human-like AI Weigh in on Ethics And Neurodivergence",
     "year": "2025",
     "image": "images/icons/facct.svg",
     "description": "ACM FAccT 2025 paper uncovering missed accessibility gaps in human-like AI systems.",
     "url": "https://arxiv.org/abs/2506.12098",
-    "tags": ["hci", "ai", "neurodiversity", "accessibility"],
     "linkLabel": "paper",
-    "category": "research"
-    },
-
-    {
+    "category": "research",
+    "skills": [
+      "Human-computer interaction",
+      "AI ethics",
+      "Neurodiversity",
+      "Accessibility"
+    ]
+  },
+  {
     "title": "High-Context vs. Low-Context Sensitivity in LLMs",
     "year": "2025",
     "image": "images/icons/context-llm.svg",
     "description": "Do LLMs assign significantly lower surprisal to low-context speech acts compared to high-context ones?",
     "url": "projects/context-sensitivity-llms/",
-    "tags": ["python", "llms", "linguistics"],
     "linkLabel": "writeup",
-    "category": "project"
-    },
-
-    {
+    "category": "project",
+    "skills": [
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "Experimental design",
+      "Surprisal analysis",
+      "Significance testing",
+      "Plotly"
+    ]
+  },
+  {
     "title": "Cuisine Classifier",
     "year": "2026",
     "image": "images/icons/cuisine-classifier.svg",
     "description": "Using a classification model to understand regional differences in nutrition.",
     "url": "projects/cuisine-classifier/",
-    "tags": ["python", "scikit-learn", "ml"],
     "linkLabel": "writeup",
-    "category": "project"
-    }
+    "category": "project",
+    "skills": [
+      "Python",
+      "pandas",
+      "scikit-learn",
+      "Plotly",
+      "Exploratory data analysis",
+      "Permutation testing",
+      "Random forests",
+      "Fairness analysis"
+    ]
+  }
 ]

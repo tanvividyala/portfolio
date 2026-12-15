@@ -61,20 +61,21 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .nav-logo { display: flex; flex-shrink: 0; }
 .nav-logo__mark { width: 3.8rem; height: 3.8rem; }
 .nav-logo__mark--surprised,
-.nav-logo:is(:hover, :focus-visible) .nav-logo__mark { display: none; }
-.nav-logo:is(:hover, :focus-visible) .nav-logo__mark--surprised { display: block; }
+.nav-logo:is(:active, .is-surprised) .nav-logo__mark:not(.nav-logo__mark--surprised) { display: none; }
+.nav-logo:is(:active, .is-surprised) .nav-logo__mark--surprised { display: block; }
+.nav-logo { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .nav-links { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .nav-links a {
-  padding: 0.4em 1.05em;
-  border-radius: 999px;
-  background: #b5cca4;
-  color: var(--fg);
-  font-size: 0.85rem;
+  margin-left: 20px;
+  padding: 0.2em 0;
+  color: var(--fg-muted);
+  font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
-  transition: transform 80ms, filter 100ms;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: color 100ms, background-size 100ms;
 }
-.nav-links a:hover { color: var(--fg); filter: brightness(0.94); transform: translateY(-1px); }
+.nav-links a:hover { color: var(--fg); background-size: 100% 1.5px; }
 .nav-hamburger { display: none; }
 
 /* Same page fade as the rest of the site, with the header held still. */

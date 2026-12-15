@@ -82,3 +82,13 @@ if (embedded) {
 
   tell('sheet:ready');
 }
+
+
+// The sun doesn't navigate: clicking it just makes it look surprised for a moment.
+document.querySelector('.nav-logo')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  const logo = event.currentTarget;
+  logo.classList.add('is-surprised');
+  clearTimeout(logo._surprisedTimer);
+  logo._surprisedTimer = setTimeout(() => logo.classList.remove('is-surprised'), 700);
+});

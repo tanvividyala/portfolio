@@ -469,9 +469,12 @@ nav {
 
 /* Hovering or focusing the sun swaps its smile for a surprised "o". */
 .nav-logo__mark--surprised,
-.nav-logo:is(:hover, :focus-visible) .nav-logo__mark { display: none; }
+.nav-logo:is(:active, .is-surprised) .nav-logo__mark:not(.nav-logo__mark--surprised) { display: none; }
 
-.nav-logo:is(:hover, :focus-visible) .nav-logo__mark--surprised { display: block; }
+.nav-logo:is(:active, .is-surprised) .nav-logo__mark--surprised { display: block; }
+
+/* Clicking the sun gives it the surprised "o" face. */
+.nav-logo { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 .nav-logo__name {
   font-family: var(--font-display);
@@ -492,39 +495,26 @@ nav {
   display: none;
 }
 
-/* Nav links borrow the interest-pill treatment: an outline in their palette
-   colour that fills in solid on hover or for the current page. */
+/* Minimal nav links: plain text with a thin underline that draws in on hover
+   and stays put for the current page. */
 nav a:not(.nav-logo) {
-  --pill: var(--sage-300);
   flex: none;
   text-decoration: none;
-  color: var(--fg);
-  background: var(--pill);
-  border: 0;
-  border-radius: var(--radius-pill);
-  padding: 0.4em 1.05em;
-  font-size: 0.85rem;
+  color: var(--fg-muted);
+  padding: 0.2em 0;
+  margin-left: var(--space-4);
+  font-size: 0.9rem;
   font-weight: 500;
-  transition: background-color var(--dur-quick) var(--ease-out),
-              transform 80ms var(--ease-out),
-              filter var(--dur-quick) var(--ease-out);
+  letter-spacing: 0.01em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: color var(--dur-quick) var(--ease-out),
+              background-size var(--dur-quick) var(--ease-out);
 }
 
-/* Each pill carries its own deeper shade for the current page, plus a label
-   colour that stays readable on it. */
-.nav-links a:nth-child(1) { --pill: var(--sage-300);    --pill-deep: var(--pill-sage-deep); --pill-ink: var(--pill-ink-light); }
-.nav-links a:nth-child(2) { --pill: var(--poppy-400);   --pill-deep: var(--pill-poppy-deep); --pill-ink: var(--pill-ink-light); }
-.nav-links a:nth-child(3) { --pill: var(--apricot-300); --pill-deep: var(--pill-apricot-deep); --pill-ink: var(--pill-ink-dark); }
-
+nav a:not(.nav-logo):hover,
 nav a:not(.nav-logo).current {
-  background: var(--pill-deep, var(--pill-sage-deep));
-  color: var(--pill-ink, var(--pill-ink-light));
-  font-weight: 600;
-}
-
-nav a:not(.nav-logo):hover {
-  filter: brightness(0.94);
-  transform: translateY(-1px);
+  color: var(--fg);
+  background-size: 100% 1.5px;
 }
 
 input, textarea, button, select {
@@ -852,21 +842,24 @@ h1 {
   margin: 0 0 0.55rem;
 }
 
-.card-tags {
+.skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.85rem;
+  gap: 0.5rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.card-tag {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  background: var(--bg-sunken);
+.skill-tags li {
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 0.22em 0.65em;
-  color: var(--fg-muted);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
 }
 
 .card-category {

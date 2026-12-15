@@ -85,7 +85,8 @@ for (const [i, spot] of PLACEMENTS.entries()) {
   field.append(flower);
 }
 
-document.body.append(field);
+// Pages can opt out with <body data-no-flowers>.
+if (!document.body.hasAttribute('data-no-flowers')) document.body.append(field);
 
 // Click a bloom: pop it, throw a ring of petals, and roll to the next palette.
 function bloom(flower) {
