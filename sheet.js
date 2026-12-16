@@ -1,4 +1,4 @@
-// Project writeups open as a sheet of paper over the home page instead of as a
+// Project writeups open as a sheet of paper over the Projects page instead of as a
 // new page. The writeup is its own document inside a frame, so its styles and
 // charts stay separate, and the address bar still shows its real URL (reloading
 // or sharing it loads the standalone page).

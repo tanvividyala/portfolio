@@ -600,6 +600,10 @@ h1 {
   border-top: 1px solid var(--border);
 }
 
+/* On the Projects page the first section has nothing above it to rule off. */
+.projects-page { min-height: 70vh; }
+.projects-page .list-section:first-child { margin-top: var(--space-6); padding-top: 0; border-top: 0; }
+
 /* Research sits right after Currently/Previously — a little closer than the
    usual section gap since it's following two columns, not one block. */
 .roles-grid + .list-section {

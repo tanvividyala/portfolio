@@ -36,6 +36,7 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
 
 let pages = [
   { url: '', title: 'Home' },
+  { url: 'projects/', title: 'Projects' },
   { url: 'garden/', title: 'Garden' },
   { url: 'https://drive.google.com/file/d/1s9nHJK1y1zwBOtqMWS-5nQeHQVV_ATQT/view?usp=sharing', title: 'Resume' },
 ];

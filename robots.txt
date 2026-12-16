@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tanvividyala.com/sitemap.xml
+User-agent: Googlebot-Image
+Disallow: /

@@ -1,6 +1,5 @@
-import { fetchJSON, renderProjectList, fetchGitHubData } from './global.js';
+import { fetchGitHubData } from './global.js';
 import './tv.js';
-import './sheet.js';
 
 // On the home page the TV sits in the footer and the photo carousel takes
 // its place next to the intro. global.js has already built the footer (and
@@ -25,10 +24,6 @@ if (tvButton && carousel) {
     nook.append(tvButton, bloom);
   }
 }
-
-const projects = await fetchJSON('./lib/projects.json');
-
-renderProjectList(projects.filter(p => p.category === 'project'), document.querySelector('.projects-list'));
 
 const githubData = await fetchGitHubData('tanvividyala');
 
