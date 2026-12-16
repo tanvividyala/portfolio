@@ -16,12 +16,16 @@ permissions:
 
 concurrency:
   group: garden
-  cancel-in-progress: false
+  cancel-in-progress: true # a new publish restarts the wait below
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # The plugin fails with "Update is not a fast forward" if main moves while
+      # it is publishing, so hold the rebuild commit until publishing goes quiet.
+      - run: sleep 90
+
       - uses: actions/checkout@v4
         with:
           ref: main
