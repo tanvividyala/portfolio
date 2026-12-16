@@ -1,1 +1,39 @@
-[]
+[
+ {
+  "id": "garden/Sample quote",
+  "type": "quote",
+  "title": "Sample quote",
+  "text": "\"affluent college-bound students face the real prospect of downward mobility. feelings of entitlement clash with the awareness of imminent scarcity. there is resentment at growing up at the end of an era of plenty coupled with reassessment of conventional measures of success.",
+  "html": "<blockquote><p>&quot;affluent college-bound students face the real prospect of downward mobility. feelings of entitlement clash with the awareness of imminent scarcity. there is resentment at growing up at the end of an era of plenty coupled with reassessment of conventional measures of success.</p></blockquote>",
+  "url": "",
+  "image": null,
+  "images": [],
+  "by": "",
+  "tags": [
+   "words"
+  ],
+  "date": "2026-12-16T15:30:05-08:00",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "garden/Sample song",
+  "type": "song",
+  "title": "Angel on a Satellite",
+  "text": "",
+  "html": "",
+  "url": "https://open.spotify.com/track/4znSsVaknTY7CUQCuTUC32?si=560529fdd53047e0",
+  "image": "https://i.scdn.co/image/ab67616d0000b273a3390485ba30a0a99feaa0dd",
+  "images": [],
+  "by": "Magdalena Bay",
+  "tags": [
+   "music"
+  ],
+  "date": "2026-12-16T15:30:05-08:00",
+  "pinned": false,
+  "preview": {
+   "title": "Angel on a Satellite",
+   "image": "https://i.scdn.co/image/ab67616d0000b273a3390485ba30a0a99feaa0dd"
+  }
+ }
+]
