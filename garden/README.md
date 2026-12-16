@@ -49,6 +49,8 @@ A map of every genre.
 Other optional properties: `title`, `cover: "[[image.jpg]]"`, `date`, `dg-pinned: true`,
 `type:` (`note`, `quote`, `photo`, `website`, `video` or `song`, to override the guess).
 
+The **notes** and **websites** filters read as a plain blog, with each entry written out in full.
+
 ## Working on it locally
 
 ```bash

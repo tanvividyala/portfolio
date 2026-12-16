@@ -98,6 +98,53 @@ function card(item) {
   return button;
 }
 
+const dateText = (value) => {
+  const date = value ? new Date(value.length === 10 ? `${value}T00:00` : value) : null;
+  return date && !Number.isNaN(date.getTime())
+    ? date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+    : '';
+};
+
+const outLink = (url, text) => {
+  const link = el('a', '', text);
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  return link;
+};
+
+// Notes and websites read as a plain blog: everything on the page, nothing to open.
+const BLOG_TYPES = ['note', 'link'];
+
+function post(item) {
+  const article = el('article', 'garden-post');
+  if (item.url && item.image) {
+    const thumb = outLink(item.url, '');
+    thumb.className = 'garden-post__thumb';
+    thumb.tabIndex = -1; // the title is the same link
+    thumb.setAttribute('aria-hidden', 'true');
+    const img = picture(item.image, '');
+    img.addEventListener('error', () => thumb.remove(), { once: true });
+    thumb.append(img);
+    article.append(thumb);
+  }
+  if (item.title || item.url) {
+    const heading = el('h2');
+    heading.append(item.url ? outLink(item.url, item.title || host(item.url)) : item.title);
+    article.append(heading);
+  }
+  const meta = [dateText(item.date), item.url ? host(item.url) : '', ...item.tags.map((name) => `#${name}`)];
+  article.append(el('p', 'garden-post__meta', meta.filter(Boolean).join('  ·  ')));
+  // Built by scripts/build_garden.py, which escapes any HTML in the note.
+  const body = el('div');
+  body.innerHTML = item.html;
+  article.append(body);
+  if (!item.url) for (const path of item.images.length ? item.images : item.image ? [item.image] : []) {
+    article.append(picture(path, item.title));
+  }
+  return article;
+}
+
 function open(item) {
   const close = el('button', 'garden-detail__close', 'Close');
   close.type = 'button';
@@ -124,13 +171,7 @@ function open(item) {
     line.append(link);
     detail.append(line);
   }
-  const date = item.date ? new Date(item.date.length === 10 ? `${item.date}T00:00` : item.date) : null;
-  const meta = [
-    date && !Number.isNaN(date.getTime())
-      ? date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
-      : '',
-    ...item.tags.map((tag) => `#${tag}`),
-  ].filter(Boolean).join('  ·  ');
+  const meta = [dateText(item.date), ...item.tags.map((tag) => `#${tag}`)].filter(Boolean).join('  ·  ');
   if (meta) detail.append(el('p', 'garden-detail__meta', meta));
 
   detail.showModal();
@@ -141,11 +182,13 @@ function render() {
   const shown = items.filter((item) => (!type || item.type === type) && (!tag || item.tags.includes(tag)));
 
   sizer.disconnect();
+  const blog = BLOG_TYPES.includes(type);
+  grid.classList.toggle('is-blog', blog);
   grid.replaceChildren(...shown.map((item) => {
     const li = el('li');
-    const node = card(item);
+    const node = blog ? post(item) : card(item);
     li.append(node);
-    sizer.observe(node);
+    if (!blog) sizer.observe(node);
     return li;
   }));
 
