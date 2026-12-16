@@ -89,25 +89,5 @@
   "date": "2026-12-16T15:30:05-08:00",
   "pinned": false,
   "preview": {}
- },
- {
-  "id": "garden/Sample song",
-  "type": "song",
-  "title": "Angel on a Satellite",
-  "text": "",
-  "html": "",
-  "url": "https://open.spotify.com/track/4znSsVaknTY7CUQCuTUC32?si=560529fdd53047e0",
-  "image": "https://i.scdn.co/image/ab67616d0000b273a3390485ba30a0a99feaa0dd",
-  "images": [],
-  "by": "Magdalena Bay",
-  "tags": [
-   "music"
-  ],
-  "date": "2026-12-16T15:30:05-08:00",
-  "pinned": false,
-  "preview": {
-   "title": "Angel on a Satellite",
-   "image": "https://i.scdn.co/image/ab67616d0000b273a3390485ba30a0a99feaa0dd"
-  }
  }
 ]
