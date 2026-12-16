@@ -1,0 +1,191 @@
+[
+ {
+  "id": "Every Noise at Once",
+  "type": "link",
+  "title": "Every Noise at Once",
+  "text": "A map of every genre. Good for getting lost on purpose.",
+  "html": "<p>A map of every genre. Good for getting lost on purpose.</p>",
+  "url": "https://everynoise.com/",
+  "image": "garden/demo-previews/cb27937799e3.jpg",
+  "images": [],
+  "by": "",
+  "tags": [
+   "music"
+  ],
+  "date": "2026-12-15",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "Are.na",
+  "type": "link",
+  "title": "Are.na",
+  "text": "",
+  "html": "",
+  "url": "https://www.are.na/",
+  "image": "garden/demo-previews/73a703c17d4b.jpg",
+  "images": [],
+  "by": "",
+  "tags": [
+   "internet"
+  ],
+  "date": "2026-12-14",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "Me at the zoo",
+  "type": "video",
+  "title": "Me at the zoo",
+  "text": "The first video on YouTube.",
+  "html": "<p>The first video on YouTube.</p>",
+  "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+  "image": "https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg",
+  "images": [],
+  "by": "",
+  "tags": [
+   "internet"
+  ],
+  "date": "2026-12-13",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "Emily Dickinson",
+  "type": "quote",
+  "title": "Emily Dickinson",
+  "text": "Forever is composed of Nows.",
+  "html": "<blockquote><p>Forever is composed of Nows.</p></blockquote>",
+  "url": "",
+  "image": null,
+  "images": [],
+  "by": "Emily Dickinson",
+  "tags": [
+   "words"
+  ],
+  "date": "2026-12-12",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "Never Gonna Give You Up",
+  "type": "song",
+  "title": "Never Gonna Give You Up",
+  "text": "A sample song card.",
+  "html": "<p>A sample song card.</p>",
+  "url": "https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC",
+  "image": "https://i.scdn.co/image/ab67616d0000b273255e131abc1410833be95673",
+  "images": [],
+  "by": "Rick Astley",
+  "tags": [
+   "music"
+  ],
+  "date": "2026-12-12",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "Eevee",
+  "type": "photo",
+  "title": "Eevee",
+  "text": "Sample photo card.",
+  "html": "<p>Sample photo card.</p>",
+  "url": "",
+  "image": "images/eevee.jpg",
+  "images": [],
+  "by": "",
+  "tags": [
+   "photos"
+  ],
+  "date": "2026-12-11",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "Untitled",
+  "type": "note",
+  "title": "",
+  "text": "A sample quick note. Write something in Obsidian, tick dg-publish, and it lands here as a card like this one.",
+  "html": "<p>A sample quick note. Write something in Obsidian, tick <strong>dg-publish</strong>, and it lands here as a card like this one.</p>",
+  "url": "",
+  "image": null,
+  "images": [],
+  "by": "",
+  "tags": [
+   "words"
+  ],
+  "date": "2026-12-10",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "User Inyerface",
+  "type": "link",
+  "title": "User Inyerface - A worst-practice UI experiment",
+  "text": "A deliberately terrible interface.",
+  "html": "<p>A deliberately terrible interface.</p>",
+  "url": "https://userinyerface.com/",
+  "image": "garden/demo-previews/6ce0eb4bc4dc.jpg",
+  "images": [],
+  "by": "",
+  "tags": [
+   "design",
+   "internet"
+  ],
+  "date": "2026-12-09",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "Similarity map",
+  "type": "photo",
+  "title": "Similarity map",
+  "text": "Sample chart saved as a photo.",
+  "html": "<p>Sample chart saved as a photo.</p>",
+  "url": "",
+  "image": "images/cogs9-demos/similarity-map.png",
+  "images": [],
+  "by": "",
+  "tags": [
+   "design"
+  ],
+  "date": "2026-12-08",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "Library of Babel",
+  "type": "link",
+  "title": "Library of Babel",
+  "text": "",
+  "html": "",
+  "url": "https://libraryofbabel.info/",
+  "image": "garden/demo-previews/25abd04b18b9.jpg",
+  "images": [],
+  "by": "",
+  "tags": [
+   "internet",
+   "words"
+  ],
+  "date": "2026-12-07",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "Reading list",
+  "type": "note",
+  "title": "Reading list",
+  "text": "To read\na sample list item\nanother one with a link",
+  "html": "<h3>To read</h3><ul><li>a sample list item</li><li>another one with a <a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">link</a></li></ul>",
+  "url": "",
+  "image": null,
+  "images": [],
+  "by": "",
+  "tags": [
+   "words"
+  ],
+  "date": "2026-12-06",
+  "pinned": false,
+  "preview": {}
+ }
+]

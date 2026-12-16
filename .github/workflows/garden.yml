@@ -1,0 +1,48 @@
+name: Build garden
+
+# The Obsidian Digital Garden plugin commits notes to src/site/. Rebuild the
+# data the garden page reads whenever it does.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/site/**"
+      - "scripts/build_garden.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: garden
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0 # note dates come from git history
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: python scripts/build_garden.py
+
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A garden
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild the garden"
+          git pull --rebase
+          git push
+          # Pushes made with the workflow token don't start a Pages build by themselves.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Not a branch-based Pages site; skipping."

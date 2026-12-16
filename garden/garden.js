@@ -1,0 +1,199 @@
+const grid = document.querySelector('.garden-grid');
+const typeBar = document.querySelector('.garden-filter--type');
+const tagBar = document.querySelector('.garden-filter--tag');
+const status = document.querySelector('.garden-status');
+const detail = document.querySelector('.garden-detail');
+
+// Filter labels, in the order they appear. Only types that have items are shown.
+const TYPES = { photo: 'photos', video: 'videos', song: 'songs', link: 'websites', quote: 'quotes', note: 'notes' };
+
+let items = [];
+let type = '';
+let tag = '';
+
+const el = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+};
+
+// Image paths in the data are relative to the site root; this page is one level down.
+const src = (path) => (/^https?:/.test(path) ? path : `../${path}`);
+const host = (url) => new URL(url).hostname.replace(/^www\./, '');
+
+// Cards span as many 4px grid rows as they are tall.
+const sizer = new ResizeObserver((entries) => {
+  for (const { target } of entries) {
+    target.parentElement.style.gridRowEnd = `span ${Math.ceil(target.offsetHeight / 4)}`;
+  }
+});
+
+function picture(path, alt) {
+  const img = el('img');
+  img.src = src(path);
+  img.alt = alt;
+  img.loading = 'lazy';
+  img.referrerPolicy = 'no-referrer';
+  return img;
+}
+
+// The tag that appears on hover, e.g. "YouTube video" or "Spotify song".
+const SITES = { 'youtube.com': 'YouTube', 'youtu.be': 'YouTube', 'open.spotify.com': 'Spotify',
+  'music.apple.com': 'Apple Music', 'soundcloud.com': 'SoundCloud', 'music.youtube.com': 'YouTube Music' };
+
+function kindName(item) {
+  const name = item.type === 'link' ? 'website' : item.type;
+  const site = (item.type === 'video' || item.type === 'song') && item.url ? SITES[host(item.url)] : '';
+  return site ? `${site} ${name}` : name;
+}
+
+function card(item) {
+  const button = el('button', `garden-card garden-card--${item.type}`);
+  button.type = 'button';
+  const face = el('span', 'garden-card__face');
+  let caption = item.title;
+  // With a source, pressing the label goes straight there; the rest of the card opens the detail.
+  const label = el('span', `garden-card__label${item.url ? ' is-link' : ''}`);
+  if (item.url) label.append(el('span', 'garden-card__out', '↗'));
+  label.append(el('span', '', kindName(item)));
+
+  const textFace = () => {
+    if (item.url) {
+      caption = '';
+      face.append(el('span', 'garden-card__link-title', item.title || host(item.url)));
+      face.append(el('span', 'garden-card__meta', `${item.by || host(item.url)} ↗`));
+    } else {
+      face.append(el('span', 'garden-card__text', item.text || item.title));
+      if (item.by) face.append(el('span', 'garden-card__meta', `— ${item.by}`));
+      if (!item.text) caption = '';
+    }
+  };
+
+  if (item.image) {
+    const img = picture(item.image, item.title);
+    // Remote previews go stale; fall back to a text card.
+    img.addEventListener('error', () => {
+      face.replaceChildren();
+      caption = item.title;
+      textFace();
+      face.append(label);
+      button.querySelector('.garden-card__caption')?.remove();
+      if (caption) button.append(el('span', 'garden-card__caption', caption));
+    }, { once: true });
+    face.append(img);
+    if (item.type === 'video') face.append(el('span', 'garden-card__play'));
+  } else {
+    textFace();
+  }
+  face.append(label);
+
+  button.append(face);
+  if (caption) button.append(el('span', 'garden-card__caption', caption));
+  if (!caption) button.setAttribute('aria-label', item.title || item.text.slice(0, 80));
+  button.addEventListener('click', (event) => {
+    if (item.url && event.target.closest('.garden-card__label')) window.open(item.url, '_blank', 'noopener');
+    else open(item);
+  });
+  return button;
+}
+
+function open(item) {
+  const close = el('button', 'garden-detail__close', 'Close');
+  close.type = 'button';
+  close.addEventListener('click', () => detail.close());
+  detail.replaceChildren(close);
+
+  for (const path of item.images.length ? item.images : item.image ? [item.image] : []) {
+    detail.append(picture(path, item.title));
+  }
+  if (item.title) detail.append(el('h2', '', item.title));
+
+  // Built by scripts/build_garden.py, which escapes any HTML in the note.
+  const body = el('div');
+  body.innerHTML = item.html;
+  detail.append(body);
+
+  if (item.by) detail.append(el('p', '', `— ${item.by}`));
+  if (item.url) {
+    const link = el('a', '', `Visit ${host(item.url)} ↗`);
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const line = el('p');
+    line.append(link);
+    detail.append(line);
+  }
+  const date = item.date ? new Date(item.date.length === 10 ? `${item.date}T00:00` : item.date) : null;
+  const meta = [
+    date && !Number.isNaN(date.getTime())
+      ? date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+      : '',
+    ...item.tags.map((tag) => `#${tag}`),
+  ].filter(Boolean).join('  ·  ');
+  if (meta) detail.append(el('p', 'garden-detail__meta', meta));
+
+  detail.showModal();
+  detail.scrollTop = 0;
+}
+
+function render() {
+  const shown = items.filter((item) => (!type || item.type === type) && (!tag || item.tags.includes(tag)));
+
+  sizer.disconnect();
+  grid.replaceChildren(...shown.map((item) => {
+    const li = el('li');
+    const node = card(item);
+    li.append(node);
+    sizer.observe(node);
+    return li;
+  }));
+
+  for (const chip of typeBar.children) chip.setAttribute('aria-pressed', chip.dataset.value === type);
+  for (const chip of tagBar.children) chip.setAttribute('aria-pressed', chip.dataset.value === tag);
+
+  if (!items.length) status.textContent = 'Nothing planted yet. Check back soon!';
+  else if (!shown.length) status.textContent = 'Nothing with that mix of type and tag yet.';
+  else status.textContent = '';
+}
+
+function chip(value, label, onClick) {
+  const button = el('button', '', label);
+  button.type = 'button';
+  button.dataset.value = value;
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+function buildFilters() {
+  if (!items.length) return;
+  const types = Object.keys(TYPES).filter((key) => items.some((item) => item.type === key));
+  typeBar.replaceChildren(...['', ...types].map((key) => chip(key, TYPES[key] || 'all', () => {
+    type = key;
+    render();
+  })));
+  const tags = [...new Set(items.flatMap((item) => item.tags))].sort();
+  // Pressing the active tag again clears it.
+  tagBar.replaceChildren(...tags.map((name) => chip(name, `#${name}`, () => {
+    tag = tag === name ? '' : name;
+    render();
+  })));
+}
+
+detail.addEventListener('click', (event) => {
+  // A click on the backdrop lands on the dialog itself, outside its box.
+  const box = detail.getBoundingClientRect();
+  if (event.target === detail && (event.clientX < box.left || event.clientX > box.right
+    || event.clientY < box.top || event.clientY > box.bottom)) detail.close();
+});
+
+const load = (file) => fetch(file, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+
+items = await load('garden.json');
+// While developing, an empty garden shows the sample items. Never on the live site.
+if (!items.length && ['localhost', '127.0.0.1'].includes(location.hostname)) {
+  items = await load('demo.json');
+  if (items.length) document.querySelector('.garden-title').textContent = 'Digital Garden (sample items)';
+}
+buildFilters();
+render();

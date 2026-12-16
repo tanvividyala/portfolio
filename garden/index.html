@@ -4,20 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Garden | Tanvi Vidyala</title>
-    <meta name="description" content="A growing collection of bookmarks, videos and articles Tanvi Vidyala finds interesting, plus any commentary. Coming soon.">
+    <meta name="description" content="A growing collection of photos, notes, quotes and links Tanvi Vidyala finds interesting.">
     <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="garden.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@300;400;500&display=swap">
     <script src="../global.js" type="module"></script>
+    <script src="garden.js" type="module"></script>
     <link rel="icon" type="image/svg+xml" href="../images/sun-logo.svg?v=2">
     <link rel="icon" type="image/png" href="../images/sun-icon.png?v=2">
 </head>
 <body data-no-flowers>
-    <div class="page-hero">
-        <h1 class="page-title">Digital Garden</h1>
-        <p class="page-subtitle" style="max-width: none;">A little corner for the bookmarks, videos, and articles I find interesting + any commentary I have. Coming soon!</p>
-    </div>
+    <main class="garden">
+        <h1 class="garden-title">Digital Garden</h1>
+        <div class="garden-filters">
+            <div class="garden-filter garden-filter--type" role="group" aria-label="Filter by content type"></div>
+            <div class="garden-filter garden-filter--tag" role="group" aria-label="Filter by tag"></div>
+        </div>
+        <p class="garden-status" role="status"></p>
+        <ul class="garden-grid"></ul>
+        <noscript><p>The garden needs JavaScript to grow.</p></noscript>
+    </main>
+    <dialog class="garden-detail" aria-label="Saved item"></dialog>
 </body>
 </html>
