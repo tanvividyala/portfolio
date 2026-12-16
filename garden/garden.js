@@ -190,10 +190,5 @@ detail.addEventListener('click', (event) => {
 const load = (file) => fetch(file, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
 
 items = await load('garden.json');
-// While developing, an empty garden shows the sample items. Never on the live site.
-if (!items.length && ['localhost', '127.0.0.1'].includes(location.hostname)) {
-  items = await load('demo.json');
-  if (items.length) document.querySelector('.garden-title').textContent = 'Digital Garden (sample items)';
-}
 buildFilters();
 render();

@@ -55,6 +55,5 @@ Other optional properties: `title`, `cover: "[[image.jpg]]"`, `date`, `dg-pinned
 python3 scripts/build_garden.py
 ```
 
-While `garden.json` is empty, localhost shows the sample items in `demo.json` (the live site never does).
-The files in `examples/` show what a published note looks like. On macOS, if link previews fail with a
+On macOS, if link previews fail with a
 certificate error, prefix the command with `SSL_CERT_FILE=/etc/ssl/cert.pem`.
