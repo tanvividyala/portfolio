@@ -1,4 +1,5 @@
-import './flowers.js';
+import { tvBloom } from './flowers.js';
+import tvMarkup from './tv-markup.js';
 
 console.log('IT\'S ALIVE!');
 
@@ -297,3 +298,20 @@ export async function fetchJSON(url) {
     console.error('Error fetching or parsing JSON data:', error);
   }
 }
+
+// Every footer has the TV with a bloom beside it. The photo carousel (already
+// wired up above) belongs next to the home page intro and nowhere else.
+const footerCarousel = document.querySelector('.site-footer .footer-carousel');
+const intro = document.querySelector('.intro');
+if (intro) intro.append(footerCarousel);
+else footerCarousel.remove();
+
+const nook = document.createElement('div');
+nook.className = 'tv-nook';
+nook.innerHTML = tvMarkup;
+tvBloom.style.top = '';
+tvBloom.setAttribute('aria-hidden', 'true');
+nook.append(tvBloom);
+document.querySelector('.footer-contact').append(nook);
+// tv.js looks for the TV as soon as it loads, so load it now that it exists.
+import('./tv.js');

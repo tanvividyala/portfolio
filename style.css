@@ -580,13 +580,15 @@ h1 {
 }
 
 
+/* A screen tall, less the nav, the footer's margin and 6rem, so the footer
+   heading peeks up from the bottom. */
 .homepage {
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding-bottom: var(--space-6);
-  box-sizing: border-box;
+  min-height: calc(100vh - 5.7rem - var(--space-6) - 6rem);
 }
+
+.homepage ~ .site-footer { margin-top: var(--space-6); }
 
 .projects {
   display: grid;
@@ -600,9 +602,11 @@ h1 {
   border-top: 1px solid var(--border);
 }
 
-/* On the Projects page the first section has nothing above it to rule off. */
+/* On the Projects page the first section sits straight under the title, unruled. */
 .projects-page { min-height: 70vh; }
-.projects-page .list-section:first-child { margin-top: var(--space-6); padding-top: 0; border-top: 0; }
+.projects-page .page-hero { margin-bottom: var(--space-6); }
+.projects-page .page-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+.projects-page .page-hero + .list-section { margin-top: 0; padding-top: 0; border-top: 0; }
 
 /* Research sits right after Currently/Previously — a little closer than the
    usual section gap since it's following two columns, not one block. */

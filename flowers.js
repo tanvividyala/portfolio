@@ -73,20 +73,36 @@ const field = document.createElement('div');
 field.className = 'flower-field';
 field.setAttribute('aria-hidden', 'true');
 
+export let tvBloom;
+
+// The percentages above were tuned to one long home page. The home and Projects
+// pages are each much shorter, so there they would bunch up. Both keep the old
+// distances instead: the first blooms measured from the top, the footer's from
+// the bottom, and none in between.
+const HOME_TOPS = {
+  0: '132px', 1: '264px', 2: '484px', 3: '660px',
+  8: 'max(880px, calc(100% - 572px))', 9: 'calc(100% - 220px)', 10: '',
+};
+const fixedLayout = Boolean(document.querySelector('.intro, .projects-page'));
+
 for (const [i, spot] of PLACEMENTS.entries()) {
+  if (fixedLayout && !(i in HOME_TOPS)) continue;
+  const top = fixedLayout ? HOME_TOPS[i] : spot.top;
   const flower = document.createElement('span');
   flower.className = 'flower';
   flower.dataset.side = spot.side;
-  if (spot.byTv) flower.dataset.byTv = ''; // the home page moves this one
   flower.dataset.scheme = String(i % SCHEME_COUNT);
-  flower.style.cssText = `top:${spot.top};--size:${spot.size}rem;--spin:${spot.spin}s;--bob:${spot.bob}s;--delay:${spot.delay}s;--nudge:${spot.nudge ?? 0}rem`;
+  flower.style.cssText = `top:${top};--size:${spot.size}rem;--spin:${spot.spin}s;--bob:${spot.bob}s;--delay:${spot.delay}s;--nudge:${spot.nudge ?? 0}rem`;
   flower.innerHTML = `<span class="flower__bob"><span class="flower__pop">${FLOWER_SVG}</span></span>`;
   flower.addEventListener('click', () => bloom(flower));
   field.append(flower);
+  if (spot.byTv) tvBloom = flower; // global.js stands this one beside the TV
 }
 
-// Pages can opt out with <body data-no-flowers>.
-if (!document.body.hasAttribute('data-no-flowers')) document.body.append(field);
+// Pages can opt out of the gutter blooms with <body data-no-flowers>. The empty
+// field stays, to hold what the TV throws.
+if (document.body.hasAttribute('data-no-flowers')) field.replaceChildren();
+document.body.append(field);
 
 // Click a bloom: pop it, throw a ring of petals, and roll to the next palette.
 function bloom(flower) {
@@ -121,9 +137,7 @@ document.querySelectorAll('.role > .role__line').forEach((summary, i) => {
 
 // The TV logo is the source of the motif, so clicking it sends a handful of
 // blooms drifting up off the screen.
-const siteIcon = document.querySelector('.site-icon');
-
-function throwBlooms() {
+function throwBlooms(siteIcon) {
   for (let i = 0; i < 5; i++) {
     const sprite = document.createElement('span');
     sprite.className = 'flower-sprite';
@@ -140,4 +154,7 @@ function throwBlooms() {
   }
 }
 
-siteIcon?.addEventListener('click', throwBlooms);
+document.addEventListener('click', (event) => {
+  const siteIcon = event.target.closest('.site-icon');
+  if (siteIcon) throwBlooms(siteIcon);
+});

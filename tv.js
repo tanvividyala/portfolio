@@ -1,5 +1,5 @@
 // Clicking the TV changes the channel: a blink of static, then the next
-// picture. The screen is inline SVG in index.html so the channels are just
+// picture. The screen is inline SVG from tv-markup.js so the channels are just
 // groups we toggle.
 //
 // Photos join automatically: drop images/prettylj<n>.png into the repo and
@@ -81,7 +81,7 @@ async function exists(url) {
 
 async function findPhoto(number) {
   for (const extension of PHOTO_EXTENSIONS) {
-    const url = `images/prettylj${number}.${extension}`;
+    const url = new URL(`images/prettylj${number}.${extension}`, import.meta.url).href;
     if (await exists(url)) return url;
   }
   return null;
