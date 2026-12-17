@@ -42,101 +42,46 @@
 
     <p>By Tanvi Vidyala, Jasmine Hong, Rakshan Patnaik, Christine Hoy, Vincent Tong, Kyla Phiri, and Riley Liu</p>
 
-    <h2>Executive Summary</h2>
+    <h2>Overview</h2>
 
-    <h3>Binary Labs</h3>
-    <p>Founded in 1993 by Frank Jensen, Binary Labs has been at the forefront of developing innovative iOS applications for occupational therapy, particularly for students with special needs. As an early adopter in the digital health sector, the company launched its first app, Dexteria, in 2011, just two years after the App Store's debut, and has recently expanded its offerings with a new application, Dexteria 2. Serving both the K-12 educational sector and private occupational therapists, Binary Labs' tools are utilized to enhance fine motor skills in children and assist in rehabilitation for individuals with conditions such as Parkinson's disease.</p>
+    <p>Binary Labs makes iOS apps for occupational therapy, used in schools and by private therapists to build fine motor skills. Dexteria 2, its newer app, has two activities: <strong>Burger Builder</strong> and <strong>Vantage Point</strong>. Binary Labs gave us usage data from the app and asked us to find underused features and ways to improve it, with an eye toward the stroke rehabilitation market.</p>
 
-    <h3>Dexteria 2</h3>
-    <p>Dexteria 2 builds on the success of the original Dexteria app, combining fun, interactive exercises with real therapeutic value. Designed to support fine motor skills, hand-eye coordination, cognitive development, and spatial reasoning, the app offers two thoughtfully designed activities: <strong>Burger Builder</strong> and <strong>Vantage Point</strong>. Each exercise provides an engaging experience while helping users make meaningful progress in their rehabilitation or developmental journey.</p>
+    <p>We analyzed the usage data, ran market and user research, and delivered a report, a Tableau dashboard, and Figma mockups of suggested changes. We did not build new features.</p>
 
-    <h3>Project Description</h3>
-    <p>In this project, Binary Labs provided the team with user data from Dexteria 2. The data analysts analyzed this information to identify underutilized features and areas for potential improvement. Based on these insights, the team conducted market research to understand the needs of stroke survivors and rehabilitation professionals, generating a report outlining key issues within the app, supported by data-driven recommendations for feature enhancements.</p>
+    <h2>Data Analysis</h2>
 
-    <p>The final deliverables include:</p>
-    <ol>
-      <li>A <strong>comprehensive research report</strong> detailing the app's pain points, feature usage trends, and recommendations for improvement, specifically tailored to better serve the stroke rehabilitation market.</li>
-      <li>A <strong>data visualization dashboard</strong> to present key findings in an accessible format.</li>
-      <li><strong>Mock-ups of suggested feature improvements</strong> created in Figma to provide a visual representation of proposed changes.</li>
-    </ol>
-    <p>Rather than developing new features, the project focuses on ideation and user research, delivering actionable insights to help Binary Labs refine their app and better target the stroke rehabilitation market.</p>
-
-    <h2>SWOT Analysis</h2>
+    <p>We pulled usage data for Dexteria and Dexteria 2 from Google Analytics, covering <strong>November 2024 to March 2025</strong>. We explored it first in Google Colab with Python and Pandas, then built a Tableau dashboard to summarize what we found.</p>
 
     <p>
-      <a class="link-chip" href="https://www.figma.com/board/84XESIrtKzLvMOHjBAAOd1/Binary-labs-project--marketing-research----SWOT-analysis?node-id=0-1&p=f" target="_blank" rel="noopener noreferrer">↗ View FigJam Board</a>
+      <a class="link-chip" href="https://public.tableau.com/shared/55MH53RDK" target="_blank" rel="noopener noreferrer">↗ Tableau Dashboard</a>
+      <a class="link-chip" href="https://colab.research.google.com/drive/1G9Sd2USkQUEzSkjH_oQJm6p6oPovO0Fs?usp=sharing" target="_blank" rel="noopener noreferrer">↗ Analysis Notebook</a>
     </p>
 
-    <h3>Strengths</h3>
-    <ul>
-      <li><strong>Accessible and User-Friendly:</strong> The app is easy to navigate for patients of all ages, including older adults and users with motor impairments.</li>
-      <li><strong>Therapeutically Grounded:</strong> Its activities are backed by occupational therapy research, providing evidence-based support for motor skill development.</li>
-      <li><strong>Positive Reinforcement:</strong> Engaging auditory and visual feedback keeps users motivated and encourages continued use.</li>
-      <li><strong>Neurorehabilitation-Aligned Design:</strong> Incorporates UX and feedback strategies aligned with neurorehab best practices.</li>
-      <li><strong>Simple Interface:</strong> Clear UI and quick recovery from errors (e.g., no penalties for mis-taps) create a low-friction experience.</li>
-      <li><strong>Quick Start:</strong> Games launch immediately after download with minimal setup.</li>
-    </ul>
+    <a href="https://public.tableau.com/shared/55MH53RDK" target="_blank" rel="noopener noreferrer">
+      <img src="../../images/dexteria2/dashboard.png" alt="Dexteria Dashboard" style="margin: 1.5rem 0;">
+    </a>
 
-    <h3>Weaknesses</h3>
-    <ul>
-      <li><strong>Limited Onboarding:</strong> No tutorial or guidance for first-time users can lead to confusion, especially around the app's intended purpose.</li>
-      <li><strong>Generalized Focus:</strong> Lacks specificity for stroke rehabilitation, reducing perceived value for targeted therapy.</li>
-      <li><strong>Inconsistent Navigation:</strong> Missing "previous" buttons and unclear transitions (e.g., post-activity screen behavior) hinder user flow.</li>
-      <li><strong>Dated Visuals:</strong> UI feels less modern, making it harder to stand out against newer, more polished therapy apps.</li>
-    </ul>
+    <h3>What the data showed</h3>
 
-    <h3>Opportunities</h3>
-    <ul>
-      <li><strong>Improved Onboarding:</strong> Adding a tutorial or short quiz could help users understand what type of therapy or skills the app targets.</li>
-      <li><strong>Gamified progression:</strong> Opening up new locations, themes or activities as players progress can keep them coming back.</li>
-      <li><strong>User Segmentation:</strong> Dividing games into cognitive vs. motor therapy categories helps align user goals with the app's functionality.</li>
-      <li><strong>Content Bundling:</strong> Packaging Dexteria 2 with other Binary Labs apps or exercises could encourage ecosystem adoption.</li>
-    </ul>
+    <div class="callout">
+      <p><strong>Minigame engagement gap.</strong> Burger Builder has about <strong>six times as many active users</strong> as Vantage Point. We think the food theme is simply more appealing. This gap shaped where we focused our recommendations.</p>
+    </div>
 
-    <h3>Threats</h3>
-    <ul>
-      <li><strong>Limited Content Scope:</strong> With only two games, users may lose interest over time.</li>
-      <li><strong>Stagnant Skill Progression:</strong> New "levels" don't necessarily reflect meaningful skill improvement.</li>
-      <li><strong>Platform Constraints:</strong> iOS-only availability (iPhone and iPad) limits reach.</li>
-      <li><strong>Feature Fragmentation:</strong> Launching separate mini-apps instead of improving Dexteria 2 could frustrate users and waste device storage.</li>
-    </ul>
+    <div class="callout">
+      <p><strong>Discovery channels.</strong> Most users found Dexteria 2 because an institution or school bought it (<strong>63.2%</strong>). Another <strong>27.4%</strong> searched "Dexteria 2" on the App Store.</p>
+    </div>
 
-    <h2>Competitive Analysis</h2>
+    <div class="callout">
+      <p><strong>Device preference.</strong> Use is mostly on tablets, especially iPads, probably because the larger screen is easier to navigate and play on.</p>
+    </div>
 
-    <p>
-      <a class="link-chip" href="https://www.figma.com/board/84XESIrtKzLvMOHjBAAOd1/Binary-labs-project--marketing-research----SWOT-analysis?node-id=0-1&p=f" target="_blank" rel="noopener noreferrer">↗ View FigJam Board</a>
-    </p>
-
-    <h3>Flint Rehab MusicGlove</h3>
-    <ul>
-      <li><strong>Strengths:</strong> Clinically validated and widely adopted in hospitals, MusicGlove is highly engaging and proven to improve hand function within six hours of use. Its customizability for hand size and side (left/right) adds flexibility for diverse users.</li>
-      <li><strong>Weaknesses:</strong> The high price point ($399, tablet not included) and lack of iPad compatibility limit accessibility. Additionally, it's not usable for patients with no hand mobility.</li>
-      <li><strong>Opportunities:</strong> Introducing iPad/phone support and offering bundles with companion tools (e.g., FitMi) could boost market appeal. Rental programs may reduce upfront costs.</li>
-      <li><strong>Threats:</strong> Limited clarity for new users without external reviews, plus high costs, can deter adoption when other lower-cost or more intuitive options exist.</li>
-    </ul>
-
-    <h3>Tactus Therapy</h3>
-    <ul>
-      <li><strong>Strengths:</strong> Offers a large library of evidence-based apps with an "app finder" to personalize therapy types (e.g., speech, reading, comprehension). It's professionally developed and spans multiple therapy areas.</li>
-      <li><strong>Weaknesses:</strong> Branding challenges due to many app names and limited desktop usability may create confusion for users.</li>
-      <li><strong>Opportunities:</strong> Segmenting experiences for therapists vs. patients and expanding evidence-based guides further boost usability and trust.</li>
-      <li><strong>Threats:</strong> Website information overload and a relatively high price point may be barriers for first-time users seeking simpler solutions.</li>
-    </ul>
-
-    <h3>RehabCoach</h3>
-    <ul>
-      <li><strong>Strengths:</strong> Offers exercises across six skill areas (e.g., memory, perception, language) and is available on both iOS and Android, reaching a broad audience. Simple interface appeals to general learners.</li>
-      <li><strong>Weaknesses:</strong> Lacks a standalone website and centralized platform, which hurts credibility and discoverability. Branding and visual design are also underwhelming.</li>
-      <li><strong>Opportunities:</strong> Developing a website with customer feedback features and customizable design options could improve trust and engagement.</li>
-      <li><strong>Threats:</strong> No advertising or marketing efforts limit reach, and a flat visual style may feel uninspiring compared to more dynamic competitors.</li>
-    </ul>
-
-    <h3>Dexteria 2 Positioning</h3>
-    <p>Compared to these competitors, Dexteria 2 excels in intuitive design and user-friendly feedback loops, but is limited by a lack of onboarding support and breadth of activities. It sits between MusicGlove's clinical robustness and RehabCoach's affordability, while lacking the content depth and personalization of Tactus Therapy. Future competitive edge could come from expanding therapy types (beyond fine motor skills), adding onboarding/tutorials, and packaging with other Binary Labs tools for a more holistic offering.</p>
+    <div class="callout">
+      <p><strong>Seasonal trends.</strong> We found no clear seasonal pattern, but engagement rose in <strong>November, December, and January</strong>. Holiday breaks, when students have more free time and screen time, are a likely reason.</p>
+    </div>
 
     <h2>User Research</h2>
 
-    <p>To better understand the needs and experiences of Dexteria 2 users, we gathered feedback from educators, occupational therapists, and caregivers who regularly use Binary Labs apps with their clients and students. Participants shared their preferences, pain points, and suggestions across the broader suite of tools, including Dexteria Jr., Dexteria Dots, Dexteria POV, and the Essential Apps for OT Bundle.</p>
+    <p>To check the data against real use, we gathered feedback from educators, occupational therapists, and caregivers who use Binary Labs apps with clients and students.</p>
 
     <div class="stats-grid">
       <div class="stat-card">
@@ -161,88 +106,26 @@
       </div>
     </div>
 
-    <h3>Favorite Features</h3>
-    <ul>
-      <li><strong>Interactive &amp; Motivating Activities:</strong> Users especially appreciated games that engage fine motor skills, such as tracing letters and numbers, the pinching game, and Catching Crabs.</li>
-      <li><strong>Developmentally Appropriate Tasks:</strong> Therapists liked how activities like Squish the Squash helped younger children understand cause and effect, while Tap-It supported finger isolation and dexterity in older students.</li>
-      <li><strong>Data Collection:</strong> Built-in progress tracking was seen as a valuable feature, especially when working with children in clinical or school-based settings.</li>
-    </ul>
+    <p>Users liked the engaging fine motor games and the built-in progress tracking. They disliked the math activities, the occasional bugs, and the lack of restrictions in the app, which let children with attention challenges skip assigned tasks. They asked for ways to lock a user into a skill area and to track performance across multiple users on shared devices.</p>
 
-    <h3>Least Favorite Features</h3>
-    <ul>
-      <li><strong>Math Activities:</strong> These were generally seen as less engaging or not well-suited to the user base.</li>
-      <li><strong>App Navigation Issues:</strong> Children with attention challenges often skipped or avoided assigned tasks due to the lack of restrictions within the app.</li>
-      <li><strong>Technical Glitches:</strong> Occasional bugs interrupted learning flow and frustrated both users and therapists.</li>
-    </ul>
-
-    <h3>Desired Features</h3>
-    <ul>
-      <li><strong>Custom Locking Mechanisms:</strong> A way for adults to lock a user into a specific skill area to reduce task avoidance.</li>
-      <li><strong>Multi-User Data Tracking:</strong> A system to track performance across multiple users and sessions, ideal for shared devices in schools or clinics.</li>
-      <li><strong>Expanded Content:</strong> Requests included coloring activities for younger users and advanced math concepts tailored for adults on the autism spectrum.</li>
-    </ul>
-
-    <h3>How Users Discovered Binary Labs</h3>
-    <ol>
-      <li>Online Search</li>
-      <li>Recommendations from Occupational Therapists</li>
-      <li>Mentions on Professional Therapy Websites</li>
-    </ol>
-
-    <h2>Data Analysis</h2>
-
-    <p>We collected usage data for Dexteria and Dexteria 2 from Google Analytics between <strong>November 2024 and March 2025</strong>. To analyze this data, we conducted an initial data exploration using Google Colab and Python libraries, such as Pandas. After this, we created an easy-to-navigate Tableau Dashboard summarizing our insights.</p>
+    <h2>Market Research</h2>
 
     <p>
-      <a class="link-chip" href="https://public.tableau.com/shared/55MH53RDK" target="_blank" rel="noopener noreferrer">↗ Tableau Dashboard</a>
-      <a class="link-chip" href="https://colab.research.google.com/drive/1G9Sd2USkQUEzSkjH_oQJm6p6oPovO0Fs?usp=sharing" target="_blank" rel="noopener noreferrer">↗ Analysis Notebook</a>
+      <a class="link-chip" href="https://www.figma.com/board/84XESIrtKzLvMOHjBAAOd1/Binary-labs-project--marketing-research----SWOT-analysis?node-id=0-1&p=f" target="_blank" rel="noopener noreferrer">↗ View FigJam Board</a>
     </p>
 
-    <a href="https://public.tableau.com/shared/55MH53RDK" target="_blank" rel="noopener noreferrer">
-      <img src="../../images/dexteria2/dashboard.png" alt="Dexteria Dashboard" style="margin: 1.5rem 0;">
-    </a>
-
-    <h3>Insights</h3>
-
-    <div class="callout">
-      <p><strong>Minigame Engagement Gap:</strong> Vantage Point is vastly underutilized compared to Burger Builder. Burger Builder has approximately <strong>six times more active users</strong>, likely because its food theme is more appealing and engaging to users.</p>
-    </div>
-
-    <div class="callout">
-      <p><strong>Discovery Channels:</strong> Dexteria 2 is learned primarily through purchase by an Institution/School (<strong>63.2%</strong>) and searching "Dexteria 2" on the App Store (<strong>27.4%</strong>).</p>
-    </div>
-
-    <div class="callout">
-      <p><strong>Device Preference:</strong> The app is primarily used on tablets, particularly iPads. This is likely due to the larger screen size, which makes it easier for users to navigate and play games more comfortably.</p>
-    </div>
-
-    <div class="callout">
-      <p><strong>Seasonal Trends:</strong> No definitive seasonal trends were identified, but engagement spikes were observed in <strong>November, December, and January</strong>, likely driven by the holiday season and school breaks, when students have more free time and higher screen usage.</p>
-    </div>
+    <p>Our SWOT analysis found that Dexteria 2 is easy to use, rooted in occupational therapy research, and gives motivating feedback. It has no onboarding, little focus on stroke rehabilitation, a dated look, and only two games. We compared it with Flint Rehab MusicGlove, Tactus Therapy, and RehabCoach. It sits between MusicGlove's clinical strength and RehabCoach's affordability, but has less content and personalization than Tactus Therapy. More therapy types, a tutorial, and bundling with other Binary Labs apps could set it apart.</p>
 
     <h2>Recommendations</h2>
 
-    <h3>Burger Builder</h3>
+    <p>Because Burger Builder drives most of the engagement, we focused our redesign there.</p>
 
-    <h4>UI / Visual Design Improvements</h4>
     <ul>
-      <li><strong>Modernize the overall design</strong> for a more current, polished look.</li>
-      <li><strong>Reduce visual strain</strong> by using a softer, lower-contrast color palette and adjusting shadows and lighting to be less harsh and more balanced.</li>
-      <li><strong>Redesign or remove the lamp graphics</strong> to match the rest of the visuals in a consistent 3D style.</li>
-      <li><strong>Improve UI layout and organization</strong> to enhance clarity and accessibility.</li>
-      <li><strong>Move the ingredients bar to the bottom</strong> of the screen for a more intuitive interaction flow.</li>
-      <li><strong>Update button and icon colors</strong> for better clarity: change the "Check" action to green and the "Clear" action to red.</li>
+      <li><strong>Visual design:</strong> modernize the look, soften the color palette and lighting, move the ingredients bar to the bottom, and color the "Check" button green and "Clear" red.</li>
+      <li><strong>Gameplay:</strong> add a difficulty selection screen with star progress indicators, replace fixed level counts with timed rounds, and show clear directions before each game.</li>
+      <li><strong>Feedback:</strong> end each round with a summary of average time per burger, accuracy, and a comparison to the user's high score.</li>
     </ul>
 
-    <h4>Gameplay &amp; UX</h4>
-    <ul>
-      <li>Add a <strong>difficulty selection screen</strong> before gameplay begins, featuring progress indicators such as stars to indicate amount completed per level.</li>
-      <li>Replace fixed level counts with <strong>timed rounds</strong> to create a faster pace and encourage replayability.</li>
-      <li>Display <strong>clear game directions</strong> before the start to help users understand the objective and how each level works.</li>
-      <li>After each round, show a <strong>performance summary</strong> with average time per burger, accuracy rate, and a comparison to the user's high score.</li>
-    </ul>
-
-    <h4>Redesigned Mockups</h4>
     <div class="mockup-grid">
       <figure class="mockup-figure">
         <img src="../../images/dexteria2/mockups/mockup2.png" alt="Difficulty selection screen: Easy, Medium, Hard">
@@ -264,13 +147,7 @@
 
     <h2>Conclusion</h2>
 
-    <p>Our analysis of Dexteria 2 highlights both its strong foundation in therapeutic design and key areas for improvement, particularly as Binary Labs looks to expand its impact in the stroke rehabilitation market. While the app is praised for its ease of use, engaging visuals, and evidence-based approach, our user research and data analysis identified important gaps in onboarding, customization, and user retention.</p>
-
-    <p>The Burger Builder minigame significantly outperforms Vantage Point in engagement, suggesting that theming, clarity of gameplay, and visual appeal are critical levers for success. Meanwhile, the lack of guidance for new users and limited content scope present barriers to long-term usage, especially among adult stroke survivors who may require more targeted and adaptive support.</p>
-
-    <p>Our research-based recommendations, from redesigned UI elements to better performance feedback and skill-locking mechanisms, are aimed at making Dexteria 2 more intuitive, scalable, and therapeutically aligned. By integrating these enhancements and continuing to leverage user feedback, Binary Labs can position Dexteria 2 as a more competitive and comprehensive solution for both pediatric and adult rehabilitation contexts.</p>
-
-    <p>This report serves as a roadmap to help Binary Labs translate these insights into meaningful product updates, supporting their mission of delivering accessible, effective digital therapy tools for diverse populations.</p>
+    <p>Dexteria 2 has a solid therapeutic foundation, but our data and user research point to gaps in onboarding, customization, and retention. Burger Builder's lead over Vantage Point suggests that theme, clear gameplay, and visual appeal matter most for engagement. Adult stroke survivors would likely need clearer guidance and more adaptive content to keep using the app.</p>
 
     <section class="skills">
       <h2>Skills</h2>

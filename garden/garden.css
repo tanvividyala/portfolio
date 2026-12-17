@@ -1,6 +1,7 @@
-/* The garden runs wider than the 880px reading column the rest of the site uses. */
+/* A little wider than the 880px reading column the rest of the site uses, and
+   centered with room on both sides. */
 .garden {
-  --garden-width: min(1200px, calc(100vw - 2 * var(--space-6)));
+  --garden-width: min(1040px, calc(100vw - 2 * var(--space-6)));
   width: var(--garden-width);
   margin-left: calc(50% - var(--garden-width) / 2);
   min-height: 70vh;
@@ -8,7 +9,8 @@
 }
 
 .garden-title {
-  margin: var(--space-6) 0 var(--space-3);
+  /* Same breathing room under the nav as the other pages' titles. */
+  margin: clamp(var(--space-7), 2.5rem + 3vw, 5rem) 0 var(--space-3);
   font-size: var(--fs-40);
 }
 

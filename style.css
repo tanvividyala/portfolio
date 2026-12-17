@@ -602,11 +602,129 @@ h1 {
   border-top: 1px solid var(--border);
 }
 
-/* On the Projects page the first section sits straight under the title, unruled. */
+/* ── Projects page ─────────────────────────────────────────── */
 .projects-page { min-height: 70vh; }
-.projects-page .page-hero { margin-bottom: var(--space-6); }
+.projects-page .page-hero { margin-bottom: var(--space-7); }
 .projects-page .page-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
-.projects-page .page-hero + .list-section { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Each part of the page is set off by a rule with room above and below. */
+.work-section + .work-section {
+  margin-top: clamp(3rem, 5vw, 4rem);
+  padding-top: clamp(2.5rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--border);
+}
+
+.work-h2 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg);
+  padding: 0;
+  border: 0;
+}
+
+.work-section .work-h2 { padding: 0; border: 0; margin-bottom: var(--space-4); }
+
+.work-section p { margin: 0 0 var(--space-5); color: var(--fg); line-height: var(--lh-relaxed); }
+
+.text-link { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.text-link:hover { color: var(--accent-hover); }
+
+/* A row of cards that scrolls sideways, two across. */
+.proj-carousel { position: relative; container-type: inline-size; }
+
+.proj-row {
+  --gap: var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.proj-row::-webkit-scrollbar { display: none; }
+.proj-row > li { flex: 0 0 calc((100% - var(--gap)) / 2); scroll-snap-align: start; min-width: 0; }
+.proj-row--single { display: block; overflow: visible; }
+.proj-row--single > li { width: 100%; }
+
+.proj-card { display: block; color: var(--fg); text-decoration: none; }
+
+.proj-card__tile {
+  --tile: var(--dustyrose-600);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg, 1rem);
+  background: var(--tile);
+}
+.proj-card__tile--sage { --tile: var(--sage-600); }
+.proj-card__tile--apricot { --tile: var(--apricot-600); }
+.proj-card__tile--mint { --tile: var(--mint-600); }
+.proj-card__tile--poppy { --tile: var(--poppy-600); }
+
+.proj-card__icon {
+  width: 34%;
+  aspect-ratio: 1;
+  background: var(--icon) center / contain no-repeat;
+}
+
+.proj-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 1rem; }
+
+.proj-card__caption { display: block; margin-top: var(--space-3); font-size: var(--fs-16); line-height: var(--lh-normal); }
+.proj-card__caption b { font-weight: 600; }
+.proj-card .list-date { margin-left: 0.2rem; vertical-align: 0.1em; }
+.proj-card:hover .proj-card__caption b { color: var(--accent); }
+
+.proj-arrow {
+  position: absolute;
+  /* Centered on the tiles: a tile is (row - gap) / 2 wide and 10/16 as tall. */
+  top: calc(((100cqw - var(--space-5)) / 2) * 0.3125 - 1.25rem);
+  right: -2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+.proj-arrow[hidden] { display: none; }
+.proj-arrow--prev { right: auto; left: -2.5rem; }
+.proj-arrow svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s ease; }
+.proj-arrow:hover { background: none; color: var(--accent-hover); }
+.proj-arrow--next:hover svg { transform: translateX(3px); }
+.proj-arrow--prev:hover svg { transform: translateX(-3px); }
+
+.work-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-7); align-items: start; }
+.work-split .proj-row--single > li { max-width: none; }
+
+.more-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.more-list li { display: flex; align-items: center; gap: var(--space-3); line-height: var(--lh-normal); }
+.more-list a { color: var(--fg); text-decoration: none; }
+.more-list a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* The same bloom as the bullets in Currently / Previously. */
+.more-flower {
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  background: url("images/flower-bullet.svg") center / contain no-repeat;
+}
+.more-flower--sage { background-image: url("images/flower-bullet-sage.svg"); }
+.more-flower--apricot { background-image: url("images/flower-bullet-apricot.svg"); }
+
+@media (max-width: 720px) {
+  .work-split { grid-template-columns: 1fr; }
+  .proj-row > li { flex-basis: 78%; }
+  .proj-arrow { display: none; }
+}
 
 /* Research sits right after Currently/Previously — a little closer than the
    usual section gap since it's following two columns, not one block. */

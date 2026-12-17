@@ -15,7 +15,8 @@
       "LLM fundamentals",
       "A/B testing",
       "Hypothesis testing"
-    ]
+    ],
+    "sketch": "images/sketch/chart.svg"
   },
   {
     "title": "Convolyzer",
@@ -34,7 +35,8 @@
       "Python",
       "pandas",
       "Data visualization"
-    ]
+    ],
+    "sketch": "images/sketch/chat.svg"
   },
   {
     "title": "Dexteria Optimization Report",
@@ -52,7 +54,8 @@
       "User research",
       "Competitive analysis",
       "SWOT analysis"
-    ]
+    ],
+    "sketch": "images/sketch/burger.svg"
   },
   {
     "title": "Creators of Human-like AI Weigh in on Ethics And Neurodivergence",
@@ -67,7 +70,8 @@
       "AI ethics",
       "Neurodiversity",
       "Accessibility"
-    ]
+    ],
+    "sketch": "images/sketch/scales.svg"
   },
   {
     "title": "High-Context vs. Low-Context Sensitivity in LLMs",
@@ -85,7 +89,8 @@
       "Surprisal analysis",
       "Significance testing",
       "Plotly"
-    ]
+    ],
+    "sketch": "images/sketch/curve.svg"
   },
   {
     "title": "Cuisine Classifier",
@@ -104,6 +109,7 @@
       "Permutation testing",
       "Random forests",
       "Fairness analysis"
-    ]
+    ],
+    "sketch": "images/sketch/bowl.svg"
   }
 ]
