@@ -1,9 +1,9 @@
 [
   {
-    "title": "Demos I Built As a TA for COGS 9 (Introduction to Data Science)",
+    "title": "Data Science Demos",
     "year": "2026",
     "image": "images/icons/context-llm.svg",
-    "description": "Demos I Built As a TA for COGS 9 (Introduction to Data Science)",
+    "description": "Course materials I Built As a TA for COGS 9 (Intro to Data Science)",
     "url": "projects/cogs9-demos/",
     "linkLabel": "writeup",
     "category": "project",
@@ -74,10 +74,10 @@
     "sketch": "images/sketch/scales.svg"
   },
   {
-    "title": "High-Context vs. Low-Context Sensitivity in LLMs",
+    "title": "Context Sensitivity in LLMs",
     "year": "2025",
     "image": "images/icons/context-llm.svg",
-    "description": "Do LLMs assign significantly lower surprisal to low-context speech acts compared to high-context ones?",
+    "description": "Do LLMs find low-context speech acts less surprising than high-context ones?",
     "url": "projects/context-sensitivity-llms/",
     "linkLabel": "writeup",
     "category": "project",

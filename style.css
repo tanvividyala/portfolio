@@ -702,7 +702,16 @@ h1 {
 .proj-arrow--next:hover svg { transform: translateX(3px); }
 .proj-arrow--prev:hover svg { transform: translateX(-3px); }
 
-.work-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-7); align-items: start; }
+.work-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-7); align-items: start; container-type: inline-size; }
+
+/* The text sits level with the middle of the picture tile, not its caption. */
+.work-split > div:first-child {
+  min-height: calc((100cqw - var(--space-7)) / 2 * 0.625);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.work-split > div:first-child p:last-child { margin-bottom: 0; }
 .work-split .proj-row--single > li { max-width: none; }
 
 .more-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
@@ -722,6 +731,7 @@ h1 {
 
 @media (max-width: 720px) {
   .work-split { grid-template-columns: 1fr; }
+  .work-split > div:first-child { min-height: 0; }
   .proj-row > li { flex-basis: 78%; }
   .proj-arrow { display: none; }
 }
@@ -2010,6 +2020,7 @@ textarea.field__input {
   .flower { --fl-scale: 1.55; }
   .flower[data-side="left"]  { left: calc(-7rem + var(--nudge, 0rem)); }
   .flower[data-side="right"] { right: calc(-7rem + var(--nudge, 0rem)); }
+}
 }
 
 .flower__bob,

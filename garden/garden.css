@@ -247,7 +247,6 @@
 /* ── Blog view (notes, websites) ─────────────────────────── */
 .garden-grid.is-blog {
   display: block;
-  max-width: 42rem;
 }
 
 .garden-post {
