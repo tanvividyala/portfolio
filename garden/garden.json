@@ -1,5 +1,68 @@
 [
  {
+  "id": "garden/A Rainbow Over La Jolla Village",
+  "type": "photo",
+  "title": "A Rainbow Over La Jolla Village",
+  "text": "",
+  "html": "",
+  "url": "",
+  "image": "src/site/img/user/garden/images/rainbow%20over%20ljv.jpg",
+  "images": [],
+  "by": "",
+  "tags": [],
+  "date": "2026-12-16T20:13:38-08:00",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "garden/A View of Downtown SD From My Plane",
+  "type": "photo",
+  "title": "A View of Downtown SD From My Plane",
+  "text": "",
+  "html": "",
+  "url": "",
+  "image": "src/site/img/user/garden/images/plane.jpg",
+  "images": [],
+  "by": "",
+  "tags": [],
+  "date": "2026-12-16T20:13:38-08:00",
+  "pinned": false,
+  "preview": {}
+ },
+ {
+  "id": "garden/How An Obscure 70s Genre Has DEFINED Modern Music",
+  "type": "video",
+  "title": "How An Obscure 70s Genre Has DEFINED Modern Music",
+  "text": "",
+  "html": "",
+  "url": "https://www.youtube.com/watch?v=KoUmNiq-vcg",
+  "image": "https://i.ytimg.com/vi/KoUmNiq-vcg/hqdefault.jpg",
+  "images": [],
+  "by": "",
+  "tags": [],
+  "date": "2026-12-16T20:13:38-08:00",
+  "pinned": false,
+  "preview": {
+   "title": "How An Obscure 70s Genre Has DEFINED Modern Music",
+   "image": "https://i.ytimg.com/vi/KoUmNiq-vcg/hqdefault.jpg"
+  }
+ },
+ {
+  "id": "garden/La Jolla Cove",
+  "type": "photo",
+  "title": "La Jolla Cove",
+  "text": "",
+  "html": "",
+  "url": "",
+  "image": "src/site/img/user/garden/images/la%20jolla.jpg",
+  "images": [],
+  "by": "",
+  "tags": [],
+  "date": "2026-12-16T20:13:38-08:00",
+  "pinned": false,
+  "preview": {}
+ },
+ {
   "id": "garden/Eevee",
   "type": "photo",
   "title": "Eevee",
@@ -9,9 +72,7 @@
   "image": "src/site/img/user/garden/images/eevee.jpg",
   "images": [],
   "by": "",
-  "tags": [
-   "photos"
-  ],
+  "tags": [],
   "date": "2026-12-16T18:51:54-08:00",
   "pinned": false,
   "preview": {}
@@ -20,8 +81,8 @@
   "id": "garden/Every Noise at Once",
   "type": "link",
   "title": "Every Noise at Once",
-  "text": "So cool!",
-  "html": "<p>So cool!</p>",
+  "text": "This is one of the most fascinating sites I’ve come across as a music lover: Every Noise at Once. It was created by Glenn McDonald, a former data engineer at Spotify, known for his contributions to Spotify’s music discovery algorithm. The visualization displays 600+ different musical genres presented on a sprawling webpage in a format akin to a scatterplot. This enables visitors to the page to discover new genres by looking at their favorite genre’s neighbors on the plot. \n\nI appreciate how this visual is fairly minimalistic and intuitive. The closer together two genres are on the map the more they have in common which can lead to pretty fascinating insights (who knew Korean jazz and Nashville sound were so similar?). I also enjoy its interactive components and find that they make this visual especially engaging for music enthusiasts. You can click on a particular genre name to hear an example of what it sounds like, and click again on the arrow icon that pops up to get a map of artists who specialize in that genre as well as a closer look at this particular genre’s placement on the map. The visual also uses a colors palette that is pleasing to the eye and creates a nifty rainbow gradient as you scroll down the page.\n\nHowever, it takes a lot of digging to actually find out what the placement and colors of these genres signify. Although the visual is technically just a scatterplot, you can only read what the axes mean at the very bottom of the page (“down is more organic, up is more mechanical and electric; left is denser and more atmospheric, right is spikier and bouncier”).  The same applies to the colors. I was only able to find out what the colors meant from a blog written by McDonald, and even then is somewhat vague and essentially just states that the color maps any n-dimensional traits of music that the x/y axis can’t encapsulate. It would be nice to get more insight into what exactly makes two genres similar, instead of it being a black box like the Spotify algorithm generally tends to be.",
+  "html": "<p>This is one of the most fascinating sites I’ve come across as a music lover: <a href=\"https://everynoise.com/\" target=\"_blank\" rel=\"noopener\">Every Noise at Once</a>. It was created by Glenn McDonald, a former data engineer at Spotify, known for his contributions to Spotify’s music discovery algorithm. The visualization displays 600+ different musical genres presented on a sprawling webpage in a format akin to a scatterplot. This enables visitors to the page to discover new genres by looking at their favorite genre’s neighbors on the plot. </p><p>I appreciate how this visual is fairly minimalistic and intuitive. The closer together two genres are on the map the more they have in common which can lead to pretty fascinating insights (who knew Korean jazz and Nashville sound were so similar?). I also enjoy its interactive components and find that they make this visual especially engaging for music enthusiasts. You can click on a particular genre name to hear an example of what it sounds like, and click again on the arrow icon that pops up to get a map of artists who specialize in that genre as well as a closer look at this particular genre’s placement on the map. The visual also uses a colors palette that is pleasing to the eye and creates a nifty rainbow gradient as you scroll down the page.</p><p>However, it takes a lot of digging to actually find out what the placement and colors of these genres signify. Although the visual is technically just a scatterplot, you can only read what the axes mean at the very bottom of the page (“down is more organic, up is more mechanical and electric; left is denser and more atmospheric, right is spikier and bouncier”).  The same applies to the colors. I was only able to find out what the colors meant from a <a href=\"https://www.furia.com/page.cgi?type=log&amp;id=419\" target=\"_blank\" rel=\"noopener\">blog written by McDonald</a>, and even then is somewhat vague and essentially just states that the color maps any n-dimensional traits of music that the x/y axis can’t encapsulate. It would be nice to get more insight into what exactly makes two genres similar, instead of it being a black box like the Spotify algorithm generally tends to be.</p>",
   "url": "https://everynoise.com/",
   "image": "garden/garden-previews/cb27937799e3.jpg",
   "images": [],
@@ -40,37 +101,18 @@
   "id": "garden/I Made a Graph of Wikipedia... This Is What I Found",
   "type": "video",
   "title": "I Made a Graph of Wikipedia... This Is What I Found",
-  "text": "Cool!",
-  "html": "<p>Cool!</p>",
+  "text": "",
+  "html": "",
   "url": "https://www.youtube.com/watch?v=JheGL6uSF-4",
   "image": "https://i.ytimg.com/vi/JheGL6uSF-4/hqdefault.jpg",
   "images": [],
   "by": "",
-  "tags": [
-   "internet"
-  ],
+  "tags": [],
   "date": "2026-12-16T18:51:54-08:00",
   "pinned": false,
   "preview": {
    "title": "I Made a Graph of Wikipedia... This Is What I Found",
    "image": "https://i.ytimg.com/vi/JheGL6uSF-4/hqdefault.jpg"
   }
- },
- {
-  "id": "garden/La Jolla",
-  "type": "photo",
-  "title": "La Jolla",
-  "text": "",
-  "html": "",
-  "url": "",
-  "image": "src/site/img/user/garden/images/la%20jolla.jpg",
-  "images": [],
-  "by": "",
-  "tags": [
-   "photos"
-  ],
-  "date": "2026-12-16T18:51:54-08:00",
-  "pinned": false,
-  "preview": {}
  }
 ]
