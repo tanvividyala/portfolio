@@ -1,27 +1,10 @@
 [
  {
-  "id": "garden/Sample note",
+  "id": "garden/Eevee",
   "type": "note",
-  "title": "Sample note",
-  "text": "Should I be anything at all?",
-  "html": "<p>Should I be anything at all?</p>",
-  "url": "",
-  "image": null,
-  "images": [],
-  "by": "",
-  "tags": [
-   "words"
-  ],
-  "date": "2026-12-16T15:31:39-08:00",
-  "pinned": false,
-  "preview": {}
- },
- {
-  "id": "garden/Sample photo",
-  "type": "note",
-  "title": "Sample photo",
-  "text": "[eevee.jpg]",
-  "html": "<p>[eevee.jpg]</p>",
+  "title": "Eevee",
+  "text": "eevee.jpg",
+  "html": "<p>eevee.jpg</p>",
   "url": "",
   "image": null,
   "images": [],
@@ -29,32 +12,12 @@
   "tags": [
    "photos"
   ],
-  "date": "2026-12-16T15:31:39-08:00",
+  "date": "2026-12-16T18:51:54-08:00",
   "pinned": false,
   "preview": {}
  },
  {
-  "id": "garden/Sample video",
-  "type": "video",
-  "title": "I Made a Graph of Wikipedia... This Is What I Found",
-  "text": "Cool!",
-  "html": "<p>Cool!</p>",
-  "url": "https://www.youtube.com/watch?v=JheGL6uSF-4",
-  "image": "https://i.ytimg.com/vi/JheGL6uSF-4/hqdefault.jpg",
-  "images": [],
-  "by": "",
-  "tags": [
-   "internet"
-  ],
-  "date": "2026-12-16T15:31:39-08:00",
-  "pinned": false,
-  "preview": {
-   "title": "I Made a Graph of Wikipedia... This Is What I Found",
-   "image": "https://i.ytimg.com/vi/JheGL6uSF-4/hqdefault.jpg"
-  }
- },
- {
-  "id": "garden/Sample website",
+  "id": "garden/Every Noise at Once",
   "type": "link",
   "title": "Every Noise at Once",
   "text": "So cool!",
@@ -66,7 +29,7 @@
   "tags": [
    "internet"
   ],
-  "date": "2026-12-16T15:31:39-08:00",
+  "date": "2026-12-16T18:51:54-08:00",
   "pinned": false,
   "preview": {
    "title": "Every Noise at Once",
@@ -74,19 +37,39 @@
   }
  },
  {
-  "id": "garden/Sample quote",
-  "type": "quote",
-  "title": "Sample quote",
-  "text": "\"affluent college-bound students face the real prospect of downward mobility. feelings of entitlement clash with the awareness of imminent scarcity. there is resentment at growing up at the end of an era of plenty coupled with reassessment of conventional measures of success.",
-  "html": "<blockquote><p>&quot;affluent college-bound students face the real prospect of downward mobility. feelings of entitlement clash with the awareness of imminent scarcity. there is resentment at growing up at the end of an era of plenty coupled with reassessment of conventional measures of success.</p></blockquote>",
+  "id": "garden/I Made a Graph of Wikipedia... This Is What I Found",
+  "type": "video",
+  "title": "I Made a Graph of Wikipedia... This Is What I Found",
+  "text": "Cool!",
+  "html": "<p>Cool!</p>",
+  "url": "https://www.youtube.com/watch?v=JheGL6uSF-4",
+  "image": "https://i.ytimg.com/vi/JheGL6uSF-4/hqdefault.jpg",
+  "images": [],
+  "by": "",
+  "tags": [
+   "internet"
+  ],
+  "date": "2026-12-16T18:51:54-08:00",
+  "pinned": false,
+  "preview": {
+   "title": "I Made a Graph of Wikipedia... This Is What I Found",
+   "image": "https://i.ytimg.com/vi/JheGL6uSF-4/hqdefault.jpg"
+  }
+ },
+ {
+  "id": "garden/La Jolla",
+  "type": "note",
+  "title": "La Jolla",
+  "text": "la jolla.jpg",
+  "html": "<p>la jolla.jpg</p>",
   "url": "",
   "image": null,
   "images": [],
   "by": "",
   "tags": [
-   "words"
+   "photos"
   ],
-  "date": "2026-12-16T15:30:05-08:00",
+  "date": "2026-12-16T18:51:54-08:00",
   "pinned": false,
   "preview": {}
  }
