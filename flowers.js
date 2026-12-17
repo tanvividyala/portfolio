@@ -85,9 +85,8 @@ const HOME_TOPS = {
 };
 const fixedLayout = Boolean(document.querySelector('.intro, .projects-page'));
 
-for (const [i, spot] of PLACEMENTS.entries()) {
-  if (fixedLayout && !(i in HOME_TOPS)) continue;
-  const top = fixedLayout ? HOME_TOPS[i] : spot.top;
+function plant(i, top) {
+  const spot = PLACEMENTS[i];
   const flower = document.createElement('span');
   flower.className = 'flower';
   flower.dataset.side = spot.side;
@@ -97,6 +96,29 @@ for (const [i, spot] of PLACEMENTS.entries()) {
   flower.addEventListener('click', () => bloom(flower));
   field.append(flower);
   if (spot.byTv) tvBloom = flower; // global.js stands this one beside the TV
+  return flower;
+}
+
+for (const i of PLACEMENTS.keys()) {
+  if (fixedLayout && !(i in HOME_TOPS)) continue;
+  plant(i, fixedLayout ? HOME_TOPS[i] : PLACEMENTS[i].top);
+}
+
+// The Projects page has a long stretch of empty gutter beside its Research
+// section, so one bloom goes on each side of it, placed from where it lands.
+const research = document.querySelector('.work-split');
+if (research) {
+  const left = plant(4, '0px');
+  const right = plant(5, '0px');
+  const place = () => {
+    const top = research.getBoundingClientRect().top + scrollY - field.getBoundingClientRect().top - scrollY;
+    left.style.top = `${top + 24}px`;
+    right.style.top = `${top + research.offsetHeight * 0.55}px`;
+  };
+  place();
+  addEventListener('load', place);
+  addEventListener('resize', place);
+  new ResizeObserver(place).observe(document.body);
 }
 
 // Pages can opt out of the gutter blooms with <body data-no-flowers>. The empty
