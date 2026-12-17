@@ -1,12 +1,12 @@
 [
  {
   "id": "garden/Eevee",
-  "type": "note",
+  "type": "photo",
   "title": "Eevee",
-  "text": "eevee.jpg",
-  "html": "<p>eevee.jpg</p>",
+  "text": "",
+  "html": "",
   "url": "",
-  "image": null,
+  "image": "src/site/img/user/garden/images/eevee.jpg",
   "images": [],
   "by": "",
   "tags": [
@@ -58,12 +58,12 @@
  },
  {
   "id": "garden/La Jolla",
-  "type": "note",
+  "type": "photo",
   "title": "La Jolla",
-  "text": "la jolla.jpg",
-  "html": "<p>la jolla.jpg</p>",
+  "text": "",
+  "html": "",
   "url": "",
-  "image": null,
+  "image": "src/site/img/user/garden/images/la%20jolla.jpg",
   "images": [],
   "by": "",
   "tags": [
