@@ -2021,7 +2021,6 @@ textarea.field__input {
   .flower[data-side="left"]  { left: calc(-7rem + var(--nudge, 0rem)); }
   .flower[data-side="right"] { right: calc(-7rem + var(--nudge, 0rem)); }
 }
-}
 
 .flower__bob,
 .flower__pop,
