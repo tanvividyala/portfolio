@@ -250,27 +250,47 @@
 }
 
 .garden-post {
-  display: flow-root;
   padding: var(--space-5) 0;
   border-bottom: 1px solid var(--border);
   overflow-wrap: anywhere;
 }
 
 .garden-grid.is-blog > li:first-child .garden-post { padding-top: 0; }
-.garden-post h2 { margin: 0 0 var(--space-1); font-size: var(--fs-24); }
-.garden-post h2 a { color: var(--fg); text-decoration: none; }
-.garden-post h2 a:hover { color: var(--accent); text-decoration: underline; }
-.garden-post__meta { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--fs-12); color: var(--fg-muted); }
-.garden-post p { line-height: var(--lh-relaxed); }
-.garden-post img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+
+.garden-post__open {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.garden-post__words { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.garden-post__title { font-family: var(--font-display, inherit); font-size: var(--fs-24); line-height: 1.2; color: var(--fg); }
+.garden-post__meta { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--fg-muted); }
+.garden-post__lead { margin-top: var(--space-2); line-height: var(--lh-relaxed); color: var(--fg); }
+.garden-post__more { margin-top: var(--space-2); font-size: var(--fs-14, 0.875rem); color: var(--accent); }
+.garden-post__open:hover .garden-post__title,
+.garden-post__open:focus-visible .garden-post__title { color: var(--accent); }
+.garden-post__open:hover .garden-post__more,
+.garden-post__open:focus-visible .garden-post__more { text-decoration: underline; }
 
 .garden-post__thumb {
-  float: right;
+  flex: none;
   width: 9rem;
-  margin: 0 0 var(--space-3) var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  overflow: hidden;
 }
+.garden-post__thumb img { display: block; width: 100%; height: auto; }
 
 @media (max-width: 768px) {
   .garden-post__thumb { width: 6rem; }

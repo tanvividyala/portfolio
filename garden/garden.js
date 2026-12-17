@@ -113,35 +113,43 @@ const outLink = (url, text) => {
   return link;
 };
 
-// Notes and websites read as a plain blog: everything on the page, nothing to open.
+// Notes and websites read as a list of previews: title, thumbnail and the first
+// sentence. Pressing one opens the full entry.
 const BLOG_TYPES = ['note', 'link'];
+
+// The first sentence of the note, or all of it when it is short.
+function firstSentence(text) {
+  const flat = (text || '').replace(/\s+/g, ' ').trim();
+  const end = flat.search(/[.!?](?:["')\u201d\u2019]*)(\s|$)/);
+  const sentence = end === -1 ? flat : flat.slice(0, flat.indexOf(' ', end) === -1 ? flat.length : flat.indexOf(' ', end));
+  return sentence.length > 220 ? `${sentence.slice(0, 217).trimEnd()}…` : sentence;
+}
 
 function post(item) {
   const article = el('article', 'garden-post');
-  if (item.url && item.image) {
-    const thumb = outLink(item.url, '');
-    thumb.className = 'garden-post__thumb';
-    thumb.tabIndex = -1; // the title is the same link
-    thumb.setAttribute('aria-hidden', 'true');
-    const img = picture(item.image, '');
+  const button = el('button', 'garden-post__open');
+  button.type = 'button';
+
+  const thumbSrc = item.image || item.images?.[0];
+  if (thumbSrc) {
+    const thumb = el('span', 'garden-post__thumb');
+    const img = picture(thumbSrc, '');
     img.addEventListener('error', () => thumb.remove(), { once: true });
     thumb.append(img);
-    article.append(thumb);
+    button.append(thumb);
   }
-  if (item.title || item.url) {
-    const heading = el('h2');
-    heading.append(item.url ? outLink(item.url, item.title || host(item.url)) : item.title);
-    article.append(heading);
-  }
+
+  const words = el('span', 'garden-post__words');
+  words.append(el('span', 'garden-post__title', item.title || (item.url ? host(item.url) : 'Untitled')));
   const meta = [dateText(item.date), item.url ? host(item.url) : '', ...item.tags.map((name) => `#${name}`)];
-  article.append(el('p', 'garden-post__meta', meta.filter(Boolean).join('  ·  ')));
-  // Built by scripts/build_garden.py, which escapes any HTML in the note.
-  const body = el('div');
-  body.innerHTML = item.html;
-  article.append(body);
-  if (!item.url) for (const path of item.images.length ? item.images : item.image ? [item.image] : []) {
-    article.append(picture(path, item.title));
-  }
+  words.append(el('span', 'garden-post__meta', meta.filter(Boolean).join('  ·  ')));
+  const lead = firstSentence(item.text);
+  if (lead) words.append(el('span', 'garden-post__lead', lead));
+  words.append(el('span', 'garden-post__more', 'Read more'));
+  button.append(words);
+
+  button.addEventListener('click', () => open(item));
+  article.append(button);
   return article;
 }
 
