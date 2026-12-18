@@ -36,7 +36,7 @@
       "pandas",
       "Data visualization"
     ],
-    "sketch": "images/sketch/chat.svg"
+    "sketch": "images/sketch/chat.png"
   },
   {
     "title": "Dexteria Optimization Report",
@@ -55,7 +55,7 @@
       "Competitive analysis",
       "SWOT analysis"
     ],
-    "sketch": "images/sketch/burger.svg"
+    "sketch": "images/sketch/burger.png"
   },
   {
     "title": "Creators of Human-like AI Weigh in on Ethics And Neurodivergence",
@@ -71,7 +71,7 @@
       "Neurodiversity",
       "Accessibility"
     ],
-    "sketch": "images/sketch/scales.svg"
+    "sketch": "images/sketch/robot.png"
   },
   {
     "title": "Context Sensitivity in LLMs",
@@ -110,6 +110,6 @@
       "Random forests",
       "Fairness analysis"
     ],
-    "sketch": "images/sketch/bowl.svg"
+    "sketch": "images/sketch/chef.png"
   }
 ]
