@@ -1,22 +1,24 @@
 [
   {
-    "title": "Data Science Demos",
-    "year": "2026",
+    "title": "Context Sensitivity in LLMs",
+    "year": "2025",
     "image": "images/icons/context-llm.svg",
-    "description": "Course materials I Built As a TA for COGS 9 (Intro to Data Science)",
-    "url": "projects/cogs9-demos/",
+    "description": "Do LLMs find low-context speech acts less surprising than high-context ones?",
+    "url": "projects/context-sensitivity-llms/",
     "linkLabel": "writeup",
     "category": "project",
     "skills": [
-      "Teaching",
-      "Interactive visualization",
-      "JavaScript",
-      "HTML and CSS",
-      "LLM fundamentals",
-      "A/B testing",
-      "Hypothesis testing"
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "Experimental design",
+      "Surprisal analysis",
+      "Significance testing",
+      "Plotly"
     ],
-    "sketch": "images/sketch/chart.svg"
+    "sketch": "images/sketch/robot.png",
+    "tile": "mint",
+    "iconSize": "30.2%"
   },
   {
     "title": "Convolyzer",
@@ -36,7 +38,30 @@
       "pandas",
       "Data visualization"
     ],
-    "sketch": "images/sketch/chat.png"
+    "sketch": "images/sketch/chat.png",
+    "tile": "sage",
+    "iconSize": "30.4%"
+  },
+  {
+    "title": "Data Science Demos",
+    "year": "2026",
+    "image": "images/icons/context-llm.svg",
+    "description": "Course materials I Built As a TA for COGS 9 (Intro to Data Science)",
+    "url": "projects/cogs9-demos/",
+    "linkLabel": "writeup",
+    "category": "project",
+    "skills": [
+      "Teaching",
+      "Interactive visualization",
+      "JavaScript",
+      "HTML and CSS",
+      "LLM fundamentals",
+      "A/B testing",
+      "Hypothesis testing"
+    ],
+    "sketch": "images/sketch/chart.svg",
+    "tile": "rose",
+    "iconSize": "36%"
   },
   {
     "title": "Dexteria Optimization Report",
@@ -55,7 +80,9 @@
       "Competitive analysis",
       "SWOT analysis"
     ],
-    "sketch": "images/sketch/burger.png"
+    "sketch": "images/sketch/burger.png",
+    "tile": "apricot",
+    "iconSize": "30.4%"
   },
   {
     "title": "Creators of Human-like AI Weigh in on Ethics And Neurodivergence",
@@ -71,26 +98,9 @@
       "Neurodiversity",
       "Accessibility"
     ],
-    "sketch": "images/sketch/robot.png"
-  },
-  {
-    "title": "Context Sensitivity in LLMs",
-    "year": "2025",
-    "image": "images/icons/context-llm.svg",
-    "description": "Do LLMs find low-context speech acts less surprising than high-context ones?",
-    "url": "projects/context-sensitivity-llms/",
-    "linkLabel": "writeup",
-    "category": "project",
-    "skills": [
-      "Python",
-      "PyTorch",
-      "Hugging Face Transformers",
-      "Experimental design",
-      "Surprisal analysis",
-      "Significance testing",
-      "Plotly"
-    ],
-    "sketch": "images/sketch/curve.svg"
+    "sketch": "images/sketch/scales.svg",
+    "tile": "rose",
+    "iconSize": "33.8%"
   },
   {
     "title": "Cuisine Classifier",
@@ -110,6 +120,8 @@
       "Random forests",
       "Fairness analysis"
     ],
-    "sketch": "images/sketch/chef.png"
+    "sketch": "images/sketch/chef.png",
+    "tile": "poppy",
+    "iconSize": "30.2%"
   }
 ]

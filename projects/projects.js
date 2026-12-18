@@ -15,7 +15,7 @@ function card(p, i, { dateInCaption = false } = {}) {
   const li = document.createElement('li');
   li.innerHTML = `
     <a class="proj-card" href="${external ? p.url : here(p.url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>
-      <span class="proj-card__tile proj-card__tile--${TILES[i % TILES.length]}"><span class="proj-card__icon" style="--icon: url(${here(p.sketch ?? p.image)})"></span></span>
+      <span class="proj-card__tile proj-card__tile--${(p.tile ?? TILES[i % TILES.length])}"><span class="proj-card__icon" style="--icon: url(${here(p.sketch ?? p.image)});${p.iconSize ? ` --icon-size: ${p.iconSize}` : ''}"></span></span>
       <span class="proj-card__caption">${caption}</span>
     </a>`;
   return li;

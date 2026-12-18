@@ -636,7 +636,7 @@ h1 {
 .proj-card__tile--poppy { --tile: var(--poppy-600); }
 
 .proj-card__icon {
-  width: 34%;
+  width: var(--icon-size, 34%);
   aspect-ratio: 1;
   background: var(--icon) center / contain no-repeat;
 }
