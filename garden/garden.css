@@ -273,6 +273,12 @@
   cursor: pointer;
 }
 
+.garden-post__open:hover {
+  background: none;
+  border: 0;
+  transform: none;
+}
+
 .garden-post__words { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .garden-post__title { font-family: var(--font-display, inherit); font-size: var(--fs-24); line-height: 1.2; color: var(--fg); }
 .garden-post__meta { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--fg-muted); }

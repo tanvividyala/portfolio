@@ -126,8 +126,6 @@ export function renderProjects(project, containerElement, headingLevel = 'h2') {
         </div>`
       : '';
     const article = document.createElement('article');
-    article.className = 'reveal';
-    article.style.transitionDelay = `${Math.min(i, 8) * 60}ms`;
     article.innerHTML = `
       <div class="card-top">
         <div class="card-icon"><span class="card-icon-glyph" style="mask-image:url('${imgSrc}');-webkit-mask-image:url('${imgSrc}')"></span></div>
@@ -153,7 +151,6 @@ export function renderProjects(project, containerElement, headingLevel = 'h2') {
       containerElement.appendChild(article);
     }
   });
-  observeReveals(containerElement);
 }
 
 export function renderProjectList(items, containerElement) {
@@ -163,34 +160,13 @@ export function renderProjectList(items, containerElement) {
     const isExternal = p.url?.startsWith('http');
     const href = isExternal ? p.url : BASE_PATH + (p.url ?? '');
     const li = document.createElement('li');
-    li.className = 'reveal';
-    li.style.transitionDelay = `${Math.min(i, 8) * 60}ms`;
     li.innerHTML = `
       <a href="${href}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>${p.eyebrow ?? p.description}</a>
       ${p.year ? `<span class="list-date">${p.year}</span>` : ''}
     `;
     containerElement.appendChild(li);
   });
-  observeReveals(containerElement);
 }
-
-// Scroll reveal: fades/slides .reveal elements in as they enter the
-// viewport. Applied to project cards (above) and to any static
-// .reveal markup already in the page at load time.
-const revealObserver = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('reveal--in');
-      revealObserver.unobserve(entry.target);
-    }
-  }
-}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-function observeReveals(root = document) {
-  root.querySelectorAll('.reveal:not(.reveal--in)').forEach((el) => revealObserver.observe(el));
-}
-
-observeReveals();
 
 document.body.insertAdjacentHTML('beforeend', `
   <footer class="site-footer">

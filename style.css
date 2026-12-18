@@ -178,22 +178,6 @@ html {
   overflow-x: clip;
 }
 
-/* ── Page load fade-in ────────────────────────────────────────
-   Smooths the jump-cut of a full page reload. (A cross-document
-   @view-transition rule was tried here too, but it caused Chromium
-   to hang mid-navigation in testing, so it's intentionally left
-   out — this plain keyframe is the reliable version.)           */
-@keyframes page-fade-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  body > :not(nav) {
-    animation: page-fade-in var(--dur-slow) var(--ease-out) backwards;
-  }
-}
-
 :root {
 
   /* ── Motion ───────────────────────────────────────────────── */
@@ -203,28 +187,6 @@ html {
   --dur-quick:   100ms;
   --dur-base:    150ms;
   --dur-slow:    280ms;
-}
-
-/* ── Scroll reveal ────────────────────────────────────────────
-   .reveal elements start hidden/offset; global.js toggles
-   .reveal--in via IntersectionObserver as they enter view.     */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity var(--dur-slow) var(--ease-out),
-              transform var(--dur-slow) var(--ease-out);
-}
-
-.js .reveal.reveal--in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 html {
@@ -650,6 +612,13 @@ h1 {
 .proj-row > li { flex: 0 0 calc((100% - var(--gap)) / 2); scroll-snap-align: start; min-width: 0; }
 .proj-row--single { display: block; overflow: visible; }
 .proj-row--single > li { width: 100%; }
+
+/* Cards are built by JS after projects.json loads. Hold their space, then
+   fade the whole row in at once (projects.js adds .is-loaded). */
+.js .proj-row { opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); }
+.js .proj-row.is-loaded { opacity: 1; }
+.proj-row:not(.is-loaded)::before { content: ""; flex: 0 0 100%; aspect-ratio: 3 / 1; }
+.proj-row--single:not(.is-loaded)::before { display: block; aspect-ratio: 1.6 / 1; }
 
 .proj-card { display: block; color: var(--fg); text-decoration: none; }
 

@@ -27,6 +27,15 @@ projects.filter((p) => p.category === 'research').forEach((p) => {
   document.querySelector('.research-list').append(card({ ...p, title: 'Uncovering missed accessibility gaps in human-like AI systems' }, 0, { dateInCaption: true }));
 });
 
+// Wait for the icons so the cards fade in together, not piece by piece.
+const icons = projects.map((p) => new Promise((done) => {
+  const img = new Image();
+  img.onload = img.onerror = done;
+  img.src = here(p.sketch ?? p.image);
+}));
+await Promise.race([Promise.all(icons), new Promise((done) => setTimeout(done, 1500))]);
+document.querySelectorAll('.proj-row').forEach((el) => el.classList.add('is-loaded'));
+
 // Arrows page the row two cards at a time and hide when there is nowhere to go.
 const prev = document.querySelector('.proj-arrow--prev');
 const next = document.querySelector('.proj-arrow--next');
