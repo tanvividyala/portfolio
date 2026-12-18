@@ -2,6 +2,8 @@
 {"dg-publish":true,"permalink":"/garden/every-noise-at-once/","tags":["internet"],"dg-note-properties":{"tags":["internet"],"url":"https://everynoise.com/"}}
 ---
 
+![every noise at once.png](/img/user/garden/images/every%20noise%20at%20once.png)
+
 This is one of the most fascinating sites I’ve come across as a music lover: [Every Noise at Once](https://everynoise.com/). It was created by Glenn McDonald, a former data engineer at Spotify, known for his contributions to Spotify’s music discovery algorithm. The visualization displays 600+ different musical genres presented on a sprawling webpage in a format akin to a scatterplot. This enables visitors to the page to discover new genres by looking at their favorite genre’s neighbors on the plot. 
 
 I appreciate how this visual is fairly minimalistic and intuitive. The closer together two genres are on the map the more they have in common which can lead to pretty fascinating insights (who knew Korean jazz and Nashville sound were so similar?). I also enjoy its interactive components and find that they make this visual especially engaging for music enthusiasts. You can click on a particular genre name to hear an example of what it sounds like, and click again on the arrow icon that pops up to get a map of artists who specialize in that genre as well as a closer look at this particular genre’s placement on the map. The visual also uses a colors palette that is pleasing to the eye and creates a nifty rainbow gradient as you scroll down the page.
