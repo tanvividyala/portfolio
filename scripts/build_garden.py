@@ -235,13 +235,13 @@ def build_item(path, notes_dir, cache, offline, shots):
             found = cache[url]
         elif not offline:
             found = preview(url)
-    image = cover or (images[0] if images else None)
-    # Websites get a picture of the page itself; songs and videos keep their artwork.
+    # Thumbnail order: a picture embedded in the note, then the site's own preview
+    # image (og:image), and for websites only, a screenshot of the page as a last resort.
+    image = cover or (images[0] if images else None) or found.get("image")
     if not image and kind == "link":
         shot = shots / f"{hashlib.sha1(url.encode()).hexdigest()[:12]}.jpg"
         if shot.exists() or (not offline and screenshot(url, shot)):
             image = shot.relative_to(ROOT).as_posix()
-    image = image or found.get("image")
     if not title:
         title = found.get("title") or ("" if path.stem.lower().startswith("untitled") else path.stem)
 
