@@ -550,7 +550,7 @@ h1 {
   min-height: calc(100vh - 5.7rem - var(--space-6) - 6rem);
 }
 
-.homepage ~ .site-footer { margin-top: var(--space-6); }
+.homepage ~ .site-footer { margin-top: calc(var(--space-6) + 40px); }
 
 .projects {
   display: grid;
