@@ -221,7 +221,8 @@ def build_item(path, notes_dir, cache, offline, shots):
     if kind not in ("photo", "quote", "link", "note", "video", "song"):
         if url:
             kind = link_type(url)
-        elif images or cover:
+        # A picture on its own is a photo; a picture with writing is an illustrated note.
+        elif cover or (images and not text):
             kind = "photo"
         elif text and all(line.lstrip().startswith(">") for line in text.split("\n") if line.strip()):
             kind = "quote"

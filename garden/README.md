@@ -30,9 +30,9 @@ publication center). Everything published is public, including in the repo's his
 
 | To save a… | Put this in the note |
 | --- | --- |
-| note | just write |
+| note | just write; pictures can go in too |
 | quote | the body as a `> blockquote`; optional `by:` property |
-| photo | `![[photo.jpg]]` |
+| photo | `![[photo.jpg]]` with no other text (add `type: photo` to keep a caption) |
 | website | a `url:` property (or make the whole body the URL); a screenshot of the page and its title are made for you (set `cover:` if a site blocks it) |
 | video | a YouTube `url:` |
 | song | a Spotify, Apple Music, SoundCloud, Bandcamp or YouTube Music `url:`; optional `by:` for the artist |

@@ -8,7 +8,7 @@ const detail = document.querySelector('.garden-detail');
 const TYPES = { photo: 'photos', video: 'videos', song: 'songs', link: 'websites', quote: 'quotes', note: 'notes' };
 
 let items = [];
-let type = '';
+let type = 'photo';
 let tag = '';
 
 const el = (tag, className, text) => {
@@ -120,7 +120,7 @@ const BLOG_TYPES = ['note', 'link'];
 // The first sentence of the note, or all of it when it is short.
 function firstSentence(text) {
   const flat = (text || '').replace(/\s+/g, ' ').trim();
-  const end = flat.search(/[.!?](?:["')\u201d\u2019]*)(\s|$)/);
+  const end = flat.search(/(?<!\b(?:e\.g|i\.e|vs))[.!?](?:["')\u201d\u2019]*)(\s|$)/);
   const sentence = end === -1 ? flat : flat.slice(0, flat.indexOf(' ', end) === -1 ? flat.length : flat.indexOf(' ', end));
   return sentence.length > 220 ? `${sentence.slice(0, 217).trimEnd()}…` : sentence;
 }
@@ -159,15 +159,16 @@ function open(item) {
   close.addEventListener('click', () => detail.close());
   detail.replaceChildren(close);
 
-  for (const path of item.images.length ? item.images : item.image ? [item.image] : []) {
-    detail.append(picture(path, item.title));
-  }
+  const pictures = (item.images.length ? item.images : item.image ? [item.image] : [])
+    .map((path) => picture(path, item.title));
+  if (item.type !== 'note') detail.append(...pictures);
   if (item.title) detail.append(el('h2', '', item.title));
 
   // Built by scripts/build_garden.py, which escapes any HTML in the note.
   const body = el('div');
   body.innerHTML = item.html;
   detail.append(body);
+  if (item.type === 'note') detail.append(...pictures);
 
   if (item.by) detail.append(el('p', '', `— ${item.by}`));
   if (item.url) {
@@ -187,7 +188,15 @@ function open(item) {
 }
 
 function render() {
-  const shown = items.filter((item) => (!type || item.type === type) && (!tag || item.tags.includes(tag)));
+  const ofType = items.filter((item) => item.type === type);
+  const shown = ofType.filter((item) => !tag || item.tags.includes(tag));
+
+  // Only offer tags that exist in this view. Pressing the active tag again clears it.
+  const tags = [...new Set(ofType.flatMap((item) => item.tags))].sort();
+  tagBar.replaceChildren(...tags.map((name) => chip(name, `#${name}`, () => {
+    tag = tag === name ? '' : name;
+    render();
+  })));
 
   sizer.disconnect();
   const blog = BLOG_TYPES.includes(type);
@@ -204,7 +213,6 @@ function render() {
   for (const chip of tagBar.children) chip.setAttribute('aria-pressed', chip.dataset.value === tag);
 
   if (!items.length) status.textContent = 'Nothing planted yet. Check back soon!';
-  else if (!shown.length) status.textContent = 'Nothing with that mix of type and tag yet.';
   else status.textContent = '';
 }
 
@@ -219,14 +227,10 @@ function chip(value, label, onClick) {
 function buildFilters() {
   if (!items.length) return;
   const types = Object.keys(TYPES).filter((key) => items.some((item) => item.type === key));
-  typeBar.replaceChildren(...['', ...types].map((key) => chip(key, TYPES[key] || 'all', () => {
+  type = types[0]; // photos, whenever there are any
+  typeBar.replaceChildren(...types.map((key) => chip(key, TYPES[key], () => {
     type = key;
-    render();
-  })));
-  const tags = [...new Set(items.flatMap((item) => item.tags))].sort();
-  // Pressing the active tag again clears it.
-  tagBar.replaceChildren(...tags.map((name) => chip(name, `#${name}`, () => {
-    tag = tag === name ? '' : name;
+    tag = '';
     render();
   })));
 }
