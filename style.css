@@ -567,7 +567,7 @@ h1 {
 /* ── Projects page ─────────────────────────────────────────── */
 .projects-page { min-height: 70vh; }
 .projects-page .page-hero { margin-bottom: var(--space-7); }
-.projects-page .page-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+.projects-page .page-title { font-size: var(--fs-40); line-height: 1.1; }
 
 /* Each part of the page is set off by a rule with room above and below. */
 .work-section + .work-section {
@@ -1727,7 +1727,7 @@ textarea.field__input {
 
 .footer-heading {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.75rem, 3.2vw, var(--fs-40));
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -1925,7 +1925,7 @@ textarea.field__input {
 
 /* ── Flower motifs ────────────────────────────────────────────
    Blooms lifted off the TV logo's screen, scattered down the page
-   gutters by flowers.js. They idle on their own, wake up on hover,
+   gutters by flowers.js. They idle on their own, grow a little on hover,
    and burst into petals on click.                               */
 .flower-field {
   position: absolute;
@@ -2015,7 +2015,6 @@ textarea.field__input {
 }
 
 .flower:hover .flower__pop { transform: scale(1.18); }
-.flower:hover .flower__svg { animation-duration: 2.6s; }
 .flower.is-bloom .flower__pop { animation: flower-burst 540ms var(--ease-spring); }
 
 @keyframes flower-bob {

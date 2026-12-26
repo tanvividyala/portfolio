@@ -1,6 +1,6 @@
 // Retro flower motifs — the same four-petal bloom that plays on the TV logo's
 // screen, scattered down the page gutters. They drift and spin on their own,
-// speed up when you point at one, and burst into petals when you click.
+// and burst into petals and change colour when you click.
 // Purely decorative: hidden from assistive tech and out of the tab order.
 
 const SCHEME_COUNT = 4;
