@@ -12,7 +12,7 @@ html::after {
 
 html::after {
   inset: 0;
-  background: var(--bg, #fcfcfc);
+  background: var(--bg, #faf5e9);
   animation: loader-out 0.25s ease 0.45s forwards;
 }
 

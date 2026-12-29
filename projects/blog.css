@@ -9,17 +9,17 @@
 }
 
 :root {
-  --bg: #fcfcfc;
-  --desk: #f5eeda;
-  --bg-elevated: #fffdf9;
-  --bg-sunken: #f5eeda;
-  --fg: #3a2420;
-  --fg-muted: #5c3a33;
-  --fg-subtle: #8a6d63;
-  --accent: #7a3a34;
-  --accent-hover: #5c2b26;
-  --border: #e6dcc3;
-  --highlight: #fbdcac;
+  --bg: #faf5e9;
+  --desk: #f3e8cf;
+  --bg-elevated: #fffcf4;
+  --bg-sunken: #f3e8cf;
+  --fg: #2e2627;
+  --fg-muted: #46393a;
+  --fg-subtle: #8d7a68;
+  --accent: #b0493a;
+  --accent-hover: #2e2627;
+  --border: #e3cda4;
+  --highlight: #f3dc9a;
   --font-display: "Cooper BT", "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -54,7 +54,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   margin: 0 -1.5rem 1.5rem;
   padding: 0.925rem calc(max(0px, (100vw - 1200px) / 2) + 48px);
   background: var(--bg);
-  border-bottom: 1px solid #ecdbae;
+  border-bottom: 1px solid #e3cda4;
   font-size: calc(1rem + 1pt);
   line-height: 1.5;
 }
@@ -247,3 +247,6 @@ blockquote > :last-child, .callout > :last-child, .callout p { margin-bottom: 0;
   font-size: 0.75rem;
   color: var(--accent);
 }
+
+/* Headings in peacock indigo, as in style.css. */
+.main-content h1, .main-content h2 { color: #35557a; }

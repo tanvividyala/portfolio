@@ -1,5 +1,5 @@
 /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: polish
- * paper: #fcfcfc · accent: dusty rose #7a3a34 · display: Cooper BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept (the retro TV)
+ * paper: #faf5e9 · accent: dusty rose #b0493a · display: Cooper BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept (the retro TV)
  * axes: brand/brand/brand · posture: kept · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, project pages carry long case-study copy (owner's words, kept) */
 /* Hallmark · waive 38iii · .org wraps the whole role title, never a single word · each resume entry leads with the role in the accent so the list scans by role */
@@ -16,62 +16,62 @@
 
 :root {
   /* ── Color: core ──────────────────────────────────────────── */
-  --poppy:   #e2645d;
-  --sage:    #8ba07e;
-  --cream:   #fcfaf2;
-  --apricot: #eda23e;
-  --moss:    #6b3a35;
+  --poppy:   #c24a66;
+  --sage:    #35557a;
+  --cream:   #fffcf4;
+  --apricot: #d9a52f;
+  --moss:    #46393a;
 
   /* ── Color: tints ─────────────────────────────────────────── */
-  --cream-50:  #fffdf9;
-  --cream-100: #fcfaf2;
-  --cream-200: #f5eeda;
-  --cream-300: #ecdbae;
+  --cream-50:  #fffcf4;
+  --cream-100: #fffcf4;
+  --cream-200: #f3e8cf;
+  --cream-300: #e3cda4;
 
-  --moss-900: #3a2420;
-  --moss-700: #5c3a33;
-  --moss-500: #6b3a35;
-  --moss-300: #a3897f;
+  --moss-900: #2e2627;
+  --moss-700: #46393a;
+  --moss-500: #46393a;
+  --moss-300: #8d7a68;
 
-  --poppy-600: #c94c46;
-  --poppy-500: #e2645d;
-  --poppy-200: #f6c6c2;
+  --poppy-600: #a83a55;
+  --poppy-500: #c24a66;
+  --poppy-200: #efc3cc;
 
-  --apricot-600: #d98a2c;
-  --apricot-500: #eda23e;
-  --apricot-200: #fbdcac;
+  --apricot-600: #b8871f;
+  --apricot-500: #d9a52f;
+  --apricot-200: #f3dc9a;
 
-  --sage-600: #718c68;
-  --sage-500: #8ba07e;
-  --sage-200: #d4ddc9;
+  --sage-600: #274261;
+  --sage-500: #35557a;
+  --sage-200: #cdd8e3;
 
-  --dustyrose-700: #5c2b26;
-  --dustyrose-600: #7a3a34;
-  --dustyrose-200: #ecd3ce;
+  --dustyrose-700: #2e2627;
+  --dustyrose-600: #b0493a;
+  --dustyrose-200: #efd3cb;
 
-  --mint-600: #5f9385;
-  --mint-500: #7fae9f;
-  --mint-300: #a8ddd1;
+  --mint-600: #5f8794;
+  --mint-500: #8aaab4;
+  --mint-300: #c3d8dd;
 
   /* Current-page pill shades and inks */
-  --pill-sage-deep:    #55704c;
-  --pill-poppy-deep:   #bf3f39;
-  --pill-apricot-deep: #cf8324;
-  --pill-ink-dark:     #241512;
-  --pill-ink-light:    #fdf6e6;
-  --chart-selected:    #ff6b6b;
+  --pill-sage-deep:    #274261;
+  --pill-poppy-deep:   #9c3450;
+  --pill-apricot-deep: #b8871f;
+  --pill-ink-dark:     #2e2627;
+  --pill-ink-light:    #fffcf4;
+  --chart-selected:    #d4506e;
   --photo-shadow:      var(--photo-shadow);
   --control-shadow:    var(--control-shadow);
   --caption-shadow:    rgba(0, 0, 0, 0.18);
 
   /* Soft tints used for the interest pills and petal centers */
-  --sage-300:    #b5cca4;
-  --poppy-400:   #ea7a72;
-  --apricot-300: #eeb66a;
-  --petal-cream: #f2e3bd;
+  --sage-300:    #8aaab4;
+  --poppy-400:   #ce6a81;
+  --apricot-300: #e3bd5c;
+  --petal-cream: #fbf4e3;
 
   /* ── Color: semantic ──────────────────────────────────────── */
-  --bg:           #fcfcfc;
+  --bg:           #faf5e9;
   --bg-elevated:  var(--cream-50);
   --bg-sunken:    var(--cream-200);
   --bg-inverse:   var(--moss-900);
@@ -143,11 +143,11 @@
   --radius-pill: 999px;
 
   /* ── Shadows ──────────────────────────────────────────────── */
-  --shadow-xs:    0 1px 0 rgba(58, 36, 32, 0.06);
-  --shadow-sm:    0 1px 2px rgba(58, 36, 32, 0.08), 0 1px 1px rgba(58, 36, 32, 0.04);
-  --shadow-md:    0 6px 16px -6px rgba(58, 36, 32, 0.18), 0 2px 4px rgba(58, 36, 32, 0.06);
-  --shadow-lg:    0 18px 40px -12px rgba(58, 36, 32, 0.25), 0 4px 10px rgba(58, 36, 32, 0.08);
-  --shadow-inset: inset 0 -3px 0 rgba(58, 36, 32, 0.18);
+  --shadow-xs:    0 1px 0 rgba(46, 38, 39, 0.06);
+  --shadow-sm:    0 1px 2px rgba(46, 38, 39, 0.08), 0 1px 1px rgba(46, 38, 39, 0.04);
+  --shadow-md:    0 6px 16px -6px rgba(46, 38, 39, 0.18), 0 2px 4px rgba(46, 38, 39, 0.06);
+  --shadow-lg:    0 18px 40px -12px rgba(46, 38, 39, 0.25), 0 4px 10px rgba(46, 38, 39, 0.08);
+  --shadow-inset: inset 0 -3px 0 rgba(46, 38, 39, 0.18);
 
   color-scheme: light;
 
@@ -158,7 +158,7 @@
   --glass-edge-dim:   rgba(255, 255, 255, 0.14);
   --glass-shadow:     0 1px 0 rgba(255, 255, 255, 0.6) inset,
                        0 -10px 18px rgba(255, 255, 255, 0.12) inset,
-                       0 10px 26px -12px rgba(58, 36, 32, 0.35);
+                       0 10px 26px -12px rgba(46, 38, 39, 0.35);
 }
 
 /* Reusable liquid-glass surface: frosted blur + glossy top sheen +
@@ -635,10 +635,10 @@ h1 {
   border-radius: var(--radius-lg, 1rem);
   background: var(--tile);
 }
-.proj-card__tile--sage { --tile: var(--sage-600); }
-.proj-card__tile--apricot { --tile: var(--apricot-600); }
-.proj-card__tile--mint { --tile: var(--mint-600); }
-.proj-card__tile--poppy { --tile: var(--poppy-600); }
+.proj-card__tile--sage { --tile: #6e8068; }
+.proj-card__tile--apricot { --tile: #b88140; }
+.proj-card__tile--mint { --tile: #62847b; }
+.proj-card__tile--poppy { --tile: #b15550; }
 
 .proj-card__icon {
   width: var(--icon-size, 34%);
@@ -2288,9 +2288,9 @@ html.has-sheet { overflow: hidden; scrollbar-gutter: stable; }
   width: 100%;
   height: 100%;
   border: 0;
-  background: #f5eeda;
+  background: #f3e8cf;
   transform: translateY(100%);
-  box-shadow: 0 -12px 40px rgb(58 36 32 / 0.14);
+  box-shadow: 0 -12px 40px rgb(46 38 39 / 0.14);
   transition: transform var(--sheet-time, 480ms) var(--ease-out);
 }
 
@@ -2310,8 +2310,8 @@ html.has-sheet { overflow: hidden; scrollbar-gutter: stable; }
   font-size: 0.8rem;
   line-height: 1.3;
   text-align: center;
-  color: #5c2b26;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M14 7C55 2 140 4 184 6C196 8 198 22 197 48C198 76 196 92 183 94C140 98 62 96 17 95C4 93 2 80 3 52C2 24 3 9 14 7Z' fill='%23f5eeda'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  color: #2e2627;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M14 7C55 2 140 4 184 6C196 8 198 22 197 48C198 76 196 92 183 94C140 98 62 96 17 95C4 93 2 80 3 52C2 24 3 9 14 7Z' fill='%23f3e8cf'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   border-radius: 0;
   box-shadow: none;
   filter: drop-shadow(0 3px 8px var(--caption-shadow));
@@ -2325,7 +2325,7 @@ html.has-sheet { overflow: hidden; scrollbar-gutter: stable; }
   height: 1.1rem;
   top: 0.8rem;
   left: -0.95rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M20 4C14 8 9 9 1 4C4 13 12 18 20 16' fill='%23f5eeda'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M20 4C14 8 9 9 1 4C4 13 12 18 20 16' fill='%23f3e8cf'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* Lifted so the bubble passes in front of the flowers in the margins. */
@@ -2343,7 +2343,7 @@ html.has-sheet { overflow: hidden; scrollbar-gutter: stable; }
     top: auto;
     bottom: -0.95rem;
     left: 50%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 0C5 9 9 16 18 19C13 13 14 7 16 0' fill='%23f5eeda'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 0C5 9 9 16 18 19C13 13 14 7 16 0' fill='%23f3e8cf'/%3E%3C/svg%3E");
   }
 }
 
@@ -2354,3 +2354,6 @@ html.has-sheet { overflow: hidden; scrollbar-gutter: stable; }
     margin-left: 0;
   }
 }
+
+/* Headings and organisation names in peacock indigo. */
+h1, h2, .intro h1, .work-h2, .roles-heading, .role__org, .footer-heading { color: var(--sage-500); }
