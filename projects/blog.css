@@ -9,10 +9,10 @@
 }
 
 :root {
-  --bg: #faf5e9;
-  --desk: #f3e8cf;
+  --bg: #fcfaf3;
+  --desk: #f6eedb;
   --bg-elevated: #fffcf4;
-  --bg-sunken: #f3e8cf;
+  --bg-sunken: #f6eedb;
   --fg: #2e2627;
   --fg-muted: #46393a;
   --fg-subtle: #8d7a68;

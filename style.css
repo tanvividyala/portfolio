@@ -1,5 +1,5 @@
 /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: polish
- * paper: #faf5e9 · accent: dusty rose #b0493a · display: Cooper BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept (the retro TV)
+ * paper: #fcfaf3 · accent: dusty rose #b0493a · display: Cooper BT · body: DM Sans · hero: kept · nav: kept · footer: kept · signature: kept (the retro TV)
  * axes: brand/brand/brand · posture: kept · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, project pages carry long case-study copy (owner's words, kept) */
 /* Hallmark · waive 38iii · .org wraps the whole role title, never a single word · each resume entry leads with the role in the accent so the list scans by role */
@@ -25,7 +25,7 @@
   /* ── Color: tints ─────────────────────────────────────────── */
   --cream-50:  #fffcf4;
   --cream-100: #fffcf4;
-  --cream-200: #f3e8cf;
+  --cream-200: #f6eedb;
   --cream-300: #e3cda4;
 
   --moss-900: #2e2627;
@@ -71,7 +71,7 @@
   --petal-cream: #fbf4e3;
 
   /* ── Color: semantic ──────────────────────────────────────── */
-  --bg:           #faf5e9;
+  --bg:           #fcfaf3;
   --bg-elevated:  var(--cream-50);
   --bg-sunken:    var(--cream-200);
   --bg-inverse:   var(--moss-900);
@@ -2288,7 +2288,7 @@ html.has-sheet { overflow: hidden; scrollbar-gutter: stable; }
   width: 100%;
   height: 100%;
   border: 0;
-  background: #f3e8cf;
+  background: #f6eedb;
   transform: translateY(100%);
   box-shadow: 0 -12px 40px rgb(46 38 39 / 0.14);
   transition: transform var(--sheet-time, 480ms) var(--ease-out);
