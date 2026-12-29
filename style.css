@@ -207,7 +207,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-size: calc(100% + 1pt);
+  font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -271,8 +271,8 @@ body {
    footer (index.js swaps them). */
 .intro .footer-carousel {
   width: 100%;
-  max-width: 17rem;
-  justify-self: end;
+  max-width: 21rem;
+  justify-self: center;
   align-self: center;
   margin-top: 0;
 }
@@ -313,7 +313,7 @@ body {
 /* Text column on the left, picture on the right, roughly 65/35. */
 .intro {
   display: grid;
-  grid-template-columns: 65fr 35fr;
+  grid-template-columns: 63fr 37fr;
   align-items: center;
   gap: var(--space-6);
   margin-top: clamp(2.5rem, var(--space-6) + 3vw, 5rem);
@@ -324,6 +324,11 @@ body {
 
 .intro .intro-body {
   margin-bottom: 0;
+}
+
+/* Extra room between the text and the photo while they sit side by side. */
+@media (min-width: 769px) {
+  .intro { column-gap: 3.5rem; }
 }
 
 .intro .eyebrow {
@@ -364,7 +369,7 @@ body {
 }
 
 .intro h1 {
-  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-size: 2.25rem;
   line-height: 1.2;
   letter-spacing: -0.02em;
   margin: 0;
@@ -377,7 +382,7 @@ body {
 }
 
 .intro-body {
-  font-size: calc(1rem + 1pt);
+  font-size: 1rem;
   line-height: 1.45;
   color: var(--fg-muted);
   max-width: 70rem;
@@ -537,17 +542,17 @@ h4, h5, h6 {
 }
 
 h1 {
-  font-size: clamp(var(--fs-32), 6vw, var(--fs-56));
+  font-size: 2.25rem;
   margin-top: var(--space-6);
 }
 
 
-/* A screen tall, less the nav, the footer's margin and 6rem, so the footer
-   heading peeks up from the bottom. */
+/* A screen tall, less the nav, so with the footer's margin the footer starts
+   below the fold. */
 .homepage {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 5.7rem - var(--space-6) - 6rem);
+  min-height: calc(100vh - 5.7rem);
 }
 
 .homepage ~ .site-footer { margin-top: calc(var(--space-6) + 40px); }
@@ -567,7 +572,7 @@ h1 {
 /* ── Projects page ─────────────────────────────────────────── */
 .projects-page { min-height: 70vh; }
 .projects-page .page-hero { margin-bottom: var(--space-7); }
-.projects-page .page-title { font-size: var(--fs-40); line-height: 1.1; }
+.projects-page .page-title { font-size: 2.25rem; line-height: 1.1; }
 
 /* Each part of the page is set off by a rule with room above and below. */
 .work-section + .work-section {
@@ -579,7 +584,7 @@ h1 {
 .work-h2 {
   margin: 0 0 var(--space-3);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+  font-size: clamp(1.385rem, 2.215vw, 1.708rem);
   line-height: 1.15;
   letter-spacing: var(--tracking-tight);
   color: var(--fg);
@@ -740,7 +745,7 @@ h1 {
 }
 
 .link-list li {
-  font-size: calc(0.95rem + 1pt);
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--fg);
 }
@@ -791,7 +796,7 @@ h1 {
 .roles-heading {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-size: clamp(1.062rem, 1.477vw, 1.292rem);
   line-height: var(--lh-snug);
   letter-spacing: var(--tracking-tight);
   margin: 0 0 var(--space-4);
@@ -925,7 +930,7 @@ h1 {
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.292rem;
   line-height: 1.2;
   font-weight: 600;
   color: var(--fg);
@@ -933,7 +938,7 @@ h1 {
 }
 
 .card-desc {
-  font-size: calc(0.875rem + 1pt);
+  font-size: 1rem;
   color: var(--fg-muted);
   line-height: 1.65;
   margin: 0;
@@ -1510,7 +1515,7 @@ textarea.field__input {
 
 .timeline-item h3 {
   margin: 0 0 0.15rem;
-  font-size: var(--fs-20);
+  font-size: calc(var(--fs-20) * 0.92);
 }
 
 .timeline-item ul {
@@ -1727,7 +1732,7 @@ textarea.field__input {
 
 .footer-heading {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.2vw, var(--fs-40));
+  font-size: clamp(1.75rem, 3.2vw, calc(var(--fs-40) * 0.92));
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -1768,7 +1773,7 @@ textarea.field__input {
 }
 
 .footer-value {
-  font-size: calc(0.95rem + 1pt);
+  font-size: 1rem;
   color: var(--fg);
   text-decoration: none;
 }
@@ -1800,7 +1805,7 @@ textarea.field__input {
 .section__title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: var(--fs-32);
+  font-size: calc(var(--fs-32) * 0.92);
   line-height: var(--lh-snug);
   letter-spacing: var(--tracking-tight);
   color: var(--fg);
@@ -1847,7 +1852,7 @@ textarea.field__input {
   align-items: flex-start;
   gap: 0.55rem;
   margin: 0;
-  font-size: calc(1rem + 1pt);
+  font-size: 1rem;
   line-height: 1.4;
   cursor: pointer;
   list-style: none;

@@ -1,0 +1,38 @@
+/* A short loading screen between pages: a spinning flower on a plain
+   background. It covers each new page and fades away, and loader.js brings it
+   back when a link is followed. html::after is the background, html::before
+   the flower. */
+html::before,
+html::after {
+  content: "";
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+html::after {
+  inset: 0;
+  background: var(--bg, #fcfcfc);
+  animation: loader-out 0.25s ease 0.45s forwards;
+}
+
+html::before {
+  z-index: 10000;
+  top: calc(50% - 2.25rem);
+  left: calc(50% - 2.25rem);
+  width: 4.5rem;
+  height: 4.5rem;
+  background: url("images/loader-flower.svg") center / contain no-repeat;
+  animation: loader-spin 1.2s linear infinite, loader-out 0.25s ease 0.45s forwards;
+}
+
+html.is-leaving::after  { animation: loader-in 0.18s ease forwards; }
+html.is-leaving::before { animation: loader-spin 1.2s linear infinite, loader-in 0.18s ease forwards; }
+
+/* Writeups opened in the homepage sheet have no page change to cover. */
+html.no-loader::before,
+html.no-loader::after { display: none; }
+
+@keyframes loader-spin { to { transform: rotate(360deg); } }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+@keyframes loader-in  { from { opacity: 0; } to { opacity: 1; } }
