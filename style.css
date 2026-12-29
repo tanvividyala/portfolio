@@ -17,7 +17,7 @@
 :root {
   /* ── Color: core ──────────────────────────────────────────── */
   --poppy:   #c24a66;
-  --sage:    #35557a;
+  --sage:    #264263;
   --cream:   #fffcf4;
   --apricot: #d9a52f;
   --moss:    #46393a;
@@ -41,20 +41,20 @@
   --apricot-500: #d9a52f;
   --apricot-200: #f3dc9a;
 
-  --sage-600: #274261;
-  --sage-500: #35557a;
-  --sage-200: #cdd8e3;
+  --sage-600: #1b3049;
+  --sage-500: #264263;
+  --sage-200: #b4c4d4;
 
   --dustyrose-700: #2e2627;
   --dustyrose-600: #b0493a;
   --dustyrose-200: #efd3cb;
 
-  --mint-600: #5f8794;
-  --mint-500: #8aaab4;
-  --mint-300: #c3d8dd;
+  --mint-600: #486a76;
+  --mint-500: #6a8d99;
+  --mint-300: #a5c0c7;
 
   /* Current-page pill shades and inks */
-  --pill-sage-deep:    #274261;
+  --pill-sage-deep:    #1b3049;
   --pill-poppy-deep:   #9c3450;
   --pill-apricot-deep: #b8871f;
   --pill-ink-dark:     #2e2627;
@@ -65,7 +65,7 @@
   --caption-shadow:    rgba(0, 0, 0, 0.18);
 
   /* Soft tints used for the interest pills and petal centers */
-  --sage-300:    #8aaab4;
+  --sage-300:    #6a8d99;
   --poppy-400:   #ce6a81;
   --apricot-300: #e3bd5c;
   --petal-cream: #fbf4e3;

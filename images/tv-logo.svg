@@ -25,7 +25,7 @@
       <use href="#petal-coral" transform="rotate(90)"/>
       <use href="#petal-coral" transform="rotate(180)"/>
       <use href="#petal-coral" transform="rotate(270)"/>
-      <circle r="7" fill="#273a52"/>
+      <circle r="7" fill="#1d2c40"/>
       <circle r="4.4" fill="#ca6a65"/>
     </g>
 
@@ -34,12 +34,12 @@
       <use href="#petal-sage" transform="rotate(90)"/>
       <use href="#petal-sage" transform="rotate(180)"/>
       <use href="#petal-sage" transform="rotate(270)"/>
-      <circle r="7" fill="#273a52"/>
+      <circle r="7" fill="#1d2c40"/>
       <circle r="4.4" fill="#85957b"/>
     </g>
 
     <pattern id="tv-screen-flowers" width="104" height="104" patternUnits="userSpaceOnUse">
-      <rect width="104" height="104" fill="#334a66"/>
+      <rect width="104" height="104" fill="#273a52"/>
       <use href="#flower-sage" x="0" y="0"/>
       <use href="#flower-sage" x="104" y="0"/>
       <use href="#flower-sage" x="0" y="104"/>
@@ -63,7 +63,7 @@
 
   <!-- ── Screen ──────────────────────────────────────────────── -->
   <rect x="24" y="88" width="154" height="132" rx="26" fill="#b25a54"/>
-  <rect x="29" y="93" width="144" height="122" rx="22" fill="#1d2838"/>
+  <rect x="29" y="93" width="144" height="122" rx="22" fill="#151e2b"/>
   <rect x="32" y="96" width="138" height="116" rx="19" fill="url(#tv-screen-flowers)"/>
 
   <!-- ── Control panel ───────────────────────────────────────── -->
